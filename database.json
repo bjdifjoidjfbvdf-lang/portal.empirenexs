@@ -6375,6 +6375,32 @@
       "timestamp": "09:15 PM",
       "createdAt": "2026-11-27T16:15:23.129Z",
       "month": "2026-11"
+    },
+    {
+      "id": "log-msg-1795952904150",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Request YouTube verification OTP number",
+      "timestamp": "04:48 PM",
+      "createdAt": "2026-11-29T11:48:24.143Z",
+      "month": "2026-11"
+    },
+    {
+      "id": "log-msg-ask-1795952904150",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "Bhai YouTube OTP verification number hasil karne ke liye please **Channel Name** aur **YouTube Channel URL** provide karein.\n\nExample:\n`name: Vikzai Shorts link: https://youtube.com/@vikzai`",
+      "timestamp": "04:48 PM",
+      "createdAt": "2026-11-29T11:48:24.143Z",
+      "month": "2026-11"
     }
   ],
   "otpOrders": [
@@ -8084,5 +8110,5 @@
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-28T09:09:48.202Z"
+  "updatedAt": "2026-11-29T11:48:25.332Z"
 }
