@@ -6405,6 +6405,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1197062534",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "QUANTUM VORTEX",
+      "channelUrl": "https://www.youtube.com/channel/UCWyxnjTnDEF4SUdTlzfbOUg",
+      "phoneNumber": "+6282218264512",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-11-29 11:48:50",
+      "expiresAt": 1795953230555
+    },
+    {
       "id": "1191558564",
       "userId": "user-1792329257506",
       "userName": "Muhammad Ahmad",
@@ -8110,5 +8127,5 @@
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-29T11:48:25.332Z"
+  "updatedAt": "2026-11-29T11:48:51.655Z"
 }
