@@ -6405,6 +6405,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1197573412",
+      "userId": "user-1792143539742",
+      "userName": "Atif M Altaf",
+      "userEmail": "atifmaltaf2004@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Избранные Божьим Светом",
+      "channelUrl": "https://www.youtube.com/channel/UC1m1unPRbbAp15baDs8vmsw",
+      "phoneNumber": "+6285624646549",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-11-29 14:17:39",
+      "expiresAt": 1795962159426
+    },
+    {
       "id": "1197543567",
       "userId": "user-1792242533886",
       "userName": "Faizan Zubair",
@@ -8144,5 +8161,5 @@
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-29T14:09:06.950Z"
+  "updatedAt": "2026-11-29T14:17:39.549Z"
 }
