@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/storeContext';
 import {
   ProxyRecord,
@@ -9,6 +9,10 @@ import {
   PROXY_PERIOD_OPTIONS,
   ProxyPeriodOption,
   UserProfile,
+  ProxyDepositRequest,
+  ProxyClientUser,
+  PaymentAccountsConfig,
+  DEFAULT_PAYMENT_ACCOUNTS,
 } from '@/types';
 import {
   Globe,
@@ -82,7 +86,17 @@ export const ProxiesManager: React.FC = () => {
   } = useApp();
 
   // Navigation sub-tab for CEO
-  const [activeSubTab, setActiveSubTab] = useState<'proxies' | 'khata'>('proxies');
+  const [activeSubTab, setActiveSubTab] = useState<'proxies' | 'khata' | 'clients'>('proxies');
+
+  // External store & deposits states (CEO only)
+  const [externalDeposits, setExternalDeposits] = useState<ProxyDepositRequest[]>([]);
+  const [externalClients, setExternalClients] = useState<ProxyClientUser[]>([]);
+  const [loadingExternalData, setLoadingExternalData] = useState(false);
+  const [paymentAccountsConfig, setPaymentAccountsConfig] = useState<PaymentAccountsConfig>(DEFAULT_PAYMENT_ACCOUNTS);
+  const [editingAccounts, setEditingAccounts] = useState(false);
+  const [tempAccounts, setTempAccounts] = useState<PaymentAccountsConfig>(DEFAULT_PAYMENT_ACCOUNTS);
+  const [adjustBalanceClient, setAdjustBalanceClient] = useState<ProxyClientUser | null>(null);
+  const [newBalanceInput, setNewBalanceInput] = useState<string>('');
 
   // Purchase Modal states
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
@@ -273,6 +287,109 @@ export const ProxiesManager: React.FC = () => {
       setTimeout(() => setActionSuccess(null), 3000);
     }
   };
+
+  const fetchExternalData = async () => {
+    setLoadingExternalData(true);
+    try {
+      const res = await fetch('/api/client-deposits?all=true');
+      const data = await res.json();
+      if (data.success) {
+        if (data.deposits) setExternalDeposits(data.deposits);
+        if (data.clients) setExternalClients(data.clients);
+        if (data.paymentAccounts) {
+          setPaymentAccountsConfig(data.paymentAccounts);
+          setTempAccounts(data.paymentAccounts);
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoadingExternalData(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isPrivilegedOwner) {
+      fetchExternalData();
+    }
+  }, [isPrivilegedOwner]);
+
+  const handleReviewDeposit = async (depositId: string, status: 'APPROVED' | 'REJECTED') => {
+    try {
+      const res = await fetch('/api/client-deposits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'reviewDeposit',
+          depositId,
+          status,
+          reviewedBy: `${currentUser?.name || 'Waqas Gill'} (CEO)`,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setActionSuccess(data.message);
+        fetchExternalData();
+        setTimeout(() => setActionSuccess(null), 4000);
+      } else {
+        setActionError(data.error || 'Failed to review deposit');
+      }
+    } catch (e: any) {
+      setActionError(e.message);
+    }
+  };
+
+  const handleSavePaymentAccounts = async () => {
+    try {
+      const res = await fetch('/api/client-deposits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'updatePaymentAccounts',
+          paymentAccounts: tempAccounts,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPaymentAccountsConfig(data.paymentAccounts);
+        setEditingAccounts(false);
+        setActionSuccess('Payment accounts updated successfully!');
+        setTimeout(() => setActionSuccess(null), 3000);
+      } else {
+        setActionError(data.error);
+      }
+    } catch (e: any) {
+      setActionError(e.message);
+    }
+  };
+
+  const handleAdjustBalance = async () => {
+    if (!adjustBalanceClient) return;
+    const val = Number(newBalanceInput);
+    if (isNaN(val)) return;
+    try {
+      const res = await fetch('/api/client-deposits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'adjustBalance',
+          clientId: adjustBalanceClient.id,
+          newBalance: val,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setActionSuccess(`Client balance updated to $${val.toFixed(2)}`);
+        setAdjustBalanceClient(null);
+        fetchExternalData();
+        setTimeout(() => setActionSuccess(null), 3000);
+      }
+    } catch (e: any) {
+      setActionError(e.message);
+    }
+  };
+
+  const pendingDepositsCount = externalDeposits.filter((d) => d.status === 'PENDING').length;
 
   // Selected statement transactions & user details
   const activeStatementUser = users.find((u) => u.id === statementUserId);
@@ -483,6 +600,23 @@ export const ProxiesManager: React.FC = () => {
             {totalTeamBalanceDue > 0 && (
               <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-amber-400 text-slate-950">
                 ${totalTeamBalanceDue.toFixed(2)} Due
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab('clients')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+              activeSubTab === 'clients'
+                ? 'bg-[#c4f042] text-[#0d1505] shadow-[0_0_15px_rgba(196,240,66,0.3)]'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>External Store &amp; Deposits ({externalClients.length} Clients)</span>
+            {pendingDepositsCount > 0 && (
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-[#c4f042] text-slate-950 animate-pulse">
+                {pendingDepositsCount} PENDING
               </span>
             )}
           </button>
@@ -1030,6 +1164,453 @@ export const ProxiesManager: React.FC = () => {
                   })}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          VIEW 3: EXTERNAL CLIENTS & DEPOSIT REQUESTS (CEO ONLY)
+         ========================================================================= */}
+      {activeSubTab === 'clients' && isPrivilegedOwner && (
+        <div className="space-y-6">
+          {/* Top KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400">Total External Clients</span>
+                <div className="p-2 rounded-lg bg-[#c4f042]/10 text-[#c4f042]">
+                  <Users className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-2xl font-black text-white">{externalClients.length}</span>
+                <span className="text-xs text-slate-400">Registered</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">proxy.empirenexs.com Users</p>
+            </div>
+
+            <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400">Pending Deposits</span>
+                <div className={`p-2 rounded-lg ${pendingDepositsCount > 0 ? 'bg-amber-500/10 text-amber-400' : 'bg-slate-800 text-slate-500'}`}>
+                  <Clock className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className={`text-2xl font-black ${pendingDepositsCount > 0 ? 'text-amber-400' : 'text-white'}`}>
+                  {pendingDepositsCount}
+                </span>
+                <span className="text-xs text-slate-400">Awaiting Verification</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Requires 1-Click Approval</p>
+            </div>
+
+            <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400">Approved Wallet Total</span>
+                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+                  <Wallet className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-2xl font-black text-emerald-400">
+                  ${externalClients.reduce((acc, c) => acc + (Number(c.walletBalance) || 0), 0).toFixed(2)}
+                </span>
+                <span className="text-xs text-slate-400">USD</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Active Client Wallets</p>
+            </div>
+
+            <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400">USD to PKR Rate</span>
+                <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+                  <Coins className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-2xl font-black text-white">
+                  Rs {paymentAccountsConfig.usdToPkrRate || 280}
+                </span>
+                <span className="text-xs text-slate-400">per USD</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Store Conversion Rate</p>
+            </div>
+          </div>
+
+          {/* SECTION 1: PENDING DEPOSIT REQUESTS */}
+          <div className="rounded-2xl border border-[#232732] bg-[#161820] p-5 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-400" />
+                  <span>Pending Deposit Requests ({pendingDepositsCount})</span>
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Clients who deposited funds and submitted Transaction IDs (TID). Approve to credit their wallet instantly.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={fetchExternalData}
+                disabled={loadingExternalData}
+                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 flex items-center gap-1.5 transition"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loadingExternalData ? 'animate-spin text-[#c4f042]' : ''}`} />
+                <span>Refresh</span>
+              </button>
+            </div>
+
+            {externalDeposits.filter((d) => d.status === 'PENDING').length === 0 ? (
+              <div className="p-8 text-center text-xs text-slate-500 bg-[#111317] rounded-xl border border-[#232732]">
+                <CheckCircle2 className="w-8 h-8 text-emerald-500/60 mx-auto mb-2" />
+                <span>All caught up! No pending deposit requests to review.</span>
+              </div>
+            ) : (
+              <div className="grid gap-3">
+                {externalDeposits
+                  .filter((d) => d.status === 'PENDING')
+                  .map((dep) => (
+                    <div
+                      key={dep.id}
+                      className="p-4 rounded-xl bg-[#111317] border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-white text-sm">{dep.clientName}</span>
+                          <span className="text-xs text-slate-400">({dep.clientEmail})</span>
+                          {dep.clientWhatsapp && (
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">
+                              WA: {dep.clientWhatsapp}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                          <span className="font-bold text-emerald-400 font-mono text-sm">
+                            ${dep.amountUsd.toFixed(2)} USD
+                          </span>
+                          <span className="text-slate-500">|</span>
+                          <span className="font-semibold text-slate-200">
+                            Rs {dep.amountPkr.toLocaleString()} PKR
+                          </span>
+                          <span className="text-slate-500">|</span>
+                          <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 uppercase font-mono text-[10px]">
+                            {dep.method}
+                          </span>
+                          <span className="text-slate-500">|</span>
+                          <span className="text-slate-400 font-mono flex items-center gap-1">
+                            TID: <strong className="text-white">{dep.transactionId}</strong>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(dep.transactionId);
+                                setCopiedKey(dep.id);
+                                setTimeout(() => setCopiedKey(null), 2000);
+                              }}
+                              className="text-slate-500 hover:text-white p-0.5"
+                            >
+                              {copiedKey === dep.id ? <Check className="w-3 h-3 text-[#c4f042]" /> : <Copy className="w-3 h-3" />}
+                            </button>
+                          </span>
+                        </div>
+                        {dep.notes && (
+                          <div className="text-[11px] text-slate-400 italic">Note: "{dep.notes}"</div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleReviewDeposit(dep.id, 'APPROVED')}
+                          className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Approve &amp; Credit ${dep.amountUsd.toFixed(2)}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (confirm('Are you sure you want to reject this deposit request?')) {
+                              handleReviewDeposit(dep.id, 'REJECTED');
+                            }
+                          }}
+                          className="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition"
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </div>
+
+          {/* SECTION 2: REGISTERED EXTERNAL CLIENTS */}
+          <div className="rounded-2xl border border-[#232732] bg-[#161820] p-5 shadow-xl space-y-4">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#c4f042]" />
+              <span>Registered Clients &amp; Wallets ({externalClients.length})</span>
+            </h3>
+
+            {externalClients.length === 0 ? (
+              <div className="p-8 text-center text-xs text-slate-500 bg-[#111317] rounded-xl border border-[#232732]">
+                No external clients have registered yet. Once people sign up on proxy.empirenexs.com, they will appear here.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#232732] text-slate-400 font-semibold">
+                      <th className="pb-3 px-3">Client</th>
+                      <th className="pb-3 px-3">Email &amp; WhatsApp</th>
+                      <th className="pb-3 px-3">Wallet Balance</th>
+                      <th className="pb-3 px-3">Status</th>
+                      <th className="pb-3 px-3">Registered</th>
+                      <th className="pb-3 px-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#232732]/60">
+                    {externalClients.map((c) => (
+                      <tr key={c.id} className="hover:bg-[#1a1d26]">
+                        <td className="py-3 px-3 font-bold text-white">{c.name}</td>
+                        <td className="py-3 px-3 text-slate-300">
+                          <div>{c.email}</div>
+                          {c.whatsapp && <div className="text-[10px] text-slate-500">{c.whatsapp}</div>}
+                        </td>
+                        <td className="py-3 px-3 font-mono font-bold text-emerald-400 text-sm">
+                          ${Number(c.walletBalance || 0).toFixed(2)} USD
+                        </td>
+                        <td className="py-3 px-3">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            {c.status}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 text-slate-400 font-mono text-[11px]">
+                          {new Date(c.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="py-3 px-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAdjustBalanceClient(c);
+                              setNewBalanceInput(String(c.walletBalance || 0));
+                            }}
+                            className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                          >
+                            Adjust Balance
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          {/* SECTION 3: CEO PAYMENT ACCOUNTS & RATE CONFIG */}
+          <div className="rounded-2xl border border-[#232732] bg-[#161820] p-5 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <CreditCard className="w-4 h-4 text-[#c4f042]" />
+                  <span>Deposit Accounts &amp; USD-to-PKR Conversion Rate</span>
+                </h3>
+                <p className="text-xs text-slate-400">
+                  These bank/wallet accounts are shown to external clients when they click "Add Funds" on proxy.empirenexs.com.
+                </p>
+              </div>
+              {!editingAccounts ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTempAccounts(paymentAccountsConfig);
+                    setEditingAccounts(true);
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#c4f042] hover:bg-[#b4eb28] text-slate-950 font-bold text-xs transition"
+                >
+                  Edit Accounts
+                </button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingAccounts(false)}
+                    className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSavePaymentAccounts}
+                    className="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              {/* USD to PKR Rate */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-[#c4f042] block">Exchange Rate</span>
+                <label className="text-xs text-slate-400 block">1 USD to PKR</label>
+                {editingAccounts ? (
+                  <input
+                    type="number"
+                    value={tempAccounts.usdToPkrRate}
+                    onChange={(e) => setTempAccounts({ ...tempAccounts, usdToPkrRate: Number(e.target.value) })}
+                    className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                  />
+                ) : (
+                  <div className="text-base font-bold text-white font-mono">
+                    Rs {paymentAccountsConfig.usdToPkrRate || 280}
+                  </div>
+                )}
+              </div>
+
+              {/* Easypaisa */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-emerald-400 block">Easypaisa</span>
+                {editingAccounts ? (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={tempAccounts.easypaisaTitle}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, easypaisaTitle: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Number"
+                      value={tempAccounts.easypaisaNumber}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, easypaisaNumber: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="text-xs text-white font-semibold">{paymentAccountsConfig.easypaisaTitle}</div>
+                    <div className="text-xs text-[#c4f042] font-mono font-bold">{paymentAccountsConfig.easypaisaNumber}</div>
+                  </>
+                )}
+              </div>
+
+              {/* JazzCash */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-amber-400 block">JazzCash</span>
+                {editingAccounts ? (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={tempAccounts.jazzcashTitle}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, jazzcashTitle: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Number"
+                      value={tempAccounts.jazzcashNumber}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, jazzcashNumber: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="text-xs text-white font-semibold">{paymentAccountsConfig.jazzcashTitle}</div>
+                    <div className="text-xs text-amber-300 font-mono font-bold">{paymentAccountsConfig.jazzcashNumber}</div>
+                  </>
+                )}
+              </div>
+
+              {/* SadaPay */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-cyan-400 block">SadaPay</span>
+                {editingAccounts ? (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Title"
+                      value={tempAccounts.sadapayTitle}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, sadapayTitle: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Number"
+                      value={tempAccounts.sadapayNumber}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, sadapayNumber: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="text-xs text-white font-semibold">{paymentAccountsConfig.sadapayTitle}</div>
+                    <div className="text-xs text-cyan-300 font-mono font-bold">{paymentAccountsConfig.sadapayNumber}</div>
+                  </>
+                )}
+              </div>
+
+              {/* Bank Transfer */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-blue-400 block">Bank Account</span>
+                {editingAccounts ? (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Bank Name"
+                      value={tempAccounts.bankName}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, bankName: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Account Title"
+                      value={tempAccounts.bankTitle}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, bankTitle: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
+                    />
+                    <input
+                      type="text"
+                      placeholder="IBAN"
+                      value={tempAccounts.bankIban}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, bankIban: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="text-xs text-white font-semibold">{paymentAccountsConfig.bankName}</div>
+                    <div className="text-[11px] text-slate-300">{paymentAccountsConfig.bankTitle}</div>
+                    <div className="text-[10px] text-blue-300 font-mono font-bold truncate">{paymentAccountsConfig.bankIban}</div>
+                  </>
+                )}
+              </div>
+
+              {/* USDT Crypto */}
+              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
+                <span className="text-[10px] uppercase font-bold text-emerald-400 block">USDT (TRC-20)</span>
+                {editingAccounts ? (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Address"
+                      value={tempAccounts.usdtAddress}
+                      onChange={(e) => setTempAccounts({ ...tempAccounts, usdtAddress: e.target.value })}
+                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="text-xs text-slate-400">{paymentAccountsConfig.usdtNetwork}</div>
+                    <div className="text-[11px] text-emerald-300 font-mono font-bold truncate">{paymentAccountsConfig.usdtAddress}</div>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -1618,6 +2199,65 @@ export const ProxiesManager: React.FC = () => {
               >
                 Close Statement
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          MODAL 5: ADJUST EXTERNAL CLIENT WALLET BALANCE (CEO ONLY)
+         ========================================================================= */}
+      {adjustBalanceClient && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-[#161820] border border-[#232732] rounded-3xl p-6 shadow-2xl relative text-xs">
+            <div className="flex items-center justify-between mb-4 border-b border-[#232732] pb-3">
+              <div className="flex items-center gap-2">
+                <Wallet className="w-5 h-5 text-[#c4f042]" />
+                <h3 className="text-base font-bold text-white">Adjust Client Wallet</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAdjustBalanceClient(null)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <span className="text-slate-400">Client:</span>
+                <span className="ml-2 font-bold text-white">{adjustBalanceClient.name}</span>
+                <span className="ml-2 text-slate-500">({adjustBalanceClient.email})</span>
+              </div>
+
+              <div>
+                <label className="block text-slate-400 mb-1">New Balance in USD ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={newBalanceInput}
+                  onChange={(e) => setNewBalanceInput(e.target.value)}
+                  className="w-full bg-[#111317] border border-[#2f3545] rounded-xl px-3 py-2 text-sm text-white font-mono font-bold focus:outline-none focus:border-[#c4f042]"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAdjustBalanceClient(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAdjustBalance}
+                  className="px-4 py-2 rounded-xl bg-[#c4f042] text-slate-950 font-bold hover:bg-[#b4eb28]"
+                >
+                  Save New Balance
+                </button>
+              </div>
             </div>
           </div>
         </div>

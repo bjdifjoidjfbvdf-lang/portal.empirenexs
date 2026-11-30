@@ -1,0 +1,297 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getCloudDatabase, saveCloudDatabase } from '@/lib/cloudDb';
+import { ClientProxyRecord } from '@/types';
+
+export const dynamic = 'force-dynamic';
+
+const DEFAULT_PROXY6_API_KEY = '31e70f0958-42f8755ad4-890c13f45a';
+
+// Agreed user pricing for prepaid wallet customers
+const PROXY_PRICING: Record<number, number> = {
+  7: 0.50,
+  14: 1.00,
+  28: 2.00,
+};
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const clientId = searchParams.get('clientId');
+    const action = searchParams.get('action');
+
+    const db = await getCloudDatabase();
+    const apiKey = (db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY || DEFAULT_PROXY6_API_KEY).trim();
+
+    // 1. GET STOCK & AVAILABLE COUNTRIES
+    if (action === 'stock') {
+      const countries = [
+        { code: 'DE', name: 'Germany' },
+        { code: 'NL', name: 'Netherlands' },
+        { code: 'FR', name: 'France' },
+        { code: 'CA', name: 'Canada' },
+        { code: 'ES', name: 'Spain' },
+        { code: 'PL', name: 'Poland' },
+        { code: 'AU', name: 'Australia' },
+        { code: 'GB', name: 'United Kingdom' },
+        { code: 'US', name: 'United States' },
+      ];
+
+      // Fetch stock in parallel for top countries
+      const stockList = await Promise.all(
+        countries.map(async (c) => {
+          try {
+            const res = await fetch(`https://px6.link/api/${apiKey}/getcount/?country=${c.code.toLowerCase()}&version=4`, {
+              cache: 'no-store',
+            });
+            const data = await res.json();
+            return {
+              ...c,
+              count: typeof data.count === 'number' ? data.count : 0,
+            };
+          } catch {
+            return { ...c, count: 0 };
+          }
+        })
+      );
+
+      return NextResponse.json({
+        success: true,
+        stock: stockList,
+        rates: PROXY_PRICING,
+      });
+    }
+
+    // 2. GET CLIENT PROXIES
+    if (clientId) {
+      const allProxies = db.clientProxies || [];
+      const clientProxies = allProxies
+        .filter((p) => p.clientId === clientId)
+        .map((p) => {
+          // Check if expired
+          const isExpired = new Date(p.expiresAt).getTime() < Date.now();
+          return {
+            ...p,
+            status: isExpired ? ('EXPIRED' as const) : ('ACTIVE' as const),
+          };
+        })
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+      return NextResponse.json({
+        success: true,
+        proxies: clientProxies,
+        rates: PROXY_PRICING,
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      rates: PROXY_PRICING,
+    });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const { action } = body;
+    const db = await getCloudDatabase();
+    const clients = db.proxyClients || [];
+    const proxies = db.clientProxies || [];
+    const apiKey = (db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY || DEFAULT_PROXY6_API_KEY).trim();
+
+    // 1. BUY DEDICATED IPV4 PROXY
+    if (action === 'buy') {
+      const { clientId, country = 'de', periodDays = 7, type = 'http' } = body;
+
+      const numPeriod = Number(periodDays);
+      const cost = PROXY_PRICING[numPeriod];
+      if (!cost) {
+        return NextResponse.json(
+          { success: false, error: 'Invalid rental period. Allowed periods: 7, 14, or 28 days.' },
+          { status: 400 }
+        );
+      }
+
+      const clientIndex = clients.findIndex((c) => c.id === clientId);
+      if (clientIndex === -1) {
+        return NextResponse.json({ success: false, error: 'Client account not found.' }, { status: 404 });
+      }
+
+      const client = clients[clientIndex];
+      const currentBalance = Number(client.walletBalance) || 0;
+
+      // STRICT PREPAID CHECK: Must have sufficient balance
+      if (currentBalance < cost) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Insufficient wallet balance. You have $${currentBalance.toFixed(2)}, but $${cost.toFixed(2)} is required for ${numPeriod} days. Please add funds to your wallet to continue.`,
+            requiredAmount: cost,
+            currentBalance: currentBalance,
+          },
+          { status: 400 }
+        );
+      }
+
+      const cleanCountry = country.toLowerCase().trim();
+
+      // Check stock on Proxy6
+      try {
+        const countUrl = `https://px6.link/api/${apiKey}/getcount/?country=${cleanCountry}&version=4`;
+        const countRes = await fetch(countUrl, { cache: 'no-store' });
+        const countData = await countRes.json();
+        if (countData.status === 'yes' && typeof countData.count === 'number' && countData.count <= 0) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: `Stock Alert: Currently 0 proxies are in stock for "${cleanCountry.toUpperCase()}" on Proxy6. Please select an in-stock country (such as Germany DE, Canada CA, Netherlands NL, France FR, or Spain ES).`,
+            },
+            { status: 400 }
+          );
+        }
+      } catch (countErr) {
+        console.warn('Proxy6 stock pre-check failed, continuing to buy attempt:', countErr);
+      }
+
+      // Execute buy on Proxy6
+      const buyUrl = `https://px6.link/api/${apiKey}/buy/?count=1&period=${numPeriod}&country=${cleanCountry}&version=4&type=${type}`;
+      const res = await fetch(buyUrl, { cache: 'no-store' });
+      const data = await res.json();
+
+      if (data.status !== 'yes' || !data.list) {
+        let friendlyError = data.error || 'Proxy provider declined request.';
+        if (data.error_id === 300 || friendlyError.toLowerCase().includes('active proxy allow')) {
+          friendlyError = `Stock Alert: Currently 0 proxies are in stock for "${cleanCountry.toUpperCase()}". Please select another country (e.g. Germany DE, Netherlands NL, France FR, Canada CA).`;
+        } else if (data.error_id === 110) {
+          friendlyError = `Provider maintenance: Main proxy server balance is low. Admin has been notified.`;
+        }
+        return NextResponse.json({ success: false, error: friendlyError }, { status: 400 });
+      }
+
+      const firstKey = Object.keys(data.list)[0];
+      const item = data.list[firstKey];
+
+      // Deduct balance from client
+      const newBalance = Number((currentBalance - cost).toFixed(2));
+      clients[clientIndex] = {
+        ...client,
+        walletBalance: newBalance,
+      };
+
+      const newProxyRecord: ClientProxyRecord = {
+        id: `cp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        clientId: client.id,
+        clientName: client.name,
+        clientEmail: client.email,
+        proxy6Id: String(item.id || firstKey),
+        ip: item.ip,
+        port: Number(item.port),
+        user: item.user,
+        pass: item.pass,
+        type: (item.type || type || 'http') as 'http' | 'socks',
+        country: (item.country || cleanCountry).toUpperCase(),
+        periodDays: numPeriod,
+        costUsd: cost,
+        status: 'ACTIVE',
+        createdAt: new Date().toISOString(),
+        expiresAt: item.date_end || new Date(Date.now() + numPeriod * 86400000).toISOString(),
+      };
+
+      const updatedProxies = [newProxyRecord, ...proxies];
+      await saveCloudDatabase({
+        proxyClients: clients,
+        clientProxies: updatedProxies,
+      });
+
+      return NextResponse.json({
+        success: true,
+        proxy: newProxyRecord,
+        newBalance: newBalance,
+        message: `Dedicated IPv4 proxy for ${cleanCountry.toUpperCase()} successfully activated for ${numPeriod} days!`,
+      });
+    }
+
+    // 2. RENEW / PROLONG PROXY
+    if (action === 'renew') {
+      const { clientId, proxyId, periodDays = 7 } = body;
+
+      const numPeriod = Number(periodDays);
+      const cost = PROXY_PRICING[numPeriod];
+      if (!cost) {
+        return NextResponse.json({ success: false, error: 'Invalid renewal period.' }, { status: 400 });
+      }
+
+      const clientIndex = clients.findIndex((c) => c.id === clientId);
+      if (clientIndex === -1) {
+        return NextResponse.json({ success: false, error: 'Client not found.' }, { status: 404 });
+      }
+
+      const client = clients[clientIndex];
+      const currentBalance = Number(client.walletBalance) || 0;
+
+      if (currentBalance < cost) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Insufficient wallet balance to renew. Available: $${currentBalance.toFixed(2)}, Required: $${cost.toFixed(2)}.`,
+          },
+          { status: 400 }
+        );
+      }
+
+      const proxyIndex = proxies.findIndex((p) => p.id === proxyId && p.clientId === clientId);
+      if (proxyIndex === -1) {
+        return NextResponse.json({ success: false, error: 'Proxy record not found.' }, { status: 404 });
+      }
+
+      const proxyRecord = proxies[proxyIndex];
+
+      // Call Proxy6 prolong API
+      const prolongUrl = `https://px6.link/api/${apiKey}/prolong/?period=${numPeriod}&ids=${proxyRecord.proxy6Id}`;
+      const res = await fetch(prolongUrl, { cache: 'no-store' });
+      const data = await res.json();
+
+      if (data.status !== 'yes') {
+        return NextResponse.json({ success: false, error: data.error || 'Failed to prolong proxy on provider.' }, { status: 400 });
+      }
+
+      // Deduct balance
+      const newBalance = Number((currentBalance - cost).toFixed(2));
+      clients[clientIndex] = {
+        ...client,
+        walletBalance: newBalance,
+      };
+
+      // Extend expiration
+      const currentExpiry = new Date(proxyRecord.expiresAt).getTime();
+      const baseTime = currentExpiry > Date.now() ? currentExpiry : Date.now();
+      const newExpiry = new Date(baseTime + numPeriod * 86400000).toISOString();
+
+      proxies[proxyIndex] = {
+        ...proxyRecord,
+        status: 'ACTIVE',
+        expiresAt: newExpiry,
+        lastRenewedAt: new Date().toISOString(),
+      };
+
+      await saveCloudDatabase({
+        proxyClients: clients,
+        clientProxies: proxies,
+      });
+
+      return NextResponse.json({
+        success: true,
+        proxy: proxies[proxyIndex],
+        newBalance: newBalance,
+        message: `Proxy renewed for ${numPeriod} days!`,
+      });
+    }
+
+    return NextResponse.json({ success: false, error: 'Unknown action' }, { status: 400 });
+  } catch (error: any) {
+    console.error('[ClientProxy] Error:', error);
+    return NextResponse.json({ success: false, error: error.message || 'Internal server error' }, { status: 500 });
+  }
+}

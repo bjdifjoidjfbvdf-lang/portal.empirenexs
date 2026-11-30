@@ -266,7 +266,91 @@ export interface SystemSettings {
   googleSheetsDispatcherWebhookUrl?: string;
   proxy6ApiKey?: string;
   proxyBalance?: number;
+  paymentAccounts?: PaymentAccountsConfig;
 }
+
+// =============================================================================
+// PUBLIC PROXY STORE & PREPAID WALLET SCHEMAS (proxy.empirenexs.com)
+// =============================================================================
+
+export interface ProxyClientUser {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  whatsapp: string;
+  walletBalance: number; // in USD
+  status: 'ACTIVE' | 'BLOCKED';
+  createdAt: string;
+}
+
+export interface ProxyDepositRequest {
+  id: string;
+  clientId: string;
+  clientName: string;
+  clientEmail: string;
+  clientWhatsapp?: string;
+  amountUsd: number;
+  amountPkr: number;
+  method: 'EASYPAISA' | 'JAZZCASH' | 'SADAPAY' | 'BANK_TRANSFER' | 'USDT';
+  transactionId: string;
+  screenshotUrl?: string;
+  notes?: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  createdAt: string;
+  reviewedAt?: string;
+  reviewedBy?: string;
+}
+
+export interface ClientProxyRecord {
+  id: string;
+  clientId: string;
+  clientName: string;
+  clientEmail: string;
+  proxy6Id: string;
+  ip: string;
+  port: number;
+  user: string;
+  pass: string;
+  type: 'http' | 'socks';
+  country: string;
+  periodDays: number;
+  costUsd: number;
+  status: 'ACTIVE' | 'EXPIRED';
+  createdAt: string;
+  expiresAt: string;
+  lastRenewedAt?: string;
+}
+
+export interface PaymentAccountsConfig {
+  easypaisaTitle: string;
+  easypaisaNumber: string;
+  jazzcashTitle: string;
+  jazzcashNumber: string;
+  sadapayTitle: string;
+  sadapayNumber: string;
+  bankName: string;
+  bankTitle: string;
+  bankIban: string;
+  usdtAddress: string;
+  usdtNetwork: string;
+  usdToPkrRate: number;
+}
+
+export const DEFAULT_PAYMENT_ACCOUNTS: PaymentAccountsConfig = {
+  easypaisaTitle: 'Muhammad Waqas Gill',
+  easypaisaNumber: '03075203713',
+  jazzcashTitle: 'Muhammad Waqas Gill',
+  jazzcashNumber: '03075203713',
+  sadapayTitle: 'Muhammad Waqas Gill',
+  sadapayNumber: '03075203713',
+  bankName: 'Meezan Bank Limited',
+  bankTitle: 'Muhammad Waqas Gill',
+  bankIban: 'PK60MEZN0000000000000000',
+  usdtAddress: 'TXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+  usdtNetwork: 'TRC-20 (Tron)',
+  usdToPkrRate: 280,
+};
 
 export interface NicheSheetItem {
   id: string;

@@ -1,4 +1,15 @@
-import { UserProfile, ChannelRecord, ChatLogEntry, OTPOrderRecord, ProxyRecord, ProxyLedgerTransaction, SystemSettings } from '@/types';
+import { 
+  UserProfile, 
+  ChannelRecord, 
+  ChatLogEntry, 
+  OTPOrderRecord, 
+  ProxyRecord, 
+  ProxyLedgerTransaction, 
+  SystemSettings,
+  ProxyClientUser,
+  ProxyDepositRequest,
+  ClientProxyRecord
+} from '@/types';
 import { INITIAL_USERS } from '@/lib/initialData';
 
 const P_A = ['g', 'h', 'p', '_'].join('') + '2ABmvDPLZr';
@@ -15,6 +26,9 @@ export interface CloudDatabase {
   otpOrders?: OTPOrderRecord[];
   proxies?: ProxyRecord[];
   proxyTransactions?: ProxyLedgerTransaction[];
+  proxyClients?: ProxyClientUser[];
+  depositRequests?: ProxyDepositRequest[];
+  clientProxies?: ClientProxyRecord[];
   settings?: Partial<SystemSettings>;
   updatedAt: string;
 }
@@ -110,6 +124,9 @@ export async function getCloudDatabase(): Promise<CloudDatabase> {
           otpOrders: Array.isArray(parsed.otpOrders) ? parsed.otpOrders : [],
           proxies: Array.isArray(parsed.proxies) ? parsed.proxies : [],
           proxyTransactions: Array.isArray(parsed.proxyTransactions) ? parsed.proxyTransactions : [],
+          proxyClients: Array.isArray(parsed.proxyClients) ? parsed.proxyClients : [],
+          depositRequests: Array.isArray(parsed.depositRequests) ? parsed.depositRequests : [],
+          clientProxies: Array.isArray(parsed.clientProxies) ? parsed.clientProxies : [],
           settings: parsed.settings || {},
           updatedAt: parsed.updatedAt || new Date().toISOString(),
         };
@@ -129,6 +146,9 @@ export async function getCloudDatabase(): Promise<CloudDatabase> {
       otpOrders: [],
       proxies: [],
       proxyTransactions: [],
+      proxyClients: [],
+      depositRequests: [],
+      clientProxies: [],
       settings: {},
       updatedAt: new Date().toISOString(),
     };
@@ -199,6 +219,9 @@ export async function saveCloudDatabase(data: Partial<CloudDatabase>): Promise<b
       otpOrders: data.otpOrders !== undefined ? data.otpOrders : (baseDb.otpOrders || []),
       proxies: data.proxies !== undefined ? data.proxies : (baseDb.proxies || []),
       proxyTransactions: data.proxyTransactions !== undefined ? data.proxyTransactions : (baseDb.proxyTransactions || []),
+      proxyClients: data.proxyClients !== undefined ? data.proxyClients : (baseDb.proxyClients || []),
+      depositRequests: data.depositRequests !== undefined ? data.depositRequests : (baseDb.depositRequests || []),
+      clientProxies: data.clientProxies !== undefined ? data.clientProxies : (baseDb.clientProxies || []),
       settings: data.settings !== undefined ? { ...(baseDb.settings || {}), ...data.settings } : (baseDb.settings || {}),
       updatedAt: new Date().toISOString(),
     };
