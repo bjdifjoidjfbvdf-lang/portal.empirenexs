@@ -6421,6 +6421,32 @@
       "timestamp": "04:48 PM",
       "createdAt": "2026-11-29T11:48:24.143Z",
       "month": "2026-11"
+    },
+    {
+      "id": "log-msg-1796035998445",
+      "userId": "user-1796035751061",
+      "userName": "Syed Osama",
+      "userEmail": "jexanews@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Mujhy verification k lye number do",
+      "timestamp": "03:53 PM",
+      "createdAt": "2026-11-30T10:53:18.445Z",
+      "month": "2026-11"
+    },
+    {
+      "id": "log-msg-sop-1796035998445",
+      "userId": "user-1796035751061",
+      "userName": "Syed Osama",
+      "userEmail": "jexanews@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "🏢 **EmpireNexs Management & Contact Info:**\n- **Founder & CEO:** Waqas Gill (Musafirkhana HQ)\n- **Official WhatsApp:** `+923075203713` (https://wa.me/923075203713)\n- **Email:** `muhammadwaqasmwg@gmail.com`\n- **Co-Founder:** Saim Chaudhry (Bahawalpur)\n- **Branch Head:** Zainab Athar (Rahim Yar Khan)\n- **Daily Niche Quota:** Max 2 script topics per team member per 24 hours.\n- **Phone Verification:** 1 number per user per day via Indonesia Hero-SMS numbers ($0.036). Zero duplicate numbers.\n- **Data Isolation:** Students aur creators ka Google Sheet data strictly private aur isolated rehta hai.",
+      "timestamp": "03:53 PM",
+      "createdAt": "2026-11-30T10:53:18.445Z",
+      "month": "2026-11"
     }
   ],
   "otpOrders": [
@@ -8213,5 +8239,5 @@
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-30T10:50:27.700Z"
+  "updatedAt": "2026-11-30T10:53:18.898Z"
 }
