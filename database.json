@@ -635,6 +635,25 @@
       "personalGoogleSheetUrl": "",
       "joinedAt": "2026-11-25",
       "emailVerified": true
+    },
+    {
+      "id": "user-1796035751061",
+      "name": "Syed Osama",
+      "username": "syedosama",
+      "email": "jexanews@gmail.com",
+      "password": "Usama@1234",
+      "phone": "+923112550523",
+      "address": "",
+      "role": "TEAM_MEMBER",
+      "designation": "Senior Video Editor",
+      "branchId": "musafirkhana",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+      "canAccessAllBranches": false,
+      "status": "PENDING",
+      "joiningType": "PERCENTAGE",
+      "personalGoogleSheetUrl": "",
+      "joinedAt": "2026-11-30",
+      "emailVerified": true
     }
   ],
   "channels": [
@@ -8193,5 +8212,5 @@
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-30T08:09:06.197Z"
+  "updatedAt": "2026-11-30T10:49:11.309Z"
 }
