@@ -1527,34 +1527,6 @@ export const ProxiesManager: React.FC = () => {
                 )}
               </div>
 
-              {/* SadaPay */}
-              <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
-                <span className="text-[10px] uppercase font-bold text-cyan-400 block">SadaPay</span>
-                {editingAccounts ? (
-                  <>
-                    <input
-                      type="text"
-                      placeholder="Title"
-                      value={tempAccounts.sadapayTitle}
-                      onChange={(e) => setTempAccounts({ ...tempAccounts, sadapayTitle: e.target.value })}
-                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white mb-1"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Number"
-                      value={tempAccounts.sadapayNumber}
-                      onChange={(e) => setTempAccounts({ ...tempAccounts, sadapayNumber: e.target.value })}
-                      className="w-full bg-[#161820] border border-[#2f3545] rounded-lg px-2.5 py-1 text-xs text-white font-mono"
-                    />
-                  </>
-                ) : (
-                  <>
-                    <div className="text-xs text-white font-semibold">{paymentAccountsConfig.sadapayTitle}</div>
-                    <div className="text-xs text-cyan-300 font-mono font-bold">{paymentAccountsConfig.sadapayNumber}</div>
-                  </>
-                )}
-              </div>
-
               {/* Bank Transfer */}
               <div className="bg-[#111317] p-3.5 rounded-xl border border-[#232732] space-y-1">
                 <span className="text-[10px] uppercase font-bold text-blue-400 block">Bank Account</span>

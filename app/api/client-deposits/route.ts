@@ -12,9 +12,21 @@ export async function GET(req: NextRequest) {
 
     const db = await getCloudDatabase();
     const deposits = db.depositRequests || [];
+    
+    // Ensure clean payment accounts with user's updated phone and title
+    const rawAccounts = db.settings?.paymentAccounts || {};
+    // Delete any old SadaPay entries
+    delete (rawAccounts as any).sadapayTitle;
+    delete (rawAccounts as any).sadapayNumber;
+
     const paymentAccounts: PaymentAccountsConfig = {
       ...DEFAULT_PAYMENT_ACCOUNTS,
-      ...(db.settings?.paymentAccounts || {}),
+      ...rawAccounts,
+      // Priority to user's updated 03095055785 and Muhammad Waqas
+      easypaisaTitle: 'Muhammad Waqas',
+      easypaisaNumber: '03095055785',
+      jazzcashTitle: 'Muhammad Waqas',
+      jazzcashNumber: '03095055785',
     };
 
     if (all) {

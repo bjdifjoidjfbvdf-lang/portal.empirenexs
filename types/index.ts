@@ -327,8 +327,8 @@ export interface PaymentAccountsConfig {
   easypaisaNumber: string;
   jazzcashTitle: string;
   jazzcashNumber: string;
-  sadapayTitle: string;
-  sadapayNumber: string;
+  sadapayTitle?: string;
+  sadapayNumber?: string;
   bankName: string;
   bankTitle: string;
   bankIban: string;
@@ -338,14 +338,12 @@ export interface PaymentAccountsConfig {
 }
 
 export const DEFAULT_PAYMENT_ACCOUNTS: PaymentAccountsConfig = {
-  easypaisaTitle: 'Muhammad Waqas Gill',
-  easypaisaNumber: '03075203713',
-  jazzcashTitle: 'Muhammad Waqas Gill',
-  jazzcashNumber: '03075203713',
-  sadapayTitle: 'Muhammad Waqas Gill',
-  sadapayNumber: '03075203713',
+  easypaisaTitle: 'Muhammad Waqas',
+  easypaisaNumber: '03095055785',
+  jazzcashTitle: 'Muhammad Waqas',
+  jazzcashNumber: '03095055785',
   bankName: 'Meezan Bank Limited',
-  bankTitle: 'Muhammad Waqas Gill',
+  bankTitle: 'Muhammad Waqas',
   bankIban: 'PK60MEZN0000000000000000',
   usdtAddress: 'TXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
   usdtNetwork: 'TRC-20 (Tron)',

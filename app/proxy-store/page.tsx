@@ -81,7 +81,7 @@ export default function ProxyStorePage() {
   // Deposit Modal State
   const [showDepositModal, setShowDepositModal] = useState(false);
   const [depositAmountUsd, setDepositAmountUsd] = useState('5');
-  const [depositMethod, setDepositMethod] = useState<'EASYPAISA' | 'JAZZCASH' | 'SADAPAY' | 'BANK_TRANSFER' | 'USDT'>('EASYPAISA');
+  const [depositMethod, setDepositMethod] = useState<'EASYPAISA' | 'JAZZCASH' | 'BANK_TRANSFER' | 'USDT'>('EASYPAISA');
   const [depositTid, setDepositTid] = useState('');
   const [depositNotes, setDepositNotes] = useState('');
   const [depositLoading, setDepositLoading] = useState(false);
@@ -519,7 +519,7 @@ export default function ProxyStorePage() {
                   <div>
                     <h3 className="text-sm font-semibold text-white">Pakistani Easy Payments Supported</h3>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Deposit via Easypaisa, JazzCash, SadaPay, Pakistani Bank Transfer, or USDT Crypto.
+                      Deposit via Easypaisa, JazzCash, Meezan Bank Transfer, or USDT Crypto.
                     </p>
                   </div>
                 </div>
@@ -1044,7 +1044,7 @@ export default function ProxyStorePage() {
                   <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
                     <div>
                       <div className="text-xs text-slate-400 font-semibold">Add Funds</div>
-                      <div className="text-xs text-slate-300 mt-1">Easypaisa, JazzCash, SadaPay, Bank, USDT</div>
+                      <div className="text-xs text-slate-300 mt-1">Easypaisa, JazzCash, Meezan Bank, USDT</div>
                     </div>
                     <button
                       onClick={() => setShowDepositModal(true)}
@@ -1197,11 +1197,10 @@ export default function ProxyStorePage() {
                 <label className="block text-xs font-semibold text-slate-300 mb-2">
                   2. Choose Payment Method
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
                     { id: 'EASYPAISA', name: 'Easypaisa' },
                     { id: 'JAZZCASH', name: 'JazzCash' },
-                    { id: 'SADAPAY', name: 'SadaPay' },
                     { id: 'BANK_TRANSFER', name: 'Meezan Bank' },
                     { id: 'USDT', name: 'USDT (TRC-20)' },
                   ].map((m) => (
@@ -1254,22 +1253,6 @@ export default function ProxyStorePage() {
                         className="p-1 text-slate-400 hover:text-white"
                       >
                         {copiedKey === 'jazzcash' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {depositMethod === 'SADAPAY' && (
-                  <div className="text-xs space-y-1">
-                    <div className="text-slate-400">Account Title: <strong className="text-white">{paymentAccounts.sadapayTitle}</strong></div>
-                    <div className="flex items-center justify-between text-slate-300">
-                      <span>SadaPay Number: <strong className="text-lime-300 font-mono text-sm">{paymentAccounts.sadapayNumber}</strong></span>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(paymentAccounts.sadapayNumber, 'sadapay')}
-                        className="p-1 text-slate-400 hover:text-white"
-                      >
-                        {copiedKey === 'sadapay' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
