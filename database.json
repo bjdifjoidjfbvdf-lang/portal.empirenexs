@@ -7878,12 +7878,13 @@
       "version": "ipv4",
       "assignedChannelName": "Grace Unveiled Eternal Light",
       "assignedChannelUrl": "",
-      "costUsd": 1,
+      "costUsd": 2,
       "periodDays": 14,
-      "renewCount": 0,
+      "renewCount": 1,
       "status": "ACTIVE",
       "createdAt": "2026-11-15T13:25:52.437Z",
-      "expiresAt": "2026-11-29 16:25:52"
+      "expiresAt": "2026-12-14T18:31:01.000Z",
+      "lastRenewedAt": "2026-11-30T15:31:06.048Z"
     },
     {
       "id": "px-1792685937309",
@@ -8131,6 +8132,24 @@
   ],
   "proxyTransactions": [
     {
+      "id": "tx-1796052666048-260",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PROXY_RENEWAL",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Renewal (14 Days - $1.00) • Grace Unveiled Eternal Light",
+      "channelName": "Grace Unveiled Eternal Light",
+      "proxyId": "px-1794749152437",
+      "proxyIp": "196.19.156.192",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-11-30T15:31:06.048Z"
+    },
+    {
       "id": "tx-1796046260666-202",
       "userId": "user-1792246485379",
       "userName": "hafsa",
@@ -8326,8 +8345,8 @@
   ],
   "clientProxies": [],
   "settings": {
-    "proxyBalance": 5.39,
+    "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-30T13:44:20.877Z"
+  "updatedAt": "2026-11-30T15:31:06.262Z"
 }
