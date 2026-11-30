@@ -8157,9 +8157,23 @@
       "createdAt": "2026-10-22T16:18:57.309Z"
     }
   ],
+  "proxyClients": [
+    {
+      "id": "client_1796025926174_8xb0l",
+      "name": "Waqas",
+      "email": "muhammadwaqasmwg@gmail.com",
+      "password": "Waqas@12345",
+      "whatsapp": "03095055785",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-11-30T08:05:26.174Z"
+    }
+  ],
+  "depositRequests": [],
+  "clientProxies": [],
   "settings": {
     "proxyBalance": 8.89,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-11-29T14:18:32.269Z"
+  "updatedAt": "2026-11-30T08:05:26.426Z"
 }
