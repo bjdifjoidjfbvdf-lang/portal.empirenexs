@@ -6503,6 +6503,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1206864574",
+      "userId": "user-1792329257506",
+      "userName": "Muhammad Ahmad",
+      "userEmail": "ahmaddnb00@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "QUANTUM DOMINION",
+      "channelUrl": "https://youtube.com/@quantumdominion-e8l?si=ZfukxGj20BMhRPwY",
+      "phoneNumber": "+6285286714705",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-01 10:15:54",
+      "expiresAt": 1796120454800
+    },
+    {
       "id": "1197573412",
       "userId": "user-1792143539742",
       "userName": "Atif M Altaf",
@@ -8363,5 +8380,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-01T08:38:28.229Z"
+  "updatedAt": "2026-12-01T10:15:55.346Z"
 }
