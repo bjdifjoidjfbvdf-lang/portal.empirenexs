@@ -13,6 +13,35 @@ const PROXY_PRICING: Record<number, number> = {
   28: 2.00,
 };
 
+interface StockEntry {
+  code: string;
+  name: string;
+  count: number | null;
+}
+
+let stockCache: { data: StockEntry[]; fetchedAt: number } | null = null;
+const STOCK_CACHE_TTL_MS = 60_000;
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchCountryStock(apiKey: string, code: string): Promise<number | null> {
+  const url = `https://px6.link/api/${apiKey}/getcount/?country=${code.toLowerCase()}&version=4`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.status === 'yes' && typeof data.count === 'number') {
+        return data.count;
+      }
+      // Proxy6 enforces ~3 req/sec; wait before retrying if throttled
+      if (attempt === 0) await sleep(650);
+    } catch {
+      if (attempt === 0) await sleep(500);
+    }
+  }
+  return null;
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -24,6 +53,16 @@ export async function GET(req: NextRequest) {
 
     // 1. GET STOCK & AVAILABLE COUNTRIES
     if (action === 'stock') {
+      const now = Date.now();
+      if (stockCache && now - stockCache.fetchedAt < STOCK_CACHE_TTL_MS) {
+        return NextResponse.json({
+          success: true,
+          stock: stockCache.data,
+          rates: PROXY_PRICING,
+          cached: true,
+        });
+      }
+
       const countries = [
         { code: 'DE', name: 'Germany' },
         { code: 'NL', name: 'Netherlands' },
@@ -36,23 +75,23 @@ export async function GET(req: NextRequest) {
         { code: 'US', name: 'United States' },
       ];
 
-      // Fetch stock in parallel for top countries
-      const stockList = await Promise.all(
-        countries.map(async (c) => {
-          try {
-            const res = await fetch(`https://px6.link/api/${apiKey}/getcount/?country=${c.code.toLowerCase()}&version=4`, {
-              cache: 'no-store',
-            });
-            const data = await res.json();
-            return {
-              ...c,
-              count: typeof data.count === 'number' ? data.count : 0,
-            };
-          } catch {
-            return { ...c, count: 0 };
-          }
-        })
-      );
+      // Fetch in spaced batches of 2 (~2.6 req/s) to stay safely under Proxy6's 3 req/s limit
+      const stockList: StockEntry[] = [];
+      for (let i = 0; i < countries.length; i += 2) {
+        const batch = countries.slice(i, i + 2);
+        const batchResults = await Promise.all(
+          batch.map(async (c) => ({
+            ...c,
+            count: await fetchCountryStock(apiKey, c.code),
+          }))
+        );
+        stockList.push(...batchResults);
+        if (i + 2 < countries.length) {
+          await sleep(750);
+        }
+      }
+
+      stockCache = { data: stockList, fetchedAt: Date.now() };
 
       return NextResponse.json({
         success: true,

@@ -100,7 +100,7 @@ export default function ProxyStorePage() {
 
   // Payment Accounts & Stock
   const [paymentAccounts, setPaymentAccounts] = useState<PaymentAccountsConfig>(DEFAULT_PAYMENT_ACCOUNTS);
-  const [stockCounts, setStockCounts] = useState<Record<string, number>>({});
+  const [stockCounts, setStockCounts] = useState<Record<string, number | null>>({});
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [showPassMap, setShowPassMap] = useState<Record<string, boolean>>({});
 
@@ -131,13 +131,13 @@ export default function ProxyStorePage() {
       const res = await fetch('/api/client-proxy?action=stock');
       const data = await res.json();
       if (data.success && Array.isArray(data.stock)) {
-        const countMap: Record<string, number> = {};
+        const countMap: Record<string, number | null> = {};
         data.stock.forEach((item: any) => {
-          countMap[item.code] = item.count;
+          countMap[item.code] = typeof item.count === 'number' ? item.count : null;
         });
         setStockCounts(countMap);
-        if (countMap['DE'] !== undefined && countMap['DE'] <= 0) {
-          const firstInStock = data.stock.find((s: any) => s.count > 0);
+        if (typeof countMap['DE'] === 'number' && countMap['DE'] <= 0) {
+          const firstInStock = data.stock.find((s: any) => typeof s.count === 'number' && s.count > 0);
           if (firstInStock) setSelectedCountry(firstInStock.code);
         }
       }
@@ -534,9 +534,9 @@ export default function ProxyStorePage() {
 
                 <div className="space-y-3">
                   <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.12]">
-                    Clean Dedicated IPv4 Proxies{' '}
+                    Clean Dedicated IPv4 Proxies for{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c4f042] to-emerald-400">
-                      Built for Scale
+                      YouTube Automation &amp; Scale
                     </span>
                   </h1>
                   <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-xl">
@@ -761,7 +761,7 @@ export default function ProxyStorePage() {
               <div className="flex flex-wrap gap-2">
                 {COUNTRIES.slice(0, 8).map((c) => {
                   const count = stockCounts[c.code];
-                  const out = count !== undefined && count <= 0;
+                  const out = typeof count === 'number' && count <= 0;
                   return (
                     <span
                       key={c.code}
@@ -878,7 +878,7 @@ export default function ProxyStorePage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {COUNTRIES.map((c) => {
                         const stock = stockCounts[c.code];
-                        const isOutOfStock = stock !== undefined && stock <= 0;
+                        const isOutOfStock = typeof stock === 'number' && stock <= 0;
                         const isSelected = selectedCountry === c.code;
 
                         return (
@@ -906,7 +906,7 @@ export default function ProxyStorePage() {
                               <span className="text-slate-500 font-mono">{c.code}</span>
                               {isOutOfStock ? (
                                 <span className="text-red-400">Out of Stock</span>
-                              ) : stock !== undefined ? (
+                              ) : typeof stock === 'number' ? (
                                 <span className="text-emerald-400">{stock} in stock</span>
                               ) : (
                                 <span className="text-emerald-400">In Stock</span>
