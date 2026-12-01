@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ShieldCheck,
   Zap,
@@ -12,13 +12,10 @@ import {
   Check,
   RefreshCw,
   LogOut,
-  ArrowRight,
   Clock,
-  Key,
   Server,
   PlusCircle,
   Building2,
-  ExternalLink,
   Lock,
   User,
   Mail,
@@ -26,6 +23,12 @@ import {
   Eye,
   EyeOff,
   Download,
+  Youtube,
+  Share2,
+  Sparkles,
+  Monitor,
+  CalendarClock,
+  X,
 } from 'lucide-react';
 import { ClientProxyRecord, ProxyDepositRequest, PaymentAccountsConfig, DEFAULT_PAYMENT_ACCOUNTS } from '@/types';
 
@@ -63,6 +66,7 @@ export default function ProxyStorePage() {
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '', whatsapp: '' });
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
+  const authCardRef = useRef<HTMLDivElement | null>(null);
 
   // Store state
   const [activeTab, setActiveTab] = useState<'buy' | 'proxies' | 'deposits'>('buy');
@@ -77,6 +81,12 @@ export default function ProxyStorePage() {
   const [proxies, setProxies] = useState<ClientProxyRecord[]>([]);
   const [deposits, setDeposits] = useState<ProxyDepositRequest[]>([]);
   const [loadingData, setLoadingData] = useState(false);
+
+  // Renew Modal State
+  const [renewTarget, setRenewTarget] = useState<ClientProxyRecord | null>(null);
+  const [renewPeriod, setRenewPeriod] = useState<number>(7);
+  const [renewing, setRenewing] = useState(false);
+  const [renewError, setRenewError] = useState('');
 
   // Deposit Modal State
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -126,6 +136,10 @@ export default function ProxyStorePage() {
           countMap[item.code] = item.count;
         });
         setStockCounts(countMap);
+        if (countMap['DE'] !== undefined && countMap['DE'] <= 0) {
+          const firstInStock = data.stock.find((s: any) => s.count > 0);
+          if (firstInStock) setSelectedCountry(firstInStock.code);
+        }
       }
       const accRes = await fetch('/api/client-deposits');
       const accData = await accRes.json();
@@ -232,6 +246,12 @@ export default function ProxyStorePage() {
     setShowPassMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const scrollToAuth = (mode: 'login' | 'register') => {
+    setAuthMode(mode);
+    setAuthError('');
+    authCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   // Buy Proxy Flow
   const handleBuyProxy = async () => {
     if (!client) return;
@@ -271,10 +291,54 @@ export default function ProxyStorePage() {
       const updatedLocal = { ...client, walletBalance: data.newBalance };
       localStorage.setItem('empirenexs_proxy_client', JSON.stringify(updatedLocal));
       fetchClientData();
+      fetchStockAndAccounts();
     } catch (err: any) {
       setBuyError(err.message || 'Network error while purchasing proxy');
     } finally {
       setBuying(false);
+    }
+  };
+
+  // Renew Proxy Flow
+  const handleRenewProxy = async () => {
+    if (!client || !renewTarget) return;
+    const cost = RATES[renewPeriod] || 0.50;
+
+    if (client.walletBalance < cost) {
+      setRenewError(`Insufficient balance ($${client.walletBalance.toFixed(2)}). Please deposit at least $${cost.toFixed(2)}.`);
+      return;
+    }
+
+    setRenewing(true);
+    setRenewError('');
+
+    try {
+      const res = await fetch('/api/client-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'renew',
+          clientId: client.id,
+          proxyId: renewTarget.id,
+          periodDays: renewPeriod,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setRenewError(data.error || 'Failed to renew proxy');
+        return;
+      }
+
+      setClient((prev) => (prev ? { ...prev, walletBalance: data.newBalance } : null));
+      const updatedLocal = { ...client, walletBalance: data.newBalance };
+      localStorage.setItem('empirenexs_proxy_client', JSON.stringify(updatedLocal));
+      setRenewTarget(null);
+      fetchClientData();
+    } catch (err: any) {
+      setRenewError(err.message || 'Network error while renewing proxy');
+    } finally {
+      setRenewing(false);
     }
   };
 
@@ -325,7 +389,7 @@ export default function ProxyStorePage() {
       setTimeout(() => {
         setShowDepositModal(false);
         setDepositSuccessMsg('');
-      }, 3000);
+      }, 2800);
     } catch (err: any) {
       setDepositErrorMsg(err.message || 'Connection error.');
     } finally {
@@ -347,345 +411,470 @@ export default function ProxyStorePage() {
 
   const currentRatePkr = paymentAccounts.usdToPkrRate || 280;
   const calculatedPkr = Math.round((Number(depositAmountUsd) || 0) * currentRatePkr);
+  const activeProxiesCount = proxies.filter(
+    (p) => p.status !== 'EXPIRED' && new Date(p.expiresAt).getTime() >= Date.now()
+  ).length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-lime-400 selection:text-slate-950">
-      {/* Top Notification Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-lime-950/60 border-b border-lime-500/20 px-4 py-2 text-xs flex items-center justify-between text-slate-300">
+    <div className="min-h-screen bg-[#070a10] text-slate-100 flex flex-col font-sans selection:bg-[#c4f042] selection:text-slate-950 relative overflow-x-hidden">
+      {/* Subtle Ambient Background Glow */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-[#c4f042]/[0.06] blur-[130px]" />
+        <div className="absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-emerald-500/[0.05] blur-[130px]" />
+      </div>
+
+      {/* Top Status Strip */}
+      <div className="relative z-20 bg-slate-950/90 border-b border-slate-800/80 px-4 lg:px-8 py-2 text-[11px] flex items-center justify-between text-slate-400">
         <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 rounded-full bg-lime-400 animate-pulse" />
-          <span className="font-semibold text-lime-400">EmpireNexs Proxy Cloud:</span>
-          <span>100% Dedicated IPv4 Private Proxies. Individual Use Guaranteed.</span>
+          <span className="flex h-2 w-2 rounded-full bg-[#c4f042] animate-pulse" />
+          <span className="font-semibold text-slate-200">EmpireNexs Proxy Cloud</span>
+          <span className="hidden sm:inline text-slate-600">•</span>
+          <span className="hidden sm:inline text-slate-400">
+            Best for <span className="text-[#c4f042] font-medium">YouTube Automation</span> &amp; <span className="text-emerald-400 font-medium">Social Media Accounts</span>
+          </span>
         </div>
-        <div className="hidden sm:flex items-center gap-4 text-slate-400">
-          <span>7 Days: <strong className="text-lime-300">$0.50</strong></span>
-          <span>14 Days: <strong className="text-lime-300">$1.00</strong></span>
-          <span>28 Days: <strong className="text-lime-300">$2.00</strong></span>
+        <div className="flex items-center gap-3 text-slate-400 font-medium">
+          <span>7d <strong className="text-slate-200">$0.50</strong></span>
+          <span className="text-slate-700">·</span>
+          <span>14d <strong className="text-slate-200">$1.00</strong></span>
+          <span className="text-slate-700">·</span>
+          <span>28d <strong className="text-[#c4f042]">$2.00</strong></span>
         </div>
       </div>
 
-      {/* Main Header / Navigation */}
-      <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-30 px-4 lg:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-lime-400 to-emerald-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-lime-500/20">
-            P
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold tracking-tight text-white text-base">EmpireNexs</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-lime-500/10 text-lime-400 border border-lime-500/30 font-medium">
-                IPv4 Store
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-none">proxy.empirenexs.com</p>
-          </div>
-        </div>
-
-        {client ? (
+      {/* Sticky Glass Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-800/70 bg-[#0b0f17]/80 backdrop-blur-xl px-4 lg:px-8 py-3.5">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            {/* Wallet Balance Card */}
-            <div className="flex items-center bg-slate-800/90 border border-slate-700/80 rounded-xl p-1 pl-3 shadow-inner">
-              <div className="flex items-center gap-2 mr-3">
-                <Wallet className="w-4 h-4 text-lime-400" />
-                <div className="text-left">
-                  <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Balance</div>
-                  <div className="text-sm font-bold text-lime-300">${client.walletBalance.toFixed(2)}</div>
-                </div>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#c4f042] to-emerald-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-[#c4f042]/20">
+              E
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold tracking-tight text-white text-base sm:text-lg">EmpireNexs</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#c4f042]/10 text-[#c4f042] border border-[#c4f042]/25 font-bold uppercase tracking-wider">
+                  IPv4 Vault
+                </span>
               </div>
+              <p className="text-[11px] text-slate-400 leading-none mt-0.5">proxy.empirenexs.com</p>
+            </div>
+          </div>
+
+          {client ? (
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              {/* Wallet Pill */}
+              <div className="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-2xl p-1 pl-3 shadow-inner">
+                <div className="flex items-center gap-2 mr-2.5 sm:mr-3">
+                  <Wallet className="w-4 h-4 text-[#c4f042]" />
+                  <div className="text-left leading-tight">
+                    <div className="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Balance</div>
+                    <div className="text-xs sm:text-sm font-extrabold text-[#c4f042] font-mono">
+                      ${client.walletBalance.toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowDepositModal(true)}
+                  className="px-3 py-1.5 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-sm flex items-center gap-1.5"
+                >
+                  <PlusCircle className="w-3.5 h-3.5" />
+                  <span>Add Funds</span>
+                </button>
+              </div>
+
+              {/* Client Profile Pill */}
+              <div className="hidden md:flex items-center gap-2 bg-slate-900/70 border border-slate-800 rounded-2xl px-3 py-1.5">
+                <div className="w-6 h-6 rounded-full bg-[#c4f042]/15 border border-[#c4f042]/30 flex items-center justify-center text-xs font-bold text-[#c4f042]">
+                  {client.name.charAt(0).toUpperCase()}
+                </div>
+                <span className="text-xs font-semibold text-slate-200 max-w-[120px] truncate">{client.name}</span>
+              </div>
+
               <button
-                onClick={() => setShowDepositModal(true)}
-                className="px-3 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-bold rounded-lg transition-all shadow-sm flex items-center gap-1.5"
+                onClick={handleLogout}
+                title="Log Out"
+                className="p-2.5 text-slate-400 hover:text-red-400 bg-slate-900/70 hover:bg-slate-800 border border-slate-800 rounded-xl transition"
               >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>Add Funds</span>
+                <LogOut className="w-4 h-4" />
               </button>
             </div>
-
-            {/* User Dropdown / Logout */}
-            <div className="hidden sm:flex items-center gap-2 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5">
-              <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-xs font-semibold text-lime-300">
-                {client.name.charAt(0).toUpperCase()}
-              </div>
-              <span className="text-xs font-medium text-slate-300 max-w-[120px] truncate">{client.name}</span>
+          ) : (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => scrollToAuth('login')}
+                className="px-3.5 py-2 text-xs font-semibold text-slate-300 hover:text-white transition rounded-xl hover:bg-slate-900"
+              >
+                Sign In
+              </button>
+              <button
+                onClick={() => scrollToAuth('register')}
+                className="px-4 py-2 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 text-xs font-extrabold rounded-xl transition shadow-md shadow-[#c4f042]/15"
+              >
+                Get Started
+              </button>
             </div>
-
-            <button
-              onClick={handleLogout}
-              title="Log Out"
-              className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800/80 rounded-xl transition"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => {
-                setAuthMode('login');
-                window.scrollTo({ top: 300, behavior: 'smooth' });
-              }}
-              className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition"
-            >
-              Sign In
-            </button>
-            <button
-              onClick={() => {
-                setAuthMode('register');
-                window.scrollTo({ top: 300, behavior: 'smooth' });
-              }}
-              className="px-4 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-bold rounded-xl transition shadow-md shadow-lime-500/10"
-            >
-              Create Account
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </header>
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-8 py-8 space-y-8">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 p-6 lg:p-10 shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400/10 border border-lime-400/20 text-lime-400 text-xs font-semibold mb-4">
-              <Zap className="w-3.5 h-3.5" /> High-Speed Private Dedicated IPv4
-            </div>
-            <h1 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
-              Elite Dedicated IPv4 Proxies for Fast, Secure Operations
-            </h1>
-            <p className="text-slate-300 text-sm leading-relaxed mb-6">
-              100% individual use proxies in one hand. Fully dedicated with unlimited bandwidth, suitable for all sites, automation, social media, scrapers, and bot workloads.
-            </p>
-
-            {/* Pricing highlights */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 text-center">
-                <div className="text-xs text-slate-400 font-medium">7 Days</div>
-                <div className="text-2xl font-black text-lime-400 mt-0.5">$0.50</div>
-                <div className="text-[10px] text-slate-400 mt-1">Dedicated IPv4</div>
-              </div>
-              <div className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 text-center">
-                <div className="text-xs text-slate-400 font-medium">14 Days</div>
-                <div className="text-2xl font-black text-lime-400 mt-0.5">$1.00</div>
-                <div className="text-[10px] text-slate-400 mt-1">Dedicated IPv4</div>
-              </div>
-              <div className="bg-gradient-to-b from-lime-500/20 to-slate-800/80 border border-lime-500/40 rounded-2xl p-3.5 text-center relative overflow-hidden">
-                <div className="absolute top-1 right-2 text-[9px] uppercase tracking-wider bg-lime-400 text-slate-950 font-black px-1.5 py-0.2 rounded-full">
-                  Best
-                </div>
-                <div className="text-xs text-lime-300 font-medium">28 Days</div>
-                <div className="text-2xl font-black text-lime-400 mt-0.5">$2.00</div>
-                <div className="text-[10px] text-slate-400 mt-1">Dedicated IPv4</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* If Guest: Show Auth Card */}
+      {/* Main Content */}
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 lg:px-8 py-8 lg:py-10 space-y-10">
         {!client ? (
-          <section className="grid lg:grid-cols-2 gap-8 items-start">
-            {/* Features Info */}
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Why EmpireNexs Proxies?</h2>
-              <div className="space-y-3">
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-                  <div className="p-2 rounded-xl bg-lime-400/10 text-lime-400 mt-0.5">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">Dedicated "In One Hand" Guarantee</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Never shared with anyone else. Individual ownership for the entire rental duration.
-                    </p>
-                  </div>
+          /* ================================================================
+             GUEST VIEW: HERO + AUTH SPLIT + CLEAN USE-CASE SHOWCASE
+             ================================================================ */
+          <>
+            <section className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left Column: Value Prop & Pricing (7 Cols) */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c4f042]/10 border border-[#c4f042]/25 text-[#c4f042] text-xs font-bold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Best for YouTube Automation &amp; Social Media Management</span>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-                  <div className="p-2 rounded-xl bg-emerald-400/10 text-emerald-400 mt-0.5">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">Instant Automated Activation</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Once balance is deposited, proxies are provisioned via high-speed API within 2 seconds.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-                  <div className="p-2 rounded-xl bg-cyan-400/10 text-cyan-400 mt-0.5">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">Pakistani Easy Payments Supported</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Deposit via Easypaisa, JazzCash, Meezan Bank Transfer, or USDT Crypto.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Auth Form Card */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 lg:p-8 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
-                <div>
-                  <h3 className="text-lg font-bold text-white">
-                    {authMode === 'login' ? 'Welcome Back' : 'Create Client Account'}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    {authMode === 'login' ? 'Sign in to access your wallet & proxies' : 'Sign up to start purchasing dedicated proxies'}
+                <div className="space-y-3">
+                  <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.12]">
+                    Clean Dedicated IPv4 Proxies{' '}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c4f042] to-emerald-400">
+                      Built for Scale
+                    </span>
+                  </h1>
+                  <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-xl">
+                    100% private single-hand static IPv4 proxies engineered for managing multiple YouTube automation channels, Instagram, TikTok, and anti-detect browser profiles safely with zero IP sharing.
                   </p>
                 </div>
-                <div className="flex bg-slate-800 p-1 rounded-xl">
-                  <button
-                    onClick={() => { setAuthMode('login'); setAuthError(''); }}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${authMode === 'login' ? 'bg-lime-400 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'}`}
-                  >
-                    Login
-                  </button>
-                  <button
-                    onClick={() => { setAuthMode('register'); setAuthError(''); }}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${authMode === 'register' ? 'bg-lime-400 text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'}`}
-                  >
-                    Register
-                  </button>
+
+                {/* Tasteful Use-Case Chips */}
+                <div className="flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-200">
+                    <Youtube className="w-3.5 h-3.5 text-red-400" />
+                    YouTube Automation
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-200">
+                    <Share2 className="w-3.5 h-3.5 text-sky-400" />
+                    Social Media Accounts
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-200">
+                    <Monitor className="w-3.5 h-3.5 text-emerald-400" />
+                    AdsPower / Dolphin
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-200">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#c4f042]" />
+                    In One Hand Guarantee
+                  </span>
+                </div>
+
+                {/* Sleek 3-Plan Pricing Row */}
+                <div className="grid grid-cols-3 gap-3 pt-1">
+                  <div className="bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 transition">
+                    <div className="text-xs text-slate-400 font-semibold">7 Days</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono">$0.50</div>
+                    <div className="text-[11px] text-slate-500 mt-1">Static IPv4</div>
+                  </div>
+                  <div className="bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 transition">
+                    <div className="text-xs text-slate-400 font-semibold">14 Days</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono">$1.00</div>
+                    <div className="text-[11px] text-slate-500 mt-1">Static IPv4</div>
+                  </div>
+                  <div className="bg-gradient-to-b from-[#c4f042]/15 via-slate-900/90 to-slate-900 border border-[#c4f042]/45 rounded-2xl p-4 relative overflow-hidden shadow-lg shadow-[#c4f042]/5">
+                    <div className="absolute top-2 right-2 text-[9px] uppercase tracking-wider bg-[#c4f042] text-slate-950 font-black px-2 py-0.5 rounded-full">
+                      Popular
+                    </div>
+                    <div className="text-xs text-[#c4f042] font-bold">28 Days</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#c4f042] mt-1 font-mono">$2.00</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Monthly Value</div>
+                  </div>
                 </div>
               </div>
 
-              {authError && (
-                <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{authError}</span>
-                </div>
-              )}
+              {/* Right Column: Clean Glass Auth Card (5 Cols) */}
+              <div
+                ref={authCardRef}
+                className="lg:col-span-5 bg-[#0e131e]/95 border border-slate-800/90 rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden"
+              >
+                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#c4f042]/50 to-transparent" />
 
-              <form onSubmit={handleAuth} className="space-y-4">
-                {authMode === 'register' && (
+                <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-5">
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+                    <h2 className="text-lg font-extrabold text-white">
+                      {authMode === 'login' ? 'Client Sign In' : 'Create Account'}
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      {authMode === 'login' ? 'Access your prepaid wallet & proxies' : 'Start with Easypaisa, JazzCash or USDT'}
+                    </p>
+                  </div>
+                  <div className="flex bg-slate-950 border border-slate-800 p-1 rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => { setAuthMode('login'); setAuthError(''); }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                        authMode === 'login' ? 'bg-[#c4f042] text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setAuthMode('register'); setAuthError(''); }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                        authMode === 'register' ? 'bg-[#c4f042] text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Sign Up
+                    </button>
+                  </div>
+                </div>
+
+                {authError && (
+                  <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{authError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleAuth} className="space-y-3.5">
+                  {authMode === 'register' && (
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                        <input
+                          type="text"
+                          required
+                          value={authForm.name}
+                          onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
+                          placeholder="e.g. Ali Khan"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                      <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                       <input
-                        type="text"
+                        type="email"
                         required
-                        value={authForm.name}
-                        onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
-                        placeholder="e.g. Ali Khan"
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400"
+                        value={authForm.email}
+                        onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                        placeholder="you@example.com"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition"
                       />
                     </div>
                   </div>
-                )}
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                    <input
-                      type="email"
-                      required
-                      value={authForm.email}
-                      onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
-                      placeholder="client@example.com"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Password</label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                    <input
-                      type="password"
-                      required
-                      value={authForm.password}
-                      onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
-                      placeholder="••••••••"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400"
-                    />
-                  </div>
-                </div>
-
-                {authMode === 'register' && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">WhatsApp / Phone (Optional)</label>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                      <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                       <input
-                        type="text"
-                        value={authForm.whatsapp}
-                        onChange={(e) => setAuthForm({ ...authForm, whatsapp: e.target.value })}
-                        placeholder="03001234567"
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400"
+                        type="password"
+                        required
+                        value={authForm.password}
+                        onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                        placeholder="••••••••"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition"
                       />
                     </div>
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={authLoading}
-                  className="w-full py-3 bg-lime-400 hover:bg-lime-300 disabled:opacity-50 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg shadow-lime-500/20 flex items-center justify-center gap-2 mt-2"
-                >
-                  {authLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
-                  <span>{authMode === 'login' ? 'Sign In to Portal' : 'Register & Get Started'}</span>
-                </button>
-              </form>
-            </div>
-          </section>
+                  {authMode === 'register' && (
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">WhatsApp Number (Optional)</label>
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                        <input
+                          type="text"
+                          value={authForm.whatsapp}
+                          onChange={(e) => setAuthForm({ ...authForm, whatsapp: e.target.value })}
+                          placeholder="03001234567"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={authLoading}
+                    className="w-full py-3 bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-lg shadow-[#c4f042]/15 flex items-center justify-center gap-2 mt-2"
+                  >
+                    {authLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
+                    <span>{authMode === 'login' ? 'Sign In to Dashboard' : 'Create Account & Top Up'}</span>
+                  </button>
+                </form>
+
+                <div className="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    Prepaid Wallet Security
+                  </span>
+                  <span>Instant API Delivery</span>
+                </div>
+              </div>
+            </section>
+
+            {/* Clean 3-Card Bento Highlight Strip */}
+            <section className="grid md:grid-cols-3 gap-4">
+              <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-5 space-y-2.5 hover:border-slate-700/80 transition">
+                <div className="w-9 h-9 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center">
+                  <Youtube className="w-5 h-5" />
+                </div>
+                <h3 className="text-sm font-bold text-white">Best for YouTube Automation</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Clean, dedicated single-user IPv4 addresses built to run multiple YouTube Studio channels, uploads, and monetization workflows smoothly without verification triggers.
+                </p>
+              </div>
+
+              <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-5 space-y-2.5 hover:border-slate-700/80 transition">
+                <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center">
+                  <Share2 className="w-5 h-5" />
+                </div>
+                <h3 className="text-sm font-bold text-white">Social Media Accounts Management</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Keep Instagram, TikTok, Facebook, and X client accounts isolated on their own private IP with HTTP/HTTPS &amp; SOCKS5 support for anti-detect browsers.
+                </p>
+              </div>
+
+              <div className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-5 space-y-2.5 hover:border-slate-700/80 transition">
+                <div className="w-9 h-9 rounded-xl bg-[#c4f042]/10 border border-[#c4f042]/20 text-[#c4f042] flex items-center justify-center">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <h3 className="text-sm font-bold text-white">Easy Local Wallet Top-Up</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Add balance seamlessly via <strong className="text-slate-200">JazzCash</strong>, <strong className="text-slate-200">Easypaisa</strong>, <strong className="text-slate-200">Meezan Bank</strong>, or <strong className="text-slate-200">USDT</strong> — deploy fresh IPs in under 2 seconds.
+                </p>
+              </div>
+            </section>
+
+            {/* Compact Live Locations Strip */}
+            <section className="bg-slate-900/40 border border-slate-800/70 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <Globe className="w-4 h-4 text-[#c4f042] shrink-0" />
+                <div>
+                  <div className="text-xs font-bold text-white">Global Tier-1 Server Locations</div>
+                  <div className="text-[11px] text-slate-400">Live inventory synced directly with our proxy backbone</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {COUNTRIES.slice(0, 8).map((c) => {
+                  const count = stockCounts[c.code];
+                  const out = count !== undefined && count <= 0;
+                  return (
+                    <span
+                      key={c.code}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-medium ${
+                        out
+                          ? 'bg-slate-950/60 border-slate-800/60 text-slate-500'
+                          : 'bg-slate-950 border-slate-800 text-slate-200'
+                      }`}
+                    >
+                      <span>{c.flag}</span>
+                      <span>{c.code}</span>
+                      <span className={`w-1.5 h-1.5 rounded-full ${out ? 'bg-red-500/70' : 'bg-emerald-400'}`} />
+                    </span>
+                  );
+                })}
+              </div>
+            </section>
+          </>
         ) : (
-          /* Client Portal View */
+          /* ================================================================
+             AUTHENTICATED CLIENT DASHBOARD
+             ================================================================ */
           <div className="space-y-6">
-            {/* Tab navigation */}
-            <div className="flex border-b border-slate-800 gap-2">
+            {/* Compact Workspace Overview Bar */}
+            <div className="rounded-3xl border border-slate-800 bg-gradient-to-r from-slate-900/90 via-[#0f1522] to-slate-900/90 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#c4f042]/10 border border-[#c4f042]/25 text-[#c4f042] text-[10px] font-bold uppercase tracking-wider">
+                  <Youtube className="w-3 h-3" />
+                  <span>YouTube Automation &amp; Social Media Ready</span>
+                </div>
+                <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  Welcome back, {client.name.split(' ')[0]}
+                </h1>
+                <p className="text-xs text-slate-400">
+                  Deploy private static IPv4 proxies for your channels &amp; social accounts in 1 click.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="px-4 py-2.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-center">
+                  <div className="text-[10px] text-slate-400 font-semibold uppercase">Active IPs</div>
+                  <div className="text-lg font-black text-white font-mono">{activeProxiesCount}</div>
+                </div>
+                <div className="px-4 py-2.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-center">
+                  <div className="text-[10px] text-slate-400 font-semibold uppercase">Wallet</div>
+                  <div className="text-lg font-black text-[#c4f042] font-mono">${client.walletBalance.toFixed(2)}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    refreshClient(client.id);
+                    fetchClientData();
+                    fetchStockAndAccounts();
+                  }}
+                  title="Refresh Wallet & Stock"
+                  className="p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white transition"
+                >
+                  <RefreshCw className={`w-4 h-4 ${loadingData ? 'animate-spin text-[#c4f042]' : ''}`} />
+                </button>
+              </div>
+            </div>
+
+            {/* Segmented Tab Switcher */}
+            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 w-fit">
               <button
                 onClick={() => setActiveTab('buy')}
-                className={`flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
                   activeTab === 'buy'
-                    ? 'border-lime-400 text-lime-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#c4f042] text-slate-950 shadow-md shadow-[#c4f042]/20'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <Zap className="w-4 h-4" />
+                <Zap className="w-3.5 h-3.5" />
                 <span>Buy Dedicated IPv4</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('proxies')}
-                className={`flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
                   activeTab === 'proxies'
-                    ? 'border-lime-400 text-lime-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#c4f042] text-slate-950 shadow-md shadow-[#c4f042]/20'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <Server className="w-4 h-4" />
+                <Server className="w-3.5 h-3.5" />
                 <span>My Active Proxies ({proxies.length})</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('deposits')}
-                className={`flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
                   activeTab === 'deposits'
-                    ? 'border-lime-400 text-lime-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#c4f042] text-slate-950 shadow-md shadow-[#c4f042]/20'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <Wallet className="w-4 h-4" />
-                <span>Wallet & Deposits ({deposits.length})</span>
+                <Wallet className="w-3.5 h-3.5" />
+                <span>Wallet &amp; Deposits ({deposits.length})</span>
               </button>
             </div>
 
             {/* TAB 1: BUY PROXY */}
             {activeTab === 'buy' && (
               <div className="grid lg:grid-cols-3 gap-6 items-start">
-                <div className="lg:col-span-2 space-y-6">
+                <div className="lg:col-span-2 space-y-5">
                   {/* Step 1: Select Country */}
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
-                    <label className="block text-sm font-bold text-white mb-3">
-                      1. Select Country (Dedicated IPv4)
-                    </label>
+                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <label className="text-sm font-bold text-white">
+                        1. Select Location (Clean Static IPv4)
+                      </label>
+                      <span className="text-[11px] text-slate-400">Live Provider Stock</span>
+                    </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {COUNTRIES.map((c) => {
                         const stock = stockCounts[c.code];
@@ -698,22 +887,27 @@ export default function ProxyStorePage() {
                             type="button"
                             disabled={isOutOfStock}
                             onClick={() => setSelectedCountry(c.code)}
-                            className={`p-3 rounded-2xl border text-left transition relative flex flex-col justify-between ${
+                            className={`p-3.5 rounded-2xl border text-left transition relative flex flex-col justify-between ${
                               isSelected
-                                ? 'bg-lime-400/10 border-lime-400 text-white shadow-md shadow-lime-500/10'
+                                ? 'bg-[#c4f042]/10 border-[#c4f042] text-white shadow-md shadow-[#c4f042]/10'
                                 : isOutOfStock
-                                ? 'bg-slate-900/30 border-slate-800/40 opacity-40 cursor-not-allowed text-slate-500'
-                                : 'bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-300'
+                                ? 'bg-slate-950/40 border-slate-800/40 opacity-40 cursor-not-allowed text-slate-500'
+                                : 'bg-slate-950/90 border-slate-800 hover:border-slate-700 text-slate-300'
                             }`}
                           >
-                            <div className="flex items-center gap-2">
-                              <span className="text-xl">{c.flag}</span>
-                              <span className="text-sm font-bold">{c.name}</span>
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="text-xl">{c.flag}</span>
+                                <span className="text-xs sm:text-sm font-bold truncate">{c.name}</span>
+                              </div>
+                              {isSelected && <CheckCircle2 className="w-4 h-4 text-[#c4f042] shrink-0" />}
                             </div>
-                            <div className="mt-2 text-[11px] font-semibold flex items-center justify-between">
-                              <span className="text-slate-400">{c.code}</span>
+                            <div className="mt-2.5 text-[11px] font-semibold flex items-center justify-between">
+                              <span className="text-slate-500 font-mono">{c.code}</span>
                               {isOutOfStock ? (
                                 <span className="text-red-400">Out of Stock</span>
+                              ) : stock !== undefined ? (
+                                <span className="text-emerald-400">{stock} in stock</span>
                               ) : (
                                 <span className="text-emerald-400">In Stock</span>
                               )}
@@ -725,8 +919,8 @@ export default function ProxyStorePage() {
                   </div>
 
                   {/* Step 2: Select Period */}
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
-                    <label className="block text-sm font-bold text-white mb-3">
+                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <label className="block text-sm font-bold text-white mb-3.5">
                       2. Select Rental Period
                     </label>
                     <div className="grid grid-cols-3 gap-3">
@@ -738,14 +932,19 @@ export default function ProxyStorePage() {
                             key={days}
                             type="button"
                             onClick={() => setSelectedPeriod(days)}
-                            className={`p-4 rounded-2xl border text-center transition ${
+                            className={`p-4 rounded-2xl border text-center transition relative ${
                               isSelected
-                                ? 'bg-lime-400/10 border-lime-400 text-white shadow-md shadow-lime-500/10'
-                                : 'bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-300'
+                                ? 'bg-[#c4f042]/10 border-[#c4f042] text-white shadow-md shadow-[#c4f042]/10'
+                                : 'bg-slate-950/90 border-slate-800 hover:border-slate-700 text-slate-300'
                             }`}
                           >
-                            <div className="text-xs text-slate-400 font-medium">{days} Days</div>
-                            <div className="text-2xl font-black text-lime-400 mt-1">${rate.toFixed(2)}</div>
+                            {days === 28 && (
+                              <span className="absolute -top-2 right-3 text-[9px] uppercase font-black bg-[#c4f042] text-slate-950 px-2 py-0.5 rounded-full">
+                                Best Value
+                              </span>
+                            )}
+                            <div className="text-xs text-slate-400 font-semibold">{days} Days</div>
+                            <div className="text-2xl font-black text-[#c4f042] mt-1 font-mono">${rate.toFixed(2)}</div>
                             <div className="text-[10px] text-slate-500 mt-1">100% Dedicated</div>
                           </button>
                         );
@@ -754,54 +953,61 @@ export default function ProxyStorePage() {
                   </div>
 
                   {/* Step 3: Protocol */}
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
-                    <label className="block text-sm font-bold text-white mb-3">
+                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <label className="block text-sm font-bold text-white mb-3.5">
                       3. Select Protocol
                     </label>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid sm:grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => setSelectedProtocol('http')}
-                        className={`p-3.5 rounded-2xl border text-left transition ${
+                        className={`p-4 rounded-2xl border text-left transition ${
                           selectedProtocol === 'http'
-                            ? 'bg-lime-400/10 border-lime-400 text-white'
-                            : 'bg-slate-950 border-slate-800 text-slate-400'
+                            ? 'bg-[#c4f042]/10 border-[#c4f042] text-white'
+                            : 'bg-slate-950/90 border-slate-800 hover:border-slate-700 text-slate-400'
                         }`}
                       >
-                        <div className="font-bold text-sm">HTTP / HTTPS</div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">Standard browser & scraping proxy</div>
+                        <div className="font-bold text-sm text-white">HTTP / HTTPS</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">Best for YouTube Studio, AdsPower, Dolphin &amp; Chrome</div>
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedProtocol('socks')}
-                        className={`p-3.5 rounded-2xl border text-left transition ${
+                        className={`p-4 rounded-2xl border text-left transition ${
                           selectedProtocol === 'socks'
-                            ? 'bg-lime-400/10 border-lime-400 text-white'
-                            : 'bg-slate-950 border-slate-800 text-slate-400'
+                            ? 'bg-[#c4f042]/10 border-[#c4f042] text-white'
+                            : 'bg-slate-950/90 border-slate-800 hover:border-slate-700 text-slate-400'
                         }`}
                       >
-                        <div className="font-bold text-sm">SOCKS5</div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">Best for advanced tools, bots & games</div>
+                        <div className="font-bold text-sm text-white">SOCKS5</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">Ideal for social automation tools, bots &amp; apps</div>
                       </button>
                     </div>
                   </div>
                 </div>
 
                 {/* Purchase Summary Sidebar */}
-                <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 lg:p-7 sticky top-24 space-y-6">
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-lime-400" />
-                    <span>Order Summary</span>
-                  </h3>
+                <div className="bg-[#0e131e] border border-slate-800 rounded-3xl p-6 sticky top-24 space-y-5 shadow-2xl">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+                      <ShieldCheck className="w-5 h-5 text-[#c4f042]" />
+                      <span>Order Summary</span>
+                    </h3>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                      In One Hand
+                    </span>
+                  </div>
 
-                  <div className="space-y-3 text-xs border-y border-slate-800 py-4">
+                  <div className="space-y-3 text-xs border-y border-slate-800/80 py-4">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Type</span>
-                      <span className="font-bold text-white">IPv4 Dedicated (In One Hand)</span>
+                      <span className="text-slate-400">Proxy Tier</span>
+                      <span className="font-bold text-white">IPv4 Dedicated Private</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Country</span>
-                      <span className="font-bold text-lime-300">{selectedCountry}</span>
+                      <span className="text-slate-400">Location</span>
+                      <span className="font-bold text-[#c4f042]">
+                        {COUNTRIES.find((c) => c.code === selectedCountry)?.flag} {selectedCountry}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Duration</span>
@@ -811,9 +1017,9 @@ export default function ProxyStorePage() {
                       <span className="text-slate-400">Protocol</span>
                       <span className="font-bold uppercase text-white">{selectedProtocol}</span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-slate-800/80">
+                    <div className="flex justify-between pt-2.5 border-t border-slate-800/80 items-baseline">
                       <span className="text-sm font-bold text-white">Total Price</span>
-                      <span className="text-lg font-black text-lime-400">
+                      <span className="text-xl font-black text-[#c4f042] font-mono">
                         ${(RATES[selectedPeriod] || 0.50).toFixed(2)} USD
                       </span>
                     </div>
@@ -822,16 +1028,16 @@ export default function ProxyStorePage() {
                   {/* Wallet Check */}
                   <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
                     <div>
-                      <div className="text-slate-400">Your Wallet Balance</div>
-                      <div className="font-bold text-sm text-lime-300">${client.walletBalance.toFixed(2)}</div>
+                      <div className="text-[11px] text-slate-400">Prepaid Wallet</div>
+                      <div className="font-extrabold text-sm text-[#c4f042] font-mono">${client.walletBalance.toFixed(2)}</div>
                     </div>
                     {client.walletBalance < (RATES[selectedPeriod] || 0.50) ? (
-                      <span className="px-2 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold">
-                        Add Funds Required
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold">
+                        Top-Up Needed
                       </span>
                     ) : (
-                      <span className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
-                        Funds Available
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
+                        Ready to Deploy
                       </span>
                     )}
                   </div>
@@ -847,7 +1053,7 @@ export default function ProxyStorePage() {
                       type="button"
                       disabled={buying}
                       onClick={handleBuyProxy}
-                      className="w-full py-3.5 bg-lime-400 hover:bg-lime-300 disabled:opacity-50 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-lime-500/20 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-[#c4f042]/20 flex items-center justify-center gap-2"
                     >
                       {buying ? (
                         <>
@@ -857,7 +1063,7 @@ export default function ProxyStorePage() {
                       ) : (
                         <>
                           <Zap className="w-4 h-4" />
-                          <span>Buy Proxy (${(RATES[selectedPeriod] || 0.50).toFixed(2)})</span>
+                          <span>Deploy Proxy (${(RATES[selectedPeriod] || 0.50).toFixed(2)})</span>
                         </>
                       )}
                     </button>
@@ -868,7 +1074,7 @@ export default function ProxyStorePage() {
                       className="w-full py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
                     >
                       <PlusCircle className="w-4 h-4" />
-                      <span>Deposit Funds First</span>
+                      <span>Add Balance to Purchase</span>
                     </button>
                   )}
 
@@ -877,13 +1083,13 @@ export default function ProxyStorePage() {
                     <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl space-y-3">
                       <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Proxy Successfully Activated!</span>
+                        <span>Proxy Activated! Ready for Use</span>
                       </div>
-                      <div className="bg-slate-950 p-2.5 rounded-xl text-xs font-mono space-y-1.5 text-slate-300">
-                        <div><strong>IP:Port:</strong> {buySuccessProxy.ip}:{buySuccessProxy.port}</div>
-                        <div><strong>User:</strong> {buySuccessProxy.user}</div>
-                        <div><strong>Pass:</strong> {buySuccessProxy.pass}</div>
-                        <div><strong>Expires:</strong> {new Date(buySuccessProxy.expiresAt).toLocaleDateString()}</div>
+                      <div className="bg-slate-950 p-3 rounded-xl text-xs font-mono space-y-1.5 text-slate-300 border border-slate-800">
+                        <div><strong className="text-slate-400">Host:</strong> {buySuccessProxy.ip}:{buySuccessProxy.port}</div>
+                        <div><strong className="text-slate-400">User:</strong> {buySuccessProxy.user}</div>
+                        <div><strong className="text-slate-400">Pass:</strong> {buySuccessProxy.pass}</div>
+                        <div><strong className="text-slate-400">Expires:</strong> {new Date(buySuccessProxy.expiresAt).toLocaleDateString()}</div>
                       </div>
                       <button
                         onClick={() =>
@@ -894,7 +1100,7 @@ export default function ProxyStorePage() {
                         }
                         className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5"
                       >
-                        {copiedKey === 'just_bought' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === 'just_bought' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedKey === 'just_bought' ? 'Copied IP:Port:User:Pass' : 'Copy Credentials'}</span>
                       </button>
                     </div>
@@ -911,10 +1117,10 @@ export default function ProxyStorePage() {
                   {proxies.length > 0 && (
                     <button
                       onClick={exportProxies}
-                      className="px-3.5 py-1.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-300 rounded-xl transition flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-200 rounded-xl transition flex items-center gap-1.5"
                     >
-                      <Download className="w-3.5 h-3.5 text-lime-400" />
-                      <span>Export txt</span>
+                      <Download className="w-3.5 h-3.5 text-[#c4f042]" />
+                      <span>Export .txt</span>
                     </button>
                   )}
                 </div>
@@ -924,11 +1130,11 @@ export default function ProxyStorePage() {
                     <Server className="w-10 h-10 text-slate-600 mx-auto" />
                     <h4 className="text-sm font-bold text-slate-300">No Proxies Purchased Yet</h4>
                     <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                      You haven't purchased any dedicated IPv4 proxies yet. Add funds to your wallet and deploy in seconds!
+                      Deploy a dedicated IPv4 proxy for your YouTube channel or social media account in seconds.
                     </p>
                     <button
                       onClick={() => setActiveTab('buy')}
-                      className="px-4 py-2 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-md"
+                      className="px-4 py-2 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 font-bold text-xs rounded-xl transition shadow-md"
                     >
                       Deploy First Proxy
                     </button>
@@ -937,8 +1143,9 @@ export default function ProxyStorePage() {
                   <div className="grid gap-4">
                     {proxies.map((p) => {
                       const isExpired = p.status === 'EXPIRED' || new Date(p.expiresAt).getTime() < Date.now();
-                      const daysLeft = Math.ceil((new Date(p.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+                      const daysLeft = Math.max(0, Math.ceil((new Date(p.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
                       const fullCredentials = `${p.ip}:${p.port}:${p.user}:${p.pass}`;
+                      const uriFormat = `${p.type}://${p.user}:${p.pass}@${p.ip}:${p.port}`;
 
                       return (
                         <div
@@ -946,7 +1153,7 @@ export default function ProxyStorePage() {
                           className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition space-y-4"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2.5">
                               <span className="text-xl">
                                 {COUNTRIES.find((c) => c.code === p.country)?.flag || '🌐'}
                               </span>
@@ -965,14 +1172,14 @@ export default function ProxyStorePage() {
                               ) : (
                                 <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                  <span>{daysLeft} days remaining</span>
+                                  <span>{daysLeft} days left</span>
                                 </span>
                               )}
                             </div>
                           </div>
 
                           {/* Credentials Grid */}
-                          <div className="grid sm:grid-cols-4 gap-3 bg-slate-950 p-3.5 rounded-xl text-xs font-mono">
+                          <div className="grid sm:grid-cols-4 gap-3 bg-slate-950 p-3.5 rounded-xl text-xs font-mono border border-slate-800/60">
                             <div>
                               <div className="text-[10px] uppercase font-sans text-slate-500 font-semibold">IP Address</div>
                               <div className="text-slate-200 font-bold truncate">{p.ip}</div>
@@ -1007,13 +1214,33 @@ export default function ProxyStorePage() {
                               <span>Expires: {new Date(p.expiresAt).toLocaleString()}</span>
                             </div>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <button
                                 onClick={() => handleCopy(fullCredentials, p.id)}
                                 className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5"
                               >
-                                {copiedKey === p.id ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
-                                <span>{copiedKey === p.id ? 'Copied!' : 'Copy Formatted'}</span>
+                                {copiedKey === p.id ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
+                                <span>{copiedKey === p.id ? 'Copied!' : 'Copy IP:Port:User:Pass'}</span>
+                              </button>
+
+                              <button
+                                onClick={() => handleCopy(uriFormat, `${p.id}_uri`)}
+                                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5"
+                              >
+                                {copiedKey === `${p.id}_uri` ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
+                                <span>{copiedKey === `${p.id}_uri` ? 'Copied URL!' : 'Copy Proxy URL'}</span>
+                              </button>
+
+                              <button
+                                onClick={() => {
+                                  setRenewTarget(p);
+                                  setRenewPeriod(7);
+                                  setRenewError('');
+                                }}
+                                className="px-3 py-1.5 bg-[#c4f042]/15 hover:bg-[#c4f042]/25 text-[#c4f042] border border-[#c4f042]/30 text-xs font-bold rounded-xl transition flex items-center gap-1.5"
+                              >
+                                <CalendarClock className="w-3.5 h-3.5" />
+                                <span>Renew</span>
                               </button>
                             </div>
                           </div>
@@ -1031,13 +1258,13 @@ export default function ProxyStorePage() {
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-2">
                     <div className="text-xs text-slate-400 font-semibold">Current Wallet Balance</div>
-                    <div className="text-3xl font-black text-lime-400">${client.walletBalance.toFixed(2)} USD</div>
+                    <div className="text-3xl font-black text-[#c4f042] font-mono">${client.walletBalance.toFixed(2)} USD</div>
                     <p className="text-[11px] text-slate-500">Instant proxy deduction ready</p>
                   </div>
 
                   <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-2">
                     <div className="text-xs text-slate-400 font-semibold">Total Deposits Submitted</div>
-                    <div className="text-3xl font-black text-white">{deposits.length}</div>
+                    <div className="text-3xl font-black text-white font-mono">{deposits.length}</div>
                     <p className="text-[11px] text-slate-500">Across all payment methods</p>
                   </div>
 
@@ -1048,7 +1275,7 @@ export default function ProxyStorePage() {
                     </div>
                     <button
                       onClick={() => setShowDepositModal(true)}
-                      className="mt-3 py-2.5 bg-lime-400 hover:bg-lime-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-md shadow-lime-500/10 flex items-center justify-center gap-2"
+                      className="mt-3 py-2.5 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md shadow-[#c4f042]/10 flex items-center justify-center gap-2"
                     >
                       <PlusCircle className="w-4 h-4" />
                       <span>Deposit Funds Now</span>
@@ -1082,7 +1309,7 @@ export default function ProxyStorePage() {
                               <td className="py-3 text-slate-300 font-mono">
                                 {new Date(d.createdAt).toLocaleDateString()}
                               </td>
-                              <td className="py-3 font-bold text-lime-300">${d.amountUsd.toFixed(2)}</td>
+                              <td className="py-3 font-bold text-[#c4f042] font-mono">${d.amountUsd.toFixed(2)}</td>
                               <td className="py-3 text-slate-300">Rs {d.amountPkr.toLocaleString()}</td>
                               <td className="py-3 uppercase font-medium text-slate-300">{d.method}</td>
                               <td className="py-3 font-mono text-slate-400">{d.transactionId}</td>
@@ -1116,6 +1343,79 @@ export default function ProxyStorePage() {
         )}
       </main>
 
+      {/* RENEW PROXY MODAL */}
+      {renewTarget && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="flex items-center gap-2">
+                <CalendarClock className="w-5 h-5 text-[#c4f042]" />
+                <h3 className="text-base font-bold text-white">Extend / Renew Proxy</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRenewTarget(null)}
+                className="p-1 text-slate-400 hover:text-white rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 text-xs space-y-1">
+              <div className="text-slate-400">Proxy IP: <strong className="text-white font-mono">{renewTarget.ip}:{renewTarget.port}</strong></div>
+              <div className="text-slate-400">Country: <strong className="text-[#c4f042]">{renewTarget.country}</strong></div>
+              <div className="text-slate-400">Current Expiry: <strong className="text-slate-200">{new Date(renewTarget.expiresAt).toLocaleDateString()}</strong></div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-2">Select Extension Period</label>
+              <div className="grid grid-cols-3 gap-2.5">
+                {[7, 14, 28].map((days) => (
+                  <button
+                    key={days}
+                    type="button"
+                    onClick={() => setRenewPeriod(days)}
+                    className={`p-3 rounded-xl border text-center transition ${
+                      renewPeriod === days
+                        ? 'bg-[#c4f042]/10 border-[#c4f042] text-white'
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <div className="text-[11px]">{days} Days</div>
+                    <div className="text-sm font-black text-[#c4f042] font-mono mt-0.5">${RATES[days].toFixed(2)}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {renewError && (
+              <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs">
+                {renewError}
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setRenewTarget(null)}
+                className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={renewing}
+                onClick={handleRenewProxy}
+                className="px-5 py-2.5 rounded-xl bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 text-xs font-black flex items-center gap-1.5"
+              >
+                {renewing && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+                <span>Renew Now (${(RATES[renewPeriod] || 0.50).toFixed(2)})</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* DEPOSIT MODAL */}
       {showDepositModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -1123,7 +1423,7 @@ export default function ProxyStorePage() {
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Wallet className="w-5 h-5 text-lime-400" />
+                  <Wallet className="w-5 h-5 text-[#c4f042]" />
                   <span>Deposit Funds to Prepaid Wallet</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -1134,7 +1434,7 @@ export default function ProxyStorePage() {
                 onClick={() => setShowDepositModal(false)}
                 className="text-slate-400 hover:text-white p-1 rounded-lg"
               >
-                ✕
+                <X className="w-5 h-5" />
               </button>
             </div>
 
@@ -1166,7 +1466,7 @@ export default function ProxyStorePage() {
                       onClick={() => setDepositAmountUsd(amt)}
                       className={`py-2 rounded-xl border text-xs font-bold transition ${
                         depositAmountUsd === amt
-                          ? 'bg-lime-400 text-slate-950 border-lime-400'
+                          ? 'bg-[#c4f042] text-slate-950 border-[#c4f042]'
                           : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
                       }`}
                     >
@@ -1174,7 +1474,7 @@ export default function ProxyStorePage() {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <div className="flex flex-wrap items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800">
                   <span className="text-xs text-slate-400 font-bold">$ USD:</span>
                   <input
                     type="number"
@@ -1182,10 +1482,10 @@ export default function ProxyStorePage() {
                     step="0.5"
                     value={depositAmountUsd}
                     onChange={(e) => setDepositAmountUsd(e.target.value)}
-                    className="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-bold text-white focus:outline-none focus:border-lime-400"
+                    className="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-bold text-white focus:outline-none focus:border-[#c4f042]"
                   />
                   <span className="text-xs text-slate-400">=</span>
-                  <span className="text-sm font-extrabold text-lime-400 font-mono">
+                  <span className="text-sm font-extrabold text-[#c4f042] font-mono">
                     Rs {calculatedPkr.toLocaleString()} PKR
                   </span>
                   <span className="text-[10px] text-slate-500">(Rate: {currentRatePkr} PKR)</span>
@@ -1210,7 +1510,7 @@ export default function ProxyStorePage() {
                       onClick={() => setDepositMethod(m.id as any)}
                       className={`p-2.5 rounded-xl border text-center transition ${
                         depositMethod === m.id
-                          ? 'bg-lime-400/10 border-lime-400 text-white font-bold'
+                          ? 'bg-[#c4f042]/10 border-[#c4f042] text-white font-bold'
                           : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
                       }`}
                     >
@@ -1221,8 +1521,8 @@ export default function ProxyStorePage() {
               </div>
 
               {/* CEO Account Details to Pay */}
-              <div className="bg-slate-950 border border-lime-500/20 rounded-2xl p-4 space-y-2">
-                <div className="text-[11px] uppercase tracking-wider text-lime-400 font-bold">
+              <div className="bg-slate-950 border border-[#c4f042]/20 rounded-2xl p-4 space-y-2">
+                <div className="text-[11px] uppercase tracking-wider text-[#c4f042] font-bold">
                   Send Rs {calculatedPkr.toLocaleString()} to this Account:
                 </div>
 
@@ -1230,13 +1530,13 @@ export default function ProxyStorePage() {
                   <div className="text-xs space-y-1">
                     <div className="text-slate-400">Account Title: <strong className="text-white">{paymentAccounts.easypaisaTitle}</strong></div>
                     <div className="flex items-center justify-between text-slate-300">
-                      <span>Easypaisa Number: <strong className="text-lime-300 font-mono text-sm">{paymentAccounts.easypaisaNumber}</strong></span>
+                      <span>Easypaisa Number: <strong className="text-[#c4f042] font-mono text-sm">{paymentAccounts.easypaisaNumber}</strong></span>
                       <button
                         type="button"
                         onClick={() => handleCopy(paymentAccounts.easypaisaNumber, 'easypaisa')}
                         className="p-1 text-slate-400 hover:text-white"
                       >
-                        {copiedKey === 'easypaisa' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === 'easypaisa' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
@@ -1246,13 +1546,13 @@ export default function ProxyStorePage() {
                   <div className="text-xs space-y-1">
                     <div className="text-slate-400">Account Title: <strong className="text-white">{paymentAccounts.jazzcashTitle}</strong></div>
                     <div className="flex items-center justify-between text-slate-300">
-                      <span>JazzCash Number: <strong className="text-lime-300 font-mono text-sm">{paymentAccounts.jazzcashNumber}</strong></span>
+                      <span>JazzCash Number: <strong className="text-[#c4f042] font-mono text-sm">{paymentAccounts.jazzcashNumber}</strong></span>
                       <button
                         type="button"
                         onClick={() => handleCopy(paymentAccounts.jazzcashNumber, 'jazzcash')}
                         className="p-1 text-slate-400 hover:text-white"
                       >
-                        {copiedKey === 'jazzcash' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === 'jazzcash' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
@@ -1263,13 +1563,13 @@ export default function ProxyStorePage() {
                     <div className="text-slate-400">Bank: <strong className="text-white">{paymentAccounts.bankName}</strong></div>
                     <div className="text-slate-400">Title: <strong className="text-white">{paymentAccounts.bankTitle}</strong></div>
                     <div className="flex items-center justify-between text-slate-300">
-                      <span>IBAN: <strong className="text-lime-300 font-mono">{paymentAccounts.bankIban}</strong></span>
+                      <span>IBAN: <strong className="text-[#c4f042] font-mono">{paymentAccounts.bankIban}</strong></span>
                       <button
                         type="button"
                         onClick={() => handleCopy(paymentAccounts.bankIban, 'bank')}
                         className="p-1 text-slate-400 hover:text-white"
                       >
-                        {copiedKey === 'bank' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === 'bank' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
@@ -1277,15 +1577,15 @@ export default function ProxyStorePage() {
 
                 {depositMethod === 'USDT' && (
                   <div className="text-xs space-y-1">
-                    <div className="text-slate-400">Network: <strong className="text-lime-400">{paymentAccounts.usdtNetwork}</strong></div>
+                    <div className="text-slate-400">Network: <strong className="text-[#c4f042]">{paymentAccounts.usdtNetwork}</strong></div>
                     <div className="flex items-center justify-between text-slate-300 break-all">
-                      <span>Address: <strong className="font-mono text-lime-300 text-[11px]">{paymentAccounts.usdtAddress}</strong></span>
+                      <span>Address: <strong className="font-mono text-[#c4f042] text-[11px]">{paymentAccounts.usdtAddress}</strong></span>
                       <button
                         type="button"
                         onClick={() => handleCopy(paymentAccounts.usdtAddress, 'usdt')}
                         className="p-1 text-slate-400 hover:text-white shrink-0 ml-2"
                       >
-                        {copiedKey === 'usdt' ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedKey === 'usdt' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
@@ -1304,7 +1604,7 @@ export default function ProxyStorePage() {
                     value={depositTid}
                     onChange={(e) => setDepositTid(e.target.value)}
                     placeholder="e.g. 23891048201 or JazzCash Ref"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-lime-400 font-mono"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#c4f042] font-mono"
                   />
                 </div>
 
@@ -1317,7 +1617,7 @@ export default function ProxyStorePage() {
                     value={depositNotes}
                     onChange={(e) => setDepositNotes(e.target.value)}
                     placeholder="Sent from 0300... or Meezan App"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-lime-400"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#c4f042]"
                   />
                 </div>
               </div>
@@ -1325,7 +1625,7 @@ export default function ProxyStorePage() {
               <button
                 type="submit"
                 disabled={depositLoading}
-                className="w-full py-3 bg-lime-400 hover:bg-lime-300 disabled:opacity-50 text-slate-950 font-bold text-xs rounded-xl transition shadow-lg shadow-lime-500/20 flex items-center justify-center gap-2"
+                className="w-full py-3 bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 font-extrabold text-xs rounded-xl transition shadow-lg shadow-[#c4f042]/20 flex items-center justify-center gap-2"
               >
                 {depositLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
                 <span>Submit Deposit Request (Rs {calculatedPkr.toLocaleString()} PKR)</span>
@@ -1336,9 +1636,13 @@ export default function ProxyStorePage() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-6 px-4 text-center text-xs text-slate-600">
-        <p>© {new Date().getFullYear()} EmpireNexs Management Cloud. All rights reserved.</p>
-        <p className="text-[11px] text-slate-700 mt-1">Dedicated IPv4 Proxy Infrastructure for Automation & High-Security Operations.</p>
+      <footer className="relative z-10 border-t border-slate-900 bg-slate-950/90 py-6 px-4 text-center text-xs text-slate-500">
+        <p className="text-slate-400 font-medium">
+          © {new Date().getFullYear()} EmpireNexs Proxy Cloud · Best for YouTube Automation &amp; Social Media Accounts Management
+        </p>
+        <p className="text-[11px] text-slate-600 mt-1">
+          100% Dedicated IPv4 Private Proxies · Instant Prepaid Wallet Activation
+        </p>
       </footer>
     </div>
   );
