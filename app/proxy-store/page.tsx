@@ -29,6 +29,8 @@ import {
   Monitor,
   CalendarClock,
   X,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { ClientProxyRecord, ProxyDepositRequest, PaymentAccountsConfig, DEFAULT_PAYMENT_ACCOUNTS } from '@/types';
 
@@ -73,8 +75,9 @@ export default function ProxyStorePage() {
   const [selectedCountry, setSelectedCountry] = useState('GB');
   const [selectedPeriod, setSelectedPeriod] = useState<number>(7);
   const [selectedProtocol, setSelectedProtocol] = useState<'http' | 'socks'>('http');
+  const [quantity, setQuantity] = useState<number>(1);
   const [buying, setBuying] = useState(false);
-  const [buySuccessProxy, setBuySuccessProxy] = useState<ClientProxyRecord | null>(null);
+  const [buySuccessProxies, setBuySuccessProxies] = useState<ClientProxyRecord[]>([]);
   const [buyError, setBuyError] = useState('');
 
   // Proxies & Deposits
@@ -259,20 +262,22 @@ export default function ProxyStorePage() {
     authCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  // Buy Proxy Flow
+  // Buy Proxy Flow (supports 1 or bulk quantity)
   const handleBuyProxy = async () => {
     if (!client) return;
-    const cost = RATES[selectedPeriod] || 0.50;
+    const unitRate = RATES[selectedPeriod] || 0.50;
+    const safeQty = Math.max(1, Math.min(50, Math.floor(quantity) || 1));
+    const totalCost = Number((unitRate * safeQty).toFixed(2));
 
-    if (client.walletBalance < cost) {
-      setBuyError(`Insufficient wallet balance. You have $${client.walletBalance.toFixed(2)}, but $${cost.toFixed(2)} is required.`);
+    if (client.walletBalance < totalCost) {
+      setBuyError(`Insufficient wallet balance. You have $${client.walletBalance.toFixed(2)}, but $${totalCost.toFixed(2)} is required for ${safeQty} ${safeQty === 1 ? 'proxy' : 'proxies'}.`);
       setShowDepositModal(true);
       return;
     }
 
     setBuying(true);
     setBuyError('');
-    setBuySuccessProxy(null);
+    setBuySuccessProxies([]);
 
     try {
       const res = await fetch('/api/client-proxy', {
@@ -284,6 +289,7 @@ export default function ProxyStorePage() {
           country: selectedCountry,
           periodDays: selectedPeriod,
           type: selectedProtocol,
+          count: safeQty,
         }),
       });
 
@@ -293,7 +299,12 @@ export default function ProxyStorePage() {
         return;
       }
 
-      setBuySuccessProxy(data.proxy);
+      const purchasedList: ClientProxyRecord[] = Array.isArray(data.proxies)
+        ? data.proxies
+        : data.proxy
+        ? [data.proxy]
+        : [];
+      setBuySuccessProxies(purchasedList);
       setClient((prev) => (prev ? { ...prev, walletBalance: data.newBalance } : null));
       const updatedLocal = { ...client, walletBalance: data.newBalance };
       localStorage.setItem('empirenexs_proxy_client', JSON.stringify(updatedLocal));
@@ -421,6 +432,11 @@ export default function ProxyStorePage() {
   const activeProxiesCount = proxies.filter(
     (p) => p.status !== 'EXPIRED' && new Date(p.expiresAt).getTime() >= Date.now()
   ).length;
+  const selectedStockCount = stockCounts[selectedCountry];
+  const unitOrderCost = RATES[selectedPeriod] || 0.50;
+  const safeQuantity = Math.max(1, Math.min(50, Math.floor(quantity) || 1));
+  const totalOrderCost = Number((unitOrderCost * safeQuantity).toFixed(2));
+  const exceedsStock = typeof selectedStockCount === 'number' && selectedStockCount > 0 && safeQuantity > selectedStockCount;
 
   return (
     <div className="min-h-screen bg-[#070a10] text-slate-100 flex flex-col font-sans selection:bg-[#c4f042] selection:text-slate-950 relative overflow-x-hidden">
@@ -991,6 +1007,72 @@ export default function ProxyStorePage() {
                       </button>
                     </div>
                   </div>
+
+                  {/* Step 4: Quantity */}
+                  <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <label className="text-sm font-bold text-white">
+                        4. Select Quantity (Bulk Purchase)
+                      </label>
+                      {typeof selectedStockCount === 'number' && (
+                        <span className="text-[11px] text-slate-400">
+                          Available in {selectedCountry}: <strong className="text-emerald-400">{selectedStockCount}</strong>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {[1, 2, 3, 5, 10].map((num) => (
+                          <button
+                            key={num}
+                            type="button"
+                            onClick={() => setQuantity(num)}
+                            className={`px-4 py-2 rounded-xl border text-xs font-extrabold transition font-mono ${
+                              safeQuantity === num
+                                ? 'bg-[#c4f042] text-slate-950 border-[#c4f042] shadow-sm'
+                                : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                            }`}
+                          >
+                            {num} {num === 1 ? 'Proxy' : 'Proxies'}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center bg-slate-950 border border-slate-800 rounded-xl p-1">
+                        <button
+                          type="button"
+                          onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                          className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
+                          title="Decrease quantity"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <input
+                          type="number"
+                          min={1}
+                          max={50}
+                          value={quantity}
+                          onChange={(e) => setQuantity(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
+                          className="w-14 bg-transparent text-center text-sm font-extrabold text-white font-mono focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setQuantity((q) => Math.min(50, q + 1))}
+                          className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
+                          title="Increase quantity"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {exceedsStock && (
+                      <p className="mt-3 text-xs text-amber-400">
+                        Only {selectedStockCount} proxies are currently in stock for {selectedCountry}. Please lower quantity to {selectedStockCount} or pick another country.
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Purchase Summary Sidebar */}
@@ -1018,16 +1100,20 @@ export default function ProxyStorePage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Duration</span>
-                      <span className="font-bold text-white">{selectedPeriod} Days</span>
+                      <span className="font-bold text-white">{selectedPeriod} Days (${unitOrderCost.toFixed(2)} each)</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Protocol</span>
                       <span className="font-bold uppercase text-white">{selectedProtocol}</span>
                     </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Quantity</span>
+                      <span className="font-bold text-white font-mono">× {safeQuantity} {safeQuantity === 1 ? 'Proxy' : 'Proxies'}</span>
+                    </div>
                     <div className="flex justify-between pt-2.5 border-t border-slate-800/80 items-baseline">
                       <span className="text-sm font-bold text-white">Total Price</span>
                       <span className="text-xl font-black text-[#c4f042] font-mono">
-                        ${(RATES[selectedPeriod] || 0.50).toFixed(2)} USD
+                        ${totalOrderCost.toFixed(2)} USD
                       </span>
                     </div>
                   </div>
@@ -1038,7 +1124,7 @@ export default function ProxyStorePage() {
                       <div className="text-[11px] text-slate-400">Prepaid Wallet</div>
                       <div className="font-extrabold text-sm text-[#c4f042] font-mono">${client.walletBalance.toFixed(2)}</div>
                     </div>
-                    {client.walletBalance < (RATES[selectedPeriod] || 0.50) ? (
+                    {client.walletBalance < totalOrderCost ? (
                       <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold">
                         Top-Up Needed
                       </span>
@@ -1055,22 +1141,22 @@ export default function ProxyStorePage() {
                     </div>
                   )}
 
-                  {client.walletBalance >= (RATES[selectedPeriod] || 0.50) ? (
+                  {client.walletBalance >= totalOrderCost ? (
                     <button
                       type="button"
-                      disabled={buying}
+                      disabled={buying || exceedsStock}
                       onClick={handleBuyProxy}
                       className="w-full py-3.5 bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-[#c4f042]/20 flex items-center justify-center gap-2"
                     >
                       {buying ? (
                         <>
                           <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Activating Dedicated IPv4...</span>
+                          <span>Activating {safeQuantity} {safeQuantity === 1 ? 'Proxy' : 'Proxies'}...</span>
                         </>
                       ) : (
                         <>
                           <Zap className="w-4 h-4" />
-                          <span>Deploy Proxy (${(RATES[selectedPeriod] || 0.50).toFixed(2)})</span>
+                          <span>Deploy {safeQuantity} {safeQuantity === 1 ? 'Proxy' : 'Proxies'} (${totalOrderCost.toFixed(2)})</span>
                         </>
                       )}
                     </button>
@@ -1081,34 +1167,65 @@ export default function ProxyStorePage() {
                       className="w-full py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
                     >
                       <PlusCircle className="w-4 h-4" />
-                      <span>Add Balance to Purchase</span>
+                      <span>Add Balance (${totalOrderCost.toFixed(2)} Needed)</span>
                     </button>
                   )}
 
-                  {/* Instant Purchased Success Card */}
-                  {buySuccessProxy && (
+                  {/* Instant Purchased Success List */}
+                  {buySuccessProxies.length > 0 && (
                     <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl space-y-3">
-                      <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Proxy Activated! Ready for Use</span>
+                      <div className="flex items-center justify-between gap-2 text-emerald-400 text-xs font-bold">
+                        <span className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>{buySuccessProxies.length} {buySuccessProxies.length === 1 ? 'Proxy' : 'Proxies'} Activated!</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('proxies')}
+                          className="text-[11px] underline text-[#c4f042] hover:text-white"
+                        >
+                          Open List →
+                        </button>
                       </div>
-                      <div className="bg-slate-950 p-3 rounded-xl text-xs font-mono space-y-1.5 text-slate-300 border border-slate-800">
-                        <div><strong className="text-slate-400">Host:</strong> {buySuccessProxy.ip}:{buySuccessProxy.port}</div>
-                        <div><strong className="text-slate-400">User:</strong> {buySuccessProxy.user}</div>
-                        <div><strong className="text-slate-400">Pass:</strong> {buySuccessProxy.pass}</div>
-                        <div><strong className="text-slate-400">Expires:</strong> {new Date(buySuccessProxy.expiresAt).toLocaleDateString()}</div>
+
+                      <div className="bg-slate-950 rounded-xl border border-slate-800 divide-y divide-slate-800/80 max-h-64 overflow-y-auto">
+                        {buySuccessProxies.map((px, idx) => {
+                          const line = `${px.ip}:${px.port}:${px.user}:${px.pass}`;
+                          return (
+                            <div key={px.id} className="px-3 py-2 text-[11px] font-mono flex items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <span className="text-slate-500 mr-1.5">#{idx + 1}</span>
+                                <span className="text-slate-200 break-all">{line}</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(line, `jb_${px.id}`)}
+                                className="p-1 text-slate-400 hover:text-white shrink-0"
+                                title="Copy"
+                              >
+                                {copiedKey === `jb_${px.id}` ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
+                              </button>
+                            </div>
+                          );
+                        })}
                       </div>
+
                       <button
+                        type="button"
                         onClick={() =>
                           handleCopy(
-                            `${buySuccessProxy.ip}:${buySuccessProxy.port}:${buySuccessProxy.user}:${buySuccessProxy.pass}`,
-                            'just_bought'
+                            buySuccessProxies.map((px) => `${px.ip}:${px.port}:${px.user}:${px.pass}`).join('\n'),
+                            'just_bought_all'
                           )
                         }
                         className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5"
                       >
-                        {copiedKey === 'just_bought' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
-                        <span>{copiedKey === 'just_bought' ? 'Copied IP:Port:User:Pass' : 'Copy Credentials'}</span>
+                        {copiedKey === 'just_bought_all' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>
+                          {copiedKey === 'just_bought_all'
+                            ? 'Copied All Credentials!'
+                            : `Copy All (${buySuccessProxies.length} Lines)`}
+                        </span>
                       </button>
                     </div>
                   )}
@@ -1116,19 +1233,38 @@ export default function ProxyStorePage() {
               </div>
             )}
 
-            {/* TAB 2: MY ACTIVE PROXIES */}
+            {/* TAB 2: MY ACTIVE PROXIES (CLEAN LIST VIEW) */}
             {activeTab === 'proxies' && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-white">Your Dedicated IPv4 Proxies</h3>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-white">Your Dedicated IPv4 Proxies ({proxies.length})</h3>
+                    <p className="text-xs text-slate-400">List view with 1-click copy for single or bulk credentials</p>
+                  </div>
                   {proxies.length > 0 && (
-                    <button
-                      onClick={exportProxies}
-                      className="px-3.5 py-1.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-200 rounded-xl transition flex items-center gap-1.5"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#c4f042]" />
-                      <span>Export .txt</span>
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(
+                            proxies.map((p) => `${p.ip}:${p.port}:${p.user}:${p.pass}`).join('\n'),
+                            'copy_all_list'
+                          )
+                        }
+                        className="px-3.5 py-1.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-200 rounded-xl transition flex items-center gap-1.5"
+                      >
+                        {copiedKey === 'copy_all_list' ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5 text-[#c4f042]" />}
+                        <span>{copiedKey === 'copy_all_list' ? 'Copied All!' : 'Copy All List'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={exportProxies}
+                        className="px-3.5 py-1.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-200 rounded-xl transition flex items-center gap-1.5"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#c4f042]" />
+                        <span>Export .txt</span>
+                      </button>
+                    </div>
                   )}
                 </div>
 
@@ -1137,7 +1273,7 @@ export default function ProxyStorePage() {
                     <Server className="w-10 h-10 text-slate-600 mx-auto" />
                     <h4 className="text-sm font-bold text-slate-300">No Proxies Purchased Yet</h4>
                     <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                      Deploy a dedicated IPv4 proxy for your YouTube channel or social media account in seconds.
+                      Deploy dedicated IPv4 proxies for your YouTube channels or social media accounts in seconds.
                     </p>
                     <button
                       onClick={() => setActiveTab('buy')}
@@ -1147,113 +1283,114 @@ export default function ProxyStorePage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid gap-4">
-                    {proxies.map((p) => {
-                      const isExpired = p.status === 'EXPIRED' || new Date(p.expiresAt).getTime() < Date.now();
-                      const daysLeft = Math.max(0, Math.ceil((new Date(p.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
-                      const fullCredentials = `${p.ip}:${p.port}:${p.user}:${p.pass}`;
-                      const uriFormat = `${p.type}://${p.user}:${p.pass}@${p.ip}:${p.port}`;
+                  <div className="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-800 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                            <th className="py-3 px-4">#</th>
+                            <th className="py-3 px-4">Location / Type</th>
+                            <th className="py-3 px-4">IP : Port</th>
+                            <th className="py-3 px-4">Username</th>
+                            <th className="py-3 px-4">Password</th>
+                            <th className="py-3 px-4">Status / Expiry</th>
+                            <th className="py-3 px-4 text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/70">
+                          {proxies.map((p, index) => {
+                            const isExpired = p.status === 'EXPIRED' || new Date(p.expiresAt).getTime() < Date.now();
+                            const daysLeft = Math.max(0, Math.ceil((new Date(p.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
+                            const fullCredentials = `${p.ip}:${p.port}:${p.user}:${p.pass}`;
+                            const uriFormat = `${p.type}://${p.user}:${p.pass}@${p.ip}:${p.port}`;
 
-                      return (
-                        <div
-                          key={p.id}
-                          className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition space-y-4"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-                            <div className="flex items-center gap-2.5">
-                              <span className="text-xl">
-                                {COUNTRIES.find((c) => c.code === p.country)?.flag || '🌐'}
-                              </span>
-                              <div>
-                                <span className="text-sm font-bold text-white">{p.country} Dedicated IPv4</span>
-                                <span className="ml-2 text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-                                  {p.type}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              {isExpired ? (
-                                <span className="px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold">
-                                  Expired
-                                </span>
-                              ) : (
-                                <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                  <span>{daysLeft} days left</span>
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Credentials Grid */}
-                          <div className="grid sm:grid-cols-4 gap-3 bg-slate-950 p-3.5 rounded-xl text-xs font-mono border border-slate-800/60">
-                            <div>
-                              <div className="text-[10px] uppercase font-sans text-slate-500 font-semibold">IP Address</div>
-                              <div className="text-slate-200 font-bold truncate">{p.ip}</div>
-                            </div>
-                            <div>
-                              <div className="text-[10px] uppercase font-sans text-slate-500 font-semibold">Port</div>
-                              <div className="text-slate-200 font-bold">{p.port}</div>
-                            </div>
-                            <div>
-                              <div className="text-[10px] uppercase font-sans text-slate-500 font-semibold">Username</div>
-                              <div className="text-slate-200 font-bold truncate">{p.user}</div>
-                            </div>
-                            <div>
-                              <div className="text-[10px] uppercase font-sans text-slate-500 font-semibold">Password</div>
-                              <div className="text-slate-200 font-bold flex items-center justify-between">
-                                <span>{showPassMap[p.id] ? p.pass : '••••••••'}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => toggleShowPass(p.id)}
-                                  className="text-slate-500 hover:text-slate-300"
-                                >
-                                  {showPassMap[p.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Action Bar */}
-                          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <div className="text-xs text-slate-400 flex items-center gap-2">
-                              <Clock className="w-3.5 h-3.5 text-slate-500" />
-                              <span>Expires: {new Date(p.expiresAt).toLocaleString()}</span>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-2">
-                              <button
-                                onClick={() => handleCopy(fullCredentials, p.id)}
-                                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5"
-                              >
-                                {copiedKey === p.id ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
-                                <span>{copiedKey === p.id ? 'Copied!' : 'Copy IP:Port:User:Pass'}</span>
-                              </button>
-
-                              <button
-                                onClick={() => handleCopy(uriFormat, `${p.id}_uri`)}
-                                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5"
-                              >
-                                {copiedKey === `${p.id}_uri` ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
-                                <span>{copiedKey === `${p.id}_uri` ? 'Copied URL!' : 'Copy Proxy URL'}</span>
-                              </button>
-
-                              <button
-                                onClick={() => {
-                                  setRenewTarget(p);
-                                  setRenewPeriod(7);
-                                  setRenewError('');
-                                }}
-                                className="px-3 py-1.5 bg-[#c4f042]/15 hover:bg-[#c4f042]/25 text-[#c4f042] border border-[#c4f042]/30 text-xs font-bold rounded-xl transition flex items-center gap-1.5"
-                              >
-                                <CalendarClock className="w-3.5 h-3.5" />
-                                <span>Renew</span>
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                            return (
+                              <tr key={p.id} className="hover:bg-slate-800/35 transition">
+                                <td className="py-3 px-4 font-mono text-slate-500 font-semibold">
+                                  {index + 1}
+                                </td>
+                                <td className="py-3 px-4 whitespace-nowrap">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-base">{COUNTRIES.find((c) => c.code === p.country)?.flag || '🌐'}</span>
+                                    <span className="font-bold text-white">{p.country}</span>
+                                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                      {p.type}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4 font-mono font-bold text-[#c4f042] whitespace-nowrap">
+                                  {p.ip}:{p.port}
+                                </td>
+                                <td className="py-3 px-4 font-mono text-slate-200 whitespace-nowrap">
+                                  {p.user}
+                                </td>
+                                <td className="py-3 px-4 font-mono text-slate-200 whitespace-nowrap">
+                                  <div className="inline-flex items-center gap-2">
+                                    <span>{showPassMap[p.id] ? p.pass : '••••••••'}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleShowPass(p.id)}
+                                      className="text-slate-500 hover:text-slate-200"
+                                      title="Toggle Password"
+                                    >
+                                      {showPassMap[p.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                    </button>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4 whitespace-nowrap">
+                                  {isExpired ? (
+                                    <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-bold">
+                                      Expired
+                                    </span>
+                                  ) : (
+                                    <div className="flex flex-col">
+                                      <span className="text-emerald-400 font-bold text-[11px]">{daysLeft}d remaining</span>
+                                      <span className="text-[10px] text-slate-500 font-mono">
+                                        {new Date(p.expiresAt).toLocaleDateString()}
+                                      </span>
+                                    </div>
+                                  )}
+                                </td>
+                                <td className="py-3 px-4 whitespace-nowrap text-right">
+                                  <div className="inline-flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopy(fullCredentials, p.id)}
+                                      className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold rounded-lg transition inline-flex items-center gap-1"
+                                      title="Copy IP:Port:User:Pass"
+                                    >
+                                      {copiedKey === p.id ? <Check className="w-3 h-3 text-[#c4f042]" /> : <Copy className="w-3 h-3" />}
+                                      <span>{copiedKey === p.id ? 'Copied' : 'Copy'}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopy(uriFormat, `${p.id}_uri`)}
+                                      className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold rounded-lg transition inline-flex items-center gap-1"
+                                      title="Copy Proxy URL"
+                                    >
+                                      {copiedKey === `${p.id}_uri` ? <Check className="w-3 h-3 text-[#c4f042]" /> : <Copy className="w-3 h-3" />}
+                                      <span>{copiedKey === `${p.id}_uri` ? 'URL' : 'URL'}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setRenewTarget(p);
+                                        setRenewPeriod(7);
+                                        setRenewError('');
+                                      }}
+                                      className="px-2.5 py-1.5 bg-[#c4f042]/15 hover:bg-[#c4f042]/25 text-[#c4f042] border border-[#c4f042]/30 text-[11px] font-bold rounded-lg transition inline-flex items-center gap-1"
+                                    >
+                                      <CalendarClock className="w-3 h-3" />
+                                      <span>Renew</span>
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 )}
               </div>

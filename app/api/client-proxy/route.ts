@@ -140,18 +140,21 @@ export async function POST(req: NextRequest) {
     const proxies = db.clientProxies || [];
     const apiKey = (db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY || DEFAULT_PROXY6_API_KEY).trim();
 
-    // 1. BUY DEDICATED IPV4 PROXY
+    // 1. BUY DEDICATED IPV4 PROXY (SINGLE OR BULK QUANTITY)
     if (action === 'buy') {
-      const { clientId, country = 'de', periodDays = 7, type = 'http' } = body;
+      const { clientId, country = 'gb', periodDays = 7, type = 'http', count = 1 } = body;
 
       const numPeriod = Number(periodDays);
-      const cost = PROXY_PRICING[numPeriod];
-      if (!cost) {
+      const unitCost = PROXY_PRICING[numPeriod];
+      if (!unitCost) {
         return NextResponse.json(
           { success: false, error: 'Invalid rental period. Allowed periods: 7, 14, or 28 days.' },
           { status: 400 }
         );
       }
+
+      const qty = Math.max(1, Math.min(50, Math.floor(Number(count) || 1)));
+      const totalCost = Number((unitCost * qty).toFixed(2));
 
       const clientIndex = clients.findIndex((c) => c.id === clientId);
       if (clientIndex === -1) {
@@ -161,13 +164,13 @@ export async function POST(req: NextRequest) {
       const client = clients[clientIndex];
       const currentBalance = Number(client.walletBalance) || 0;
 
-      // STRICT PREPAID CHECK: Must have sufficient balance
-      if (currentBalance < cost) {
+      // STRICT PREPAID CHECK: Must have sufficient balance for full quantity
+      if (currentBalance < totalCost) {
         return NextResponse.json(
           {
             success: false,
-            error: `Insufficient wallet balance. You have $${currentBalance.toFixed(2)}, but $${cost.toFixed(2)} is required for ${numPeriod} days. Please add funds to your wallet to continue.`,
-            requiredAmount: cost,
+            error: `Insufficient wallet balance. You have $${currentBalance.toFixed(2)}, but $${totalCost.toFixed(2)} is required for ${qty} proxy (${numPeriod} days). Please add funds to your wallet.`,
+            requiredAmount: totalCost,
             currentBalance: currentBalance,
           },
           { status: 400 }
@@ -181,50 +184,52 @@ export async function POST(req: NextRequest) {
         const countUrl = `https://px6.link/api/${apiKey}/getcount/?country=${cleanCountry}&version=4`;
         const countRes = await fetch(countUrl, { cache: 'no-store' });
         const countData = await countRes.json();
-        if (countData.status === 'yes' && typeof countData.count === 'number' && countData.count <= 0) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: `Stock Alert: Currently 0 proxies are in stock for "${cleanCountry.toUpperCase()}" on Proxy6. Please select an in-stock country (such as Germany DE, Canada CA, Netherlands NL, France FR, or Spain ES).`,
-            },
-            { status: 400 }
-          );
+        if (countData.status === 'yes' && typeof countData.count === 'number') {
+          if (countData.count <= 0) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Stock Alert: Currently 0 proxies are in stock for "${cleanCountry.toUpperCase()}" on Proxy6. Please select an in-stock country.`,
+              },
+              { status: 400 }
+            );
+          }
+          if (countData.count < qty) {
+            return NextResponse.json(
+              {
+                success: false,
+                error: `Only ${countData.count} proxies are currently in stock for "${cleanCountry.toUpperCase()}". Please reduce quantity to ${countData.count} or select another country.`,
+              },
+              { status: 400 }
+            );
+          }
         }
       } catch (countErr) {
         console.warn('Proxy6 stock pre-check failed, continuing to buy attempt:', countErr);
       }
 
-      // Execute buy on Proxy6
-      const buyUrl = `https://px6.link/api/${apiKey}/buy/?count=1&period=${numPeriod}&country=${cleanCountry}&version=4&type=${type}`;
+      // Execute bulk or single buy on Proxy6
+      const buyUrl = `https://px6.link/api/${apiKey}/buy/?count=${qty}&period=${numPeriod}&country=${cleanCountry}&version=4&type=${type}`;
       const res = await fetch(buyUrl, { cache: 'no-store' });
       const data = await res.json();
 
-      if (data.status !== 'yes' || !data.list) {
+      if (data.status !== 'yes' || !data.list || Object.keys(data.list).length === 0) {
         let friendlyError = data.error || 'Proxy provider declined request.';
         if (data.error_id === 300 || friendlyError.toLowerCase().includes('active proxy allow')) {
-          friendlyError = `Stock Alert: Currently 0 proxies are in stock for "${cleanCountry.toUpperCase()}". Please select another country (e.g. Germany DE, Netherlands NL, France FR, Canada CA).`;
+          friendlyError = `Stock Alert: Insufficient stock available for "${cleanCountry.toUpperCase()}". Please reduce quantity or select another country.`;
         } else if (data.error_id === 110) {
           friendlyError = `Provider maintenance: Main proxy server balance is low. Admin has been notified.`;
         }
         return NextResponse.json({ success: false, error: friendlyError }, { status: 400 });
       }
 
-      const firstKey = Object.keys(data.list)[0];
-      const item = data.list[firstKey];
-
-      // Deduct balance from client
-      const newBalance = Number((currentBalance - cost).toFixed(2));
-      clients[clientIndex] = {
-        ...client,
-        walletBalance: newBalance,
-      };
-
-      const newProxyRecord: ClientProxyRecord = {
-        id: `cp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      const nowIso = new Date().toISOString();
+      const newRecords: ClientProxyRecord[] = Object.entries(data.list).map(([key, item]: [string, any], idx) => ({
+        id: `cp_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}`,
         clientId: client.id,
         clientName: client.name,
         clientEmail: client.email,
-        proxy6Id: String(item.id || firstKey),
+        proxy6Id: String(item.id || key),
         ip: item.ip,
         port: Number(item.port),
         user: item.user,
@@ -232,23 +237,35 @@ export async function POST(req: NextRequest) {
         type: (item.type || type || 'http') as 'http' | 'socks',
         country: (item.country || cleanCountry).toUpperCase(),
         periodDays: numPeriod,
-        costUsd: cost,
+        costUsd: unitCost,
         status: 'ACTIVE',
-        createdAt: new Date().toISOString(),
+        createdAt: nowIso,
         expiresAt: item.date_end || new Date(Date.now() + numPeriod * 86400000).toISOString(),
+      }));
+
+      const actualCost = Number((unitCost * newRecords.length).toFixed(2));
+      const newBalance = Number(Math.max(0, currentBalance - actualCost).toFixed(2));
+      clients[clientIndex] = {
+        ...client,
+        walletBalance: newBalance,
       };
 
-      const updatedProxies = [newProxyRecord, ...proxies];
+      const updatedProxies = [...newRecords, ...proxies];
       await saveCloudDatabase({
         proxyClients: clients,
         clientProxies: updatedProxies,
       });
 
+      // Clear stock cache so updated counts reflect on next load
+      stockCache = null;
+
       return NextResponse.json({
         success: true,
-        proxy: newProxyRecord,
+        proxy: newRecords[0],
+        proxies: newRecords,
+        count: newRecords.length,
         newBalance: newBalance,
-        message: `Dedicated IPv4 proxy for ${cleanCountry.toUpperCase()} successfully activated for ${numPeriod} days!`,
+        message: `${newRecords.length} Dedicated IPv4 ${newRecords.length === 1 ? 'proxy' : 'proxies'} for ${cleanCountry.toUpperCase()} activated for ${numPeriod} days!`,
       });
     }
 
