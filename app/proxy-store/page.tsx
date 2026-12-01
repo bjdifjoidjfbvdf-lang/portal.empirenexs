@@ -48,15 +48,15 @@ const RATES: Record<number, number> = {
 };
 
 const COUNTRIES = [
+  { code: 'US', name: 'United States', flag: '🇺🇸' },
+  { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
+  { code: 'CA', name: 'Canada', flag: '🇨🇦' },
   { code: 'DE', name: 'Germany', flag: '🇩🇪' },
   { code: 'NL', name: 'Netherlands', flag: '🇳🇱' },
   { code: 'FR', name: 'France', flag: '🇫🇷' },
-  { code: 'CA', name: 'Canada', flag: '🇨🇦' },
   { code: 'ES', name: 'Spain', flag: '🇪🇸' },
   { code: 'PL', name: 'Poland', flag: '🇵🇱' },
   { code: 'AU', name: 'Australia', flag: '🇦🇺' },
-  { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
-  { code: 'US', name: 'United States', flag: '🇺🇸' },
 ];
 
 export default function ProxyStorePage() {
@@ -70,7 +70,7 @@ export default function ProxyStorePage() {
 
   // Store state
   const [activeTab, setActiveTab] = useState<'buy' | 'proxies' | 'deposits'>('buy');
-  const [selectedCountry, setSelectedCountry] = useState('DE');
+  const [selectedCountry, setSelectedCountry] = useState('GB');
   const [selectedPeriod, setSelectedPeriod] = useState<number>(7);
   const [selectedProtocol, setSelectedProtocol] = useState<'http' | 'socks'>('http');
   const [buying, setBuying] = useState(false);
@@ -136,9 +136,16 @@ export default function ProxyStorePage() {
           countMap[item.code] = typeof item.count === 'number' ? item.count : null;
         });
         setStockCounts(countMap);
-        if (typeof countMap['DE'] === 'number' && countMap['DE'] <= 0) {
-          const firstInStock = data.stock.find((s: any) => typeof s.count === 'number' && s.count > 0);
-          if (firstInStock) setSelectedCountry(firstInStock.code);
+        const firstInStock = COUNTRIES.find((c) => {
+          const val = countMap[c.code];
+          return typeof val === 'number' && val > 0;
+        });
+        if (firstInStock) {
+          setSelectedCountry((prev) => {
+            const prevCount = countMap[prev];
+            if (typeof prevCount === 'number' && prevCount > 0) return prev;
+            return firstInStock.code;
+          });
         }
       }
       const accRes = await fetch('/api/client-deposits');

@@ -64,15 +64,15 @@ export async function GET(req: NextRequest) {
       }
 
       const countries = [
+        { code: 'US', name: 'United States' },
+        { code: 'GB', name: 'United Kingdom' },
+        { code: 'CA', name: 'Canada' },
         { code: 'DE', name: 'Germany' },
         { code: 'NL', name: 'Netherlands' },
         { code: 'FR', name: 'France' },
-        { code: 'CA', name: 'Canada' },
         { code: 'ES', name: 'Spain' },
         { code: 'PL', name: 'Poland' },
         { code: 'AU', name: 'Australia' },
-        { code: 'GB', name: 'United Kingdom' },
-        { code: 'US', name: 'United States' },
       ];
 
       // Fetch in spaced batches of 2 (~2.6 req/s) to stay safely under Proxy6's 3 req/s limit
