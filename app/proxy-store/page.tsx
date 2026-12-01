@@ -31,8 +31,12 @@ import {
   X,
   Minus,
   Plus,
+  MessageCircle,
 } from 'lucide-react';
 import { ClientProxyRecord, ProxyDepositRequest, PaymentAccountsConfig, DEFAULT_PAYMENT_ACCOUNTS } from '@/types';
+
+const SUPPORT_WHATSAPP_RAW = '923095055785';
+const SUPPORT_WHATSAPP_DISPLAY = '+92 309 5055785';
 
 interface ClientUser {
   id: string;
@@ -100,6 +104,12 @@ export default function ProxyStorePage() {
   const [depositLoading, setDepositLoading] = useState(false);
   const [depositSuccessMsg, setDepositSuccessMsg] = useState('');
   const [depositErrorMsg, setDepositErrorMsg] = useState('');
+  const [lastSubmittedDeposit, setLastSubmittedDeposit] = useState<{
+    amountUsd: number;
+    amountPkr: number;
+    method: string;
+    tid: string;
+  } | null>(null);
 
   // Payment Accounts & Stock
   const [paymentAccounts, setPaymentAccounts] = useState<PaymentAccountsConfig>(DEFAULT_PAYMENT_ACCOUNTS);
@@ -400,19 +410,38 @@ export default function ProxyStorePage() {
         return;
       }
 
-      setDepositSuccessMsg(data.message || 'Deposit submitted! Awaiting CEO verification.');
+      setDepositSuccessMsg(data.message || 'Deposit submitted! Please share your payment screenshot on WhatsApp for fast approval.');
+      setLastSubmittedDeposit({
+        amountUsd: usd,
+        amountPkr: pkrAmount,
+        method: depositMethod,
+        tid: depositTid.trim(),
+      });
       setDepositTid('');
       setDepositNotes('');
       fetchClientData();
-      setTimeout(() => {
-        setShowDepositModal(false);
-        setDepositSuccessMsg('');
-      }, 2800);
     } catch (err: any) {
       setDepositErrorMsg(err.message || 'Connection error.');
     } finally {
       setDepositLoading(false);
     }
+  };
+
+  const buildWhatsAppReceiptUrl = (opts?: {
+    amountUsd?: number;
+    amountPkr?: number;
+    method?: string;
+    tid?: string;
+  }) => {
+    const lines = [
+      'Assalam-o-Alaikum, I want to verify my EmpireNexs Proxy Store wallet deposit.',
+      client ? `Name: ${client.name} (${client.email})` : '',
+      opts?.amountUsd ? `Amount: $${opts.amountUsd.toFixed(2)} USD (Rs ${(opts.amountPkr || 0).toLocaleString()} PKR)` : '',
+      opts?.method ? `Method: ${opts.method}` : '',
+      opts?.tid ? `TID / Ref: ${opts.tid}` : '',
+      'Sending payment receipt screenshot below:',
+    ].filter(Boolean);
+    return `https://wa.me/${SUPPORT_WHATSAPP_RAW}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const exportProxies = () => {
@@ -1417,19 +1446,45 @@ export default function ProxyStorePage() {
                       <div className="text-xs text-slate-400 font-semibold">Add Funds</div>
                       <div className="text-xs text-slate-300 mt-1">Easypaisa, JazzCash, Meezan Bank, USDT</div>
                     </div>
-                    <button
-                      onClick={() => setShowDepositModal(true)}
-                      className="mt-3 py-2.5 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md shadow-[#c4f042]/10 flex items-center justify-center gap-2"
-                    >
-                      <PlusCircle className="w-4 h-4" />
-                      <span>Deposit Funds Now</span>
-                    </button>
+                    <div className="mt-3 flex flex-col gap-2">
+                      <button
+                        onClick={() => {
+                          setDepositSuccessMsg('');
+                          setLastSubmittedDeposit(null);
+                          setShowDepositModal(true);
+                        }}
+                        className="py-2.5 bg-[#c4f042] hover:bg-[#d2f763] text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md shadow-[#c4f042]/10 flex items-center justify-center gap-2"
+                      >
+                        <PlusCircle className="w-4 h-4" />
+                        <span>Deposit Funds Now</span>
+                      </button>
+                      <a
+                        href={buildWhatsAppReceiptUrl()}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/25 font-bold text-[11px] rounded-xl transition flex items-center justify-center gap-1.5"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>Send Receipt ({SUPPORT_WHATSAPP_DISPLAY})</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
                 {/* Deposits History Table */}
                 <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 space-y-4">
-                  <h3 className="text-base font-bold text-white">Deposit Requests History</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-bold text-white">Deposit Requests History</h3>
+                    <a
+                      href={buildWhatsAppReceiptUrl()}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp Receipt Support: {SUPPORT_WHATSAPP_DISPLAY}</span>
+                    </a>
+                  </div>
                   {deposits.length === 0 ? (
                     <div className="p-8 text-center text-xs text-slate-500">
                       No deposit requests submitted yet.
@@ -1445,6 +1500,7 @@ export default function ProxyStorePage() {
                             <th className="pb-3">Method</th>
                             <th className="pb-3">Transaction ID (TID)</th>
                             <th className="pb-3">Status</th>
+                            <th className="pb-3 text-right">Receipt</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-800/60">
@@ -1472,6 +1528,26 @@ export default function ProxyStorePage() {
                                   <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 font-bold text-[10px]">
                                     Rejected
                                   </span>
+                                )}
+                              </td>
+                              <td className="py-3 text-right">
+                                {d.status === 'PENDING' ? (
+                                  <a
+                                    href={buildWhatsAppReceiptUrl({
+                                      amountUsd: d.amountUsd,
+                                      amountPkr: d.amountPkr,
+                                      method: d.method,
+                                      tid: d.transactionId,
+                                    })}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold transition"
+                                  >
+                                    <MessageCircle className="w-3 h-3" />
+                                    <span>Send on WA</span>
+                                  </a>
+                                ) : (
+                                  <span className="text-[11px] text-slate-600">—</span>
                                 )}
                               </td>
                             </tr>
@@ -1583,9 +1659,20 @@ export default function ProxyStorePage() {
             </div>
 
             {depositSuccessMsg && (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-400 text-xs flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span>{depositSuccessMsg}</span>
+              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-300 text-xs space-y-3">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{depositSuccessMsg}</span>
+                </div>
+                <a
+                  href={buildWhatsAppReceiptUrl(lastSubmittedDeposit || undefined)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send Payment Screenshot on WhatsApp ({SUPPORT_WHATSAPP_DISPLAY})</span>
+                </a>
               </div>
             )}
 
@@ -1774,18 +1861,59 @@ export default function ProxyStorePage() {
                 {depositLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
                 <span>Submit Deposit Request (Rs {calculatedPkr.toLocaleString()} PKR)</span>
               </button>
+
+              <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Need fast balance approval? Send your receipt on WhatsApp:</span>
+                <a
+                  href={buildWhatsAppReceiptUrl({
+                    amountUsd: Number(depositAmountUsd) || 0,
+                    amountPkr: calculatedPkr,
+                    method: depositMethod,
+                    tid: depositTid.trim(),
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-bold transition shrink-0"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>{SUPPORT_WHATSAPP_DISPLAY}</span>
+                </a>
+              </div>
             </form>
           </div>
         </div>
       )}
+
+      {/* Floating WhatsApp Support Pill */}
+      <a
+        href={buildWhatsAppReceiptUrl()}
+        target="_blank"
+        rel="noreferrer"
+        title="Contact & Send Payment Receipt on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5"
+      >
+        <MessageCircle className="w-4 h-4" />
+        <span className="hidden sm:inline">WhatsApp Receipt / Support</span>
+        <span className="font-mono">{SUPPORT_WHATSAPP_DISPLAY}</span>
+      </a>
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-slate-900 bg-slate-950/90 py-6 px-4 text-center text-xs text-slate-500">
         <p className="text-slate-400 font-medium">
           © {new Date().getFullYear()} EmpireNexs Proxy Cloud · Best for YouTube Automation &amp; Social Media Accounts Management
         </p>
-        <p className="text-[11px] text-slate-600 mt-1">
-          100% Dedicated IPv4 Private Proxies · Instant Prepaid Wallet Activation
+        <p className="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center justify-center gap-2">
+          <span>100% Dedicated IPv4 Private Proxies · Instant Prepaid Wallet Activation</span>
+          <span>·</span>
+          <a
+            href={buildWhatsAppReceiptUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1"
+          >
+            <MessageCircle className="w-3 h-3" />
+            <span>WhatsApp: {SUPPORT_WHATSAPP_DISPLAY}</span>
+          </a>
         </p>
       </footer>
     </div>
