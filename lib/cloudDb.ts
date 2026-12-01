@@ -97,8 +97,8 @@ export async function getCloudDatabase(): Promise<CloudDatabase> {
             if (initUser.id === 'user-zainab' || parsed.users[index].username === 'zainabakhtar' || parsed.users[index].username === 'zainabathar') {
               parsed.users[index].name = 'Zainab Athar';
               parsed.users[index].username = 'zainabathar';
-              parsed.users[index].role = 'BRANCH_HEAD';
-              parsed.users[index].designation = 'Branch Head / Rahim Yar Khan';
+              parsed.users[index].role = 'CO_FOUNDER';
+              parsed.users[index].designation = 'Co-Founder / Head of Rahim Yar Khan';
               parsed.users[index].branchId = 'rahim-yar-khan';
             }
           }

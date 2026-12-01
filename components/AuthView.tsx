@@ -537,7 +537,7 @@ export const AuthView: React.FC = () => {
                   Branch Hub
                 </span>
                 <p className="font-bold text-white text-sm mt-1">Zainab Athar</p>
-                <p className="text-slate-400 text-[11px]">Branch Head / Rahim Yar Khan</p>
+                <p className="text-slate-400 text-[11px]">Co-Founder / Head of Rahim Yar Khan</p>
               </div>
             </div>
             <p className="text-slate-300 mt-3 pt-3 border-t border-slate-800">

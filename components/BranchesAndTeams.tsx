@@ -238,7 +238,7 @@ export const BranchesAndTeams: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Founder &amp; CEO: <strong>Waqas Gill</strong> (HQ Musafirkhana) • Co-Founder: <strong>Saim Chaudhry</strong> (Bahawalpur) • Branch Head: <strong>Zainab Athar</strong> (Rahim Yar Khan).
+            Founder &amp; CEO: <strong>Waqas Gill</strong> (HQ Musafirkhana) • Co-Founders: <strong>Saim Chaudhry</strong> (Bahawalpur) &amp; <strong>Zainab Athar</strong> (Rahim Yar Khan).
           </p>
         </div>
 
@@ -383,7 +383,7 @@ export const BranchesAndTeams: React.FC = () => {
             />
             <div>
               <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">
-                Branch Head
+                Co-Founder
               </span>
               <h2 className="text-base font-bold text-white mt-1">Zainab Athar</h2>
               <p className="text-[11px] text-slate-400 flex items-center gap-1">
@@ -395,7 +395,7 @@ export const BranchesAndTeams: React.FC = () => {
           <div className="mt-3 pt-2.5 border-t border-slate-800 space-y-1.5 text-xs">
             <div className="flex justify-between">
               <span className="text-slate-400">System Role:</span>
-              <span className="text-purple-400 font-bold">Branch Head</span>
+              <span className="text-purple-400 font-bold">Co-Founder &amp; Branch Head</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Branch Channels:</span>
