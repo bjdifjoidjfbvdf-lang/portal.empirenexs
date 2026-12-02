@@ -8383,6 +8383,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T10:28:45.274Z"
+    },
+    {
+      "id": "client_1796224887921_l0wrw",
+      "name": "Nouman",
+      "email": "abidkhan8i6u@gmail.com",
+      "password": "Nouman@123",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-02T15:21:27.921Z"
     }
   ],
   "depositRequests": [
@@ -8424,5 +8434,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-02T12:08:52.558Z"
+  "updatedAt": "2026-12-02T15:21:28.181Z"
 }
