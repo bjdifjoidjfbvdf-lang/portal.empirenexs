@@ -8390,7 +8390,7 @@
       "email": "abidkhan8i6u@gmail.com",
       "password": "Nouman@123",
       "whatsapp": "",
-      "walletBalance": 1,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T15:21:27.921Z"
     }
@@ -8446,10 +8446,29 @@
       "reviewedBy": "Waqas Gill (CEO)"
     }
   ],
-  "clientProxies": [],
+  "clientProxies": [
+    {
+      "id": "cp_1796225255069_0_w6ol",
+      "clientId": "client_1796224887921_l0wrw",
+      "clientName": "Nouman",
+      "clientEmail": "abidkhan8i6u@gmail.com",
+      "proxy6Id": "43153703",
+      "ip": "23.229.62.143",
+      "port": 8000,
+      "user": "h4gRa5",
+      "pass": "dmZGW0",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-02T15:27:35.069Z",
+      "expiresAt": "2026-12-16 18:27:35"
+    }
+  ],
   "settings": {
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-02T15:24:51.154Z"
+  "updatedAt": "2026-12-02T15:27:35.248Z"
 }
