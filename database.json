@@ -6503,6 +6503,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1212470054",
+      "userId": "user-1792665217736",
+      "userName": "Haider Ali",
+      "userEmail": "ha0876495@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "@TheHumanInsight-g7m",
+      "channelUrl": "https://www.youtube.com/channel/UCCzqbN1VWf51tJGqCNS7Dmw",
+      "phoneNumber": "+6285762202241",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-02 12:08:06",
+      "expiresAt": 1796213586431
+    },
+    {
       "id": "1206911475",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -8407,5 +8424,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-02T10:28:45.497Z"
+  "updatedAt": "2026-12-02T12:07:47.507Z"
 }
