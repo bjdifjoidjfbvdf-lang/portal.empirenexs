@@ -8390,7 +8390,7 @@
       "email": "abidkhan8i6u@gmail.com",
       "password": "Nouman@123",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T15:21:27.921Z"
     }
@@ -8408,8 +8408,10 @@
       "transactionId": "78786767",
       "screenshotUrl": "",
       "notes": "",
-      "status": "PENDING",
-      "createdAt": "2026-12-02T15:23:53.056Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-02T15:23:53.056Z",
+      "reviewedAt": "2026-12-02T15:24:50.944Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1796114308018_mt7v",
@@ -8449,5 +8451,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-02T15:23:53.367Z"
+  "updatedAt": "2026-12-02T15:24:51.154Z"
 }
