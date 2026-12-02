@@ -6513,8 +6513,8 @@
       "phoneNumber": "+6285762202241",
       "provider": "Hero-SMS",
       "country": "Indonesia (+62)",
-      "otpCode": null,
-      "status": "PENDING_OTP",
+      "otpCode": "462640",
+      "status": "COMPLETED",
       "cost": "$0.026",
       "createdAt": "2026-12-02 12:08:06",
       "expiresAt": 1796213586431
@@ -8424,5 +8424,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-02T12:07:47.507Z"
+  "updatedAt": "2026-12-02T12:08:52.558Z"
 }
