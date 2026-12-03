@@ -6603,6 +6603,32 @@
       "timestamp": "03:34 PM",
       "createdAt": "2026-12-03T10:34:21.988Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1796304037986",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Contact Waqas Gill (Live Agent)",
+      "timestamp": "06:20 PM",
+      "createdAt": "2026-12-03T13:20:37.970Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-agent-1796304037987",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "🟢 **EmpireNexs Live Support & Founder Direct Contact:**\n\nAap direct hamare **Founder & CEO (Waqas Gill)** ke sath WhatsApp par connect ho saktay hain.\n\n📱 **WhatsApp Direct:** [+923075203713](https://wa.me/923075203713?text=Assalam%20o%20Alaikum%20Waqas%20Bhai!%20Main%20EmpireNexs%20Management%20Portal%20se%20rabta%20kar%20raha%20hoon%20(Abid%20K.).%20Mujhe%20live%20assistance%20chahiye.)\n👤 **Contact Person:** Muhammad Waqas Gill\n🏢 **Designation:** Founder & CEO (EmpireNexs)\n⚡ **Status:** Active on WhatsApp\n\n*Neechay diye gaye green **WhatsApp button** par click karein for instant chat.*",
+      "timestamp": "06:20 PM",
+      "createdAt": "2026-12-03T13:20:37.970Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -8608,5 +8634,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-03T10:37:11.361Z"
+  "updatedAt": "2026-12-03T13:20:37.467Z"
 }
