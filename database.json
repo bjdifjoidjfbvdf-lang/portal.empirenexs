@@ -6577,6 +6577,32 @@
       "timestamp": "03:34 PM",
       "createdAt": "2026-12-03T10:34:03.684Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1796294061989",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Name : Любовь навсегда Link: www.youtube.com/@Любовьнавсегда-в1о",
+      "timestamp": "03:34 PM",
+      "createdAt": "2026-12-03T10:34:21.988Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-ask-1796294061989",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "Bhai YouTube OTP verification number hasil karne ke liye please **Channel Name** aur **YouTube Channel URL** provide karein.\n\nExample:\n`name: Vikzai Shorts link: https://youtube.com/@vikzai`",
+      "timestamp": "03:34 PM",
+      "createdAt": "2026-12-03T10:34:21.988Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -8565,5 +8591,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-03T10:34:04.364Z"
+  "updatedAt": "2026-12-03T10:34:22.588Z"
 }
