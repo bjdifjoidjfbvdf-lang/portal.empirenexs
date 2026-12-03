@@ -6659,6 +6659,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1218173009",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "Душевная Молитва",
+      "channelUrl": "https://www.youtube.com/channel/UC6TjDUqsWlnh8yB_sSqWCoA",
+      "phoneNumber": "+6285743386535",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-03 13:21:19",
+      "expiresAt": 1796304379102
+    },
+    {
       "id": "1217480357",
       "userId": "user-1795595800000",
       "userName": "Muhammad Toheed",
@@ -8660,5 +8677,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-03T13:20:41.904Z"
+  "updatedAt": "2026-12-03T13:21:18.679Z"
 }
