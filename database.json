@@ -6659,6 +6659,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1222933868",
+      "userId": "user-1792665217736",
+      "userName": "Haider Ali",
+      "userEmail": "ha0876495@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "내면의 힘",
+      "channelUrl": "https://www.youtube.com/channel/UCEJaQ-Zi0dyoBlsbs-yxjEA",
+      "phoneNumber": "+6285820483320",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-04 11:51:22",
+      "expiresAt": 1796385382880
+    },
+    {
       "id": "1218173009",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -8722,5 +8739,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T10:36:40.845Z"
+  "updatedAt": "2026-12-04T11:51:02.432Z"
 }
