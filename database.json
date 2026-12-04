@@ -8600,6 +8600,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T15:21:27.921Z"
+    },
+    {
+      "id": "client_1796379912379_2dz24",
+      "name": "Syed Usama",
+      "email": "syedusamacontact@gmail.com",
+      "password": "Usama@1234",
+      "whatsapp": "03112550523",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-04T10:25:12.379Z"
     }
   ],
   "depositRequests": [
@@ -8677,5 +8687,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-03T13:26:36.176Z"
+  "updatedAt": "2026-12-04T10:25:12.666Z"
 }
