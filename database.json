@@ -8607,7 +8607,7 @@
       "email": "syedusamacontact@gmail.com",
       "password": "Usama@1234",
       "whatsapp": "03112550523",
-      "walletBalance": 5,
+      "walletBalance": 4,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:25:12.379Z"
     }
@@ -8682,6 +8682,24 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1796380600709_0_4m6i",
+      "clientId": "client_1796379912379_2dz24",
+      "clientName": "Syed Usama",
+      "clientEmail": "syedusamacontact@gmail.com",
+      "proxy6Id": "43190784",
+      "ip": "38.154.16.238",
+      "port": 8000,
+      "user": "QwnD4J",
+      "pass": "LYXj5o",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-04T10:36:40.709Z",
+      "expiresAt": "2026-12-18 13:36:40"
+    },
+    {
       "id": "cp_1796225255069_0_w6ol",
       "clientId": "client_1796224887921_l0wrw",
       "clientName": "Nouman",
@@ -8704,5 +8722,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T10:32:37.466Z"
+  "updatedAt": "2026-12-04T10:36:40.845Z"
 }
