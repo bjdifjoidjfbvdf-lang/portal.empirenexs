@@ -8607,7 +8607,7 @@
       "email": "syedusamacontact@gmail.com",
       "password": "Usama@1234",
       "whatsapp": "03112550523",
-      "walletBalance": 0,
+      "walletBalance": 5,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:25:12.379Z"
     }
@@ -8625,8 +8625,10 @@
       "transactionId": "03548",
       "screenshotUrl": "",
       "notes": "",
-      "status": "PENDING",
-      "createdAt": "2026-12-04T10:32:03.999Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-04T10:32:03.999Z",
+      "reviewedAt": "2026-12-04T10:32:37.280Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1796225033056_4zq3",
@@ -8702,5 +8704,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T10:32:04.153Z"
+  "updatedAt": "2026-12-04T10:32:37.466Z"
 }
