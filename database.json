@@ -6685,6 +6685,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1223489075",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "ОТГОЛОСКИ ЖИЗНИ",
+      "channelUrl": "https://www.youtube.com/channel/UCBuWnwEF26RyCzvSkQCNa5A",
+      "phoneNumber": "+6285820479329",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-04 14:24:00",
+      "expiresAt": 1796394540098
+    },
+    {
       "id": "1222933868",
       "userId": "user-1792665217736",
       "userName": "Haider Ali",
@@ -8765,5 +8782,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T14:23:40.735Z"
+  "updatedAt": "2026-12-04T14:23:59.002Z"
 }
