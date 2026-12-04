@@ -8614,6 +8614,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1796380323999_5oke",
+      "clientId": "client_1796379912379_2dz24",
+      "clientName": "Syed Usama",
+      "clientEmail": "syedusamacontact@gmail.com",
+      "clientWhatsapp": "03112550523",
+      "amountUsd": 5,
+      "amountPkr": 1400,
+      "method": "EASYPAISA",
+      "transactionId": "03548",
+      "screenshotUrl": "",
+      "notes": "",
+      "status": "PENDING",
+      "createdAt": "2026-12-04T10:32:03.999Z"
+    },
+    {
       "id": "dep_1796225033056_4zq3",
       "clientId": "client_1796224887921_l0wrw",
       "clientName": "Nouman",
@@ -8687,5 +8702,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T10:25:12.666Z"
+  "updatedAt": "2026-12-04T10:32:04.153Z"
 }
