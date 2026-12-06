@@ -8888,7 +8888,7 @@
       "email": "areshafb1@gmail.com",
       "password": "Saeed338@",
       "whatsapp": "",
-      "walletBalance": 1,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T10:57:13.857Z"
     }
@@ -8965,6 +8965,24 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1796566293721_0_l3rq",
+      "clientId": "client_1796554633857_ssvgk",
+      "clientName": "Areesha",
+      "clientEmail": "areshafb1@gmail.com",
+      "proxy6Id": "43226393",
+      "ip": "196.16.111.118",
+      "port": 8000,
+      "user": "zAzd23",
+      "pass": "yVV8FX",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T14:11:33.721Z",
+      "expiresAt": "2026-12-20 17:11:33"
+    },
+    {
       "id": "cp_1796565603889_0_5t8u",
       "clientId": "client_1796554633857_ssvgk",
       "clientName": "Areesha",
@@ -9023,5 +9041,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T14:00:04.082Z"
+  "updatedAt": "2026-12-06T14:11:33.876Z"
 }
