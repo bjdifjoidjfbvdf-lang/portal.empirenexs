@@ -8730,7 +8730,7 @@
       "email": "areshafb1@gmail.com",
       "password": "Saeed338@",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T10:57:13.857Z"
     }
@@ -8847,5 +8847,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T10:57:14.036Z"
+  "updatedAt": "2026-12-06T11:12:52.640Z"
 }
