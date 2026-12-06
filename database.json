@@ -8670,6 +8670,16 @@
       "walletBalance": 4,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:25:12.379Z"
+    },
+    {
+      "id": "client_1796548249200_uqn8i",
+      "name": "Abdullah Farooq",
+      "email": "wordswappro12@gmail.com",
+      "password": "august*1987",
+      "whatsapp": "03299229168",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T09:10:49.200Z"
     }
   ],
   "depositRequests": [
@@ -8782,5 +8792,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-04T14:24:33.291Z"
+  "updatedAt": "2026-12-06T09:10:49.373Z"
 }
