@@ -6815,6 +6815,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1232876516",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "johnchriseio",
+      "channelUrl": "www.youtube.com/@СилаДуши-ф3п",
+      "channelGmail": "johnchriseio@gmail.com",
+      "phoneNumber": "+6285654594071",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-06 12:26:50",
+      "expiresAt": 1796560310663
+    },
+    {
       "id": "1232228012",
       "userId": "user-1792158192310",
       "userName": "Hassan",
@@ -8951,5 +8969,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T12:25:00.258Z"
+  "updatedAt": "2026-12-06T12:26:51.279Z"
 }
