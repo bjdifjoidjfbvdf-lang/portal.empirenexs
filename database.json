@@ -8910,6 +8910,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T10:57:13.857Z"
+    },
+    {
+      "id": "client_1796572616330_emqad",
+      "name": "Tulaib Usman",
+      "email": "vwork9838@gmail.com",
+      "password": "112233445566",
+      "whatsapp": "03255177121",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-06T15:56:56.330Z"
     }
   ],
   "depositRequests": [
@@ -9060,5 +9070,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T14:16:41.299Z"
+  "updatedAt": "2026-12-06T15:56:56.471Z"
 }
