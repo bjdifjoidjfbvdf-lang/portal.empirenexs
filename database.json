@@ -6733,6 +6733,32 @@
       "timestamp": "04:40 PM",
       "createdAt": "2026-12-06T11:40:30.778Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1796557251466",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "user",
+      "text": "aik num send kro",
+      "timestamp": "04:40 PM",
+      "createdAt": "2026-12-06T11:40:51.466Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-ask-1796557251467",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "assistant",
+      "text": "YouTube OTP number hasil karne ke liye neechay diye gaye **2 Boxes** mein **Channel Link** aur **Channel Gmail** enter karein:",
+      "timestamp": "04:40 PM",
+      "createdAt": "2026-12-06T11:40:51.466Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -8873,5 +8899,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T11:40:33.230Z"
+  "updatedAt": "2026-12-06T11:40:53.840Z"
 }
