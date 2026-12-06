@@ -8729,8 +8729,10 @@
       "transactionId": "sd",
       "screenshotUrl": "",
       "notes": "",
-      "status": "PENDING",
-      "createdAt": "2026-12-01T08:38:28.018Z"
+      "status": "REJECTED",
+      "createdAt": "2026-12-01T08:38:28.018Z",
+      "reviewedAt": "2026-12-06T09:35:59.789Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1796025972523_gss2",
@@ -8792,5 +8794,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T09:10:49.373Z"
+  "updatedAt": "2026-12-06T09:35:59.952Z"
 }
