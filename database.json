@@ -8326,12 +8326,13 @@
       "version": "ipv4",
       "assignedChannelName": "El Suspiro Secreto",
       "assignedChannelUrl": "",
-      "costUsd": 1,
+      "costUsd": 2,
       "periodDays": 14,
-      "renewCount": 0,
+      "renewCount": 1,
       "status": "ACTIVE",
       "createdAt": "2026-11-21T13:02:47.290Z",
-      "expiresAt": "2026-12-05 16:02:47"
+      "expiresAt": "2026-12-20T17:16:39.000Z",
+      "lastRenewedAt": "2026-12-06T14:16:41.115Z"
     },
     {
       "id": "px-1794809767913",
@@ -8650,6 +8651,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1796566601115-436",
+      "userId": "user-1792246485379",
+      "userName": "hafsa",
+      "userEmail": "hafsasiddique9191@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PROXY_RENEWAL",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Renewal (14 Days - $1.00) • El Suspiro Secreto",
+      "channelName": "El Suspiro Secreto",
+      "proxyId": "px-1795266167290",
+      "proxyIp": "170.83.234.223",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-06T14:16:41.115Z"
+    },
     {
       "id": "tx-1796052666048-260",
       "userId": "user-1792092595203",
@@ -9038,8 +9057,8 @@
     }
   ],
   "settings": {
-    "proxyBalance": 4.69,
+    "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T14:11:33.876Z"
+  "updatedAt": "2026-12-06T14:16:41.299Z"
 }
