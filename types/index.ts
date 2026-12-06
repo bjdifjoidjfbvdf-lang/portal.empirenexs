@@ -130,6 +130,11 @@ export interface AIChatMessage {
   userEmail?: string;
   createdAt?: string;
   actionTaken?: string;
+  showOtpForm?: boolean;
+  otpFormDefaults?: {
+    channelUrl?: string;
+    channelGmail?: string;
+  };
   fetchedItems?: {
     type: 'channel' | 'niche' | 'doc' | 'credential';
     title: string;
@@ -160,6 +165,7 @@ export interface OTPOrderRecord {
   branchId: BranchId;
   channelName: string;
   channelUrl: string; // Mandatory channel link
+  channelGmail?: string;
   phoneNumber: string;
   provider: 'Hero-SMS' | 'SMS-Activate' | '5SIM' | 'SMSPool';
   country: string;

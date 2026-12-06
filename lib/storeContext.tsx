@@ -110,6 +110,7 @@ interface AppContextType {
   isChatOpen: boolean;
   setIsChatOpen: (open: boolean) => void;
   sendMessageToAI: (userQuery: string) => Promise<void>;
+  submitAiOtpRequest: (channelUrl: string, channelGmail: string) => Promise<{ success: boolean; message: string }>;
   clearChatHistory: () => void;
   teamChatLogs: ChatLogEntry[];
   fetchTeamChatLogs: (targetUserId?: string, targetMonth?: string) => Promise<ChatLogEntry[]>;
@@ -128,12 +129,13 @@ interface AppContextType {
     channelName: string,
     channelUrl: string,
     country?: string,
-    provider?: 'Hero-SMS' | 'SMS-Activate' | '5SIM' | 'SMSPool'
+    provider?: 'Hero-SMS' | 'SMS-Activate' | '5SIM' | 'SMSPool',
+    channelGmail?: string
   ) => Promise<{ success: boolean; message: string; order?: OTPOrderRecord }>;
   cancelOTPOrder: (orderId: string) => void;
   getUserTodayOTPCount: (userId: string) => number;
   getUserTotalOTPCount: (userId: string) => number;
-  getChannelExistingNumber: (channelName: string, channelUrl?: string) => OTPOrderRecord | undefined;
+  getChannelExistingNumber: (channelName: string, channelUrl?: string, channelGmail?: string) => OTPOrderRecord | undefined;
 
   // Proxies & Dedicated IPs (Proxy6.net)
   proxies: ProxyRecord[];
@@ -1728,16 +1730,22 @@ Instructions:
     return otpOrders.filter((o) => o.userId === userId && o.status === 'COMPLETED' && Boolean(o.otpCode && o.otpCode !== 'None')).length;
   };
 
-  // Duplicate Check: Check by channel name OR channel link FOREVER
-  const getChannelExistingNumber = (channelName: string, channelUrl?: string): OTPOrderRecord | undefined => {
+  // Duplicate Check: Check by channel name, channel link, OR channel Gmail FOREVER
+  const getChannelExistingNumber = (
+    channelName: string,
+    channelUrl?: string,
+    channelGmail?: string
+  ): OTPOrderRecord | undefined => {
     const cleanName = channelName.trim().toLowerCase();
     const cleanUrl = (channelUrl || '').trim().toLowerCase();
+    const cleanGmail = (channelGmail || '').trim().toLowerCase();
 
     // Check in otpOrders (Only COMPLETED orders with OTP or currently active PENDING_OTP within 5 mins)
     const orderMatch = otpOrders.find(
       (o) =>
         (o.channelName.trim().toLowerCase() === cleanName ||
-         (cleanUrl && o.channelUrl && o.channelUrl.trim().toLowerCase() === cleanUrl)) &&
+         (cleanUrl && o.channelUrl && o.channelUrl.trim().toLowerCase() === cleanUrl) ||
+         (cleanGmail && o.channelGmail && o.channelGmail.trim().toLowerCase() === cleanGmail)) &&
         ((o.status === 'COMPLETED' && Boolean(o.otpCode)) ||
          (o.status === 'PENDING_OTP' && (!o.expiresAt || Date.now() <= o.expiresAt)))
     );
@@ -1747,7 +1755,8 @@ Instructions:
     const channelMatch = channels.find(
       (ch) =>
         (ch.channelName.trim().toLowerCase() === cleanName ||
-         (cleanUrl && ch.channelUrl.trim().toLowerCase() === cleanUrl)) &&
+         (cleanUrl && ch.channelUrl.trim().toLowerCase() === cleanUrl) ||
+         (cleanGmail && ch.email && ch.email.trim().toLowerCase() === cleanGmail)) &&
         Boolean(ch.createdNumber) &&
         !ch.createdNumber.includes('(Pending') &&
         !ch.createdNumber.includes('(Cancelled')
@@ -1761,6 +1770,7 @@ Instructions:
         branchId: channelMatch.branchId,
         channelName: channelMatch.channelName,
         channelUrl: channelMatch.channelUrl,
+        channelGmail: channelMatch.email,
         phoneNumber: channelMatch.createdNumber,
         provider: 'Hero-SMS',
         country: 'Indonesia (+62)',
@@ -1782,13 +1792,15 @@ Instructions:
     channelName: string,
     channelUrl: string,
     _userRequestedCountry: string = 'Indonesia (+62)',
-    _userProvider: string = 'Hero-SMS'
+    _userProvider: string = 'Hero-SMS',
+    channelGmail?: string
   ): Promise<{ success: boolean; message: string; order?: OTPOrderRecord }> => {
     const trimmedChannel = channelName.trim();
     const trimmedUrl = (channelUrl || '').trim();
+    const trimmedGmail = (channelGmail || '').trim();
 
     if (!trimmedChannel) {
-      return { success: false, message: 'Channel name is required.' };
+      return { success: false, message: 'Channel link or name is required.' };
     }
 
     if (!trimmedUrl) {
@@ -1806,12 +1818,12 @@ Instructions:
       };
     }
 
-    // STRICT RULE 1: Zero duplicate number for same channel name OR channel link EVER
-    const existingForChannel = getChannelExistingNumber(trimmedChannel, trimmedUrl);
+    // STRICT RULE 1: Zero duplicate number for same channel name, link, or Gmail EVER
+    const existingForChannel = getChannelExistingNumber(trimmedChannel, trimmedUrl, trimmedGmail);
     if (existingForChannel) {
       return {
         success: false,
-        message: `⚠️ **Duplicate Channel Blocked:** Channel "${trimmedChannel}" (${trimmedUrl}) has already received a verified phone number (${existingForChannel.phoneNumber} - Status: ${existingForChannel.otpCode || 'Active'}). Multiple numbers for the same channel are strictly prohibited.`,
+        message: `⚠️ **Duplicate Channel Blocked:** Channel "${trimmedChannel}" (${trimmedUrl}${trimmedGmail ? ` • ${trimmedGmail}` : ''}) has already received a verified phone number (${existingForChannel.phoneNumber} - Status: ${existingForChannel.otpCode || 'Active'}). Multiple numbers for the same channel are strictly prohibited.`,
       };
     }
 
@@ -1872,6 +1884,7 @@ Instructions:
         branchId: currentUser.branchId === 'all' ? 'musafirkhana' : currentUser.branchId,
         channelName: trimmedChannel,
         channelUrl: trimmedUrl,
+        channelGmail: trimmedGmail || undefined,
         phoneNumber,
         provider: 'Hero-SMS',
         country: data.country || 'Indonesia (+62)',
@@ -1977,7 +1990,12 @@ Instructions:
                 return prev.map((ch) =>
                   ch.channelName.toLowerCase() === trimmedChannel.toLowerCase() ||
                   (trimmedUrl && ch.channelUrl.toLowerCase() === trimmedUrl.toLowerCase())
-                    ? { ...ch, createdNumber: `${phoneNumber} [OTP: ${realOtp}]`, channelUrl: trimmedUrl || ch.channelUrl }
+                    ? {
+                        ...ch,
+                        createdNumber: `${phoneNumber} [OTP: ${realOtp}]`,
+                        channelUrl: trimmedUrl || ch.channelUrl,
+                        email: trimmedGmail || ch.email,
+                      }
                     : ch
                 );
               } else {
@@ -1988,7 +2006,7 @@ Instructions:
                   channelName: trimmedChannel,
                   channelUrl: trimmedUrl || `https://youtube.com/@${slug || 'channel'}`,
                   status: 'Active',
-                  email: `${slug || 'channel'}.empire@gmail.com`,
+                  email: trimmedGmail || `${slug || 'channel'}.empire@gmail.com`,
                   password: '••••••••••••',
                   twoFactor: 'Enabled',
                   managedBy: currentUser.name,
@@ -2392,7 +2410,7 @@ Instructions:
       lower.includes('talk to agent') ||
       lower.includes('speak with agent') ||
       lower.includes('direct contact') ||
-      lower.includes('phone number') ||
+      (lower.includes('phone number') && !lower.includes('otp') && !lower.includes('youtube')) ||
       lower.includes('admin se baat') ||
       lower.includes('rabta karna');
 
@@ -2665,47 +2683,26 @@ Instructions:
       return;
     }
 
-    // 7. YouTube Link Extraction (handles channels, handles, and video links)
+    // 7. YouTube Link & Channel Gmail Extraction
     const urlRegex = /(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/[^\s)>\]"']+)/i;
     const urlMatch = trimmed.match(urlRegex);
     let extractedUrl = urlMatch ? urlMatch[1].replace(/[)>\]"'.]+$/, '').trim() : '';
 
-    // Channel Name Extraction
-    let extractedChannel = '';
+    const emailRegex = /([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/i;
+    const gmailMatch = trimmed.match(emailRegex);
+    let extractedGmail = gmailMatch ? gmailMatch[1].trim() : '';
 
-    // Pattern A: Labeled channel name e.g. "name :(vikzai)", "name: vikzai", "channel: vikzai", "channel name: vikzai"
-    const labeledMatch = trimmed.match(/(?:channel\s*name|channel|name)\s*[:=\-]?\s*[\(\[\"'\s]*([a-zA-Z0-9_\s\-&]+?)[\)\]\"'\s]*(?:\s+(?:link|url|http|is|for)|\s*$|,)/i);
-    if (labeledMatch && labeledMatch[1]?.trim()) {
-      extractedChannel = labeledMatch[1].trim();
-    }
+    const deriveChannelNameFromInputs = (url: string, gmail: string) => {
+      const handleMatch = url.match(/@([a-zA-Z0-9_.\-]+)/);
+      if (handleMatch && handleMatch[1]) return handleMatch[1];
+      const pathMatch = url.match(/youtube\.com\/(?:channel|c|user)\/([a-zA-Z0-9_.\-]+)/i);
+      if (pathMatch && pathMatch[1]) return pathMatch[1];
+      if (gmail && gmail.includes('@')) return gmail.split('@')[0];
+      return 'YouTube Channel';
+    };
 
-    // Pattern B: "for channel X", "for X", "request number for X", "number for X"
-    if (!extractedChannel) {
-      const forMatch = trimmed.match(/(?:for\s+channel|number\s+for|request\s+(?:number\s+)?for)\s+[\(\[\"'\s]*([a-zA-Z0-9_\s\-&]+?)[\)\]\"'\s]*(?:\s+(?:link|url|http)|\s*$|,)/i);
-      if (forMatch && forMatch[1]?.trim()) {
-        extractedChannel = forMatch[1].trim();
-      }
-    }
-
-    // Pattern C: If URL is present, strip the URL and keywords from the text
-    if (!extractedChannel && extractedUrl) {
-      const clean = trimmed
-        .replace(urlRegex, '')
-        .replace(/\b(link|url|channel\s*name|channel|name|request|number|otp|phone|sms|please|bhai|do|chahiye|give|me|for|is)\b/gi, '')
-        .replace(/[:()\[\]"'=,-]/g, ' ')
-        .trim();
-      if (clean) {
-        extractedChannel = clean.replace(/\s+/g, ' ');
-      } else {
-        const handleMatch = extractedUrl.match(/@([a-zA-Z0-9_.-]+)/);
-        if (handleMatch) {
-          extractedChannel = handleMatch[1];
-        }
-      }
-    }
-
-    // Pattern D: History lookup if only URL or only channel name was provided in recent messages
-    if (!extractedUrl || !extractedChannel) {
+    // History lookup if only one field was provided in recent messages
+    if (!extractedUrl || !extractedGmail) {
       const recentUserMsgs = chatMessages.filter((m) => m.sender === 'user').slice(-3);
       for (let i = recentUserMsgs.length - 1; i >= 0; i--) {
         const prevText = recentUserMsgs[i].text;
@@ -2715,10 +2712,10 @@ Instructions:
             extractedUrl = prevUrlMatch[1].replace(/[)>\]"'.]+$/, '').trim();
           }
         }
-        if (!extractedChannel) {
-          const prevLabeled = prevText.match(/(?:channel\s*name|channel|name)\s*[:=\-]?\s*[\(\[\"'\s]*([a-zA-Z0-9_\s\-&]+?)[\)\]\"'\s]*(?:\s+(?:link|url|http)|\s*$|,)/i);
-          if (prevLabeled && prevLabeled[1]?.trim()) {
-            extractedChannel = prevLabeled[1].trim();
+        if (!extractedGmail) {
+          const prevGmailMatch = prevText.match(emailRegex);
+          if (prevGmailMatch) {
+            extractedGmail = prevGmailMatch[1].trim();
           }
         }
       }
@@ -2736,30 +2733,34 @@ Instructions:
       lower.includes('verify') ||
       lower.includes('verification');
 
-    const isNameAndLinkProvided = Boolean(extractedChannel && extractedUrl);
-    const hasNameAndLinkLabels = /(?:channel|name)/i.test(trimmed) && /(?:link|url|http)/i.test(trimmed);
-
+    const isLinkAndGmailProvided = Boolean(extractedUrl && extractedGmail);
     const lastAssistantMsg = chatMessages.slice(-1)[0];
     const isFollowupToOtpPrompt =
-      Boolean(lastAssistantMsg &&
-      lastAssistantMsg.sender === 'assistant' &&
-      (lastAssistantMsg.text.toLowerCase().includes('channel name') ||
-       lastAssistantMsg.text.toLowerCase().includes('verification number') ||
-       lastAssistantMsg.text.toLowerCase().includes('to request a number')));
+      Boolean(
+        lastAssistantMsg &&
+        lastAssistantMsg.sender === 'assistant' &&
+        (lastAssistantMsg.showOtpForm ||
+         lastAssistantMsg.text.toLowerCase().includes('channel link') ||
+         lastAssistantMsg.text.toLowerCase().includes('channel gmail'))
+      );
 
     const wantsOtp =
       containsOtpKeywords ||
-      isNameAndLinkProvided ||
-      hasNameAndLinkLabels ||
-      (isFollowupToOtpPrompt && (Boolean(extractedChannel) || Boolean(extractedUrl)));
+      isLinkAndGmailProvided ||
+      (isFollowupToOtpPrompt && (Boolean(extractedUrl) || Boolean(extractedGmail)));
 
     if (wantsOtp) {
-      if (!extractedChannel && !extractedUrl) {
+      if (!extractedUrl || !extractedGmail) {
         const askDetailsMsg: AIChatMessage = {
           id: `msg-ask-${Date.now()}`,
           sender: 'assistant',
           senderName: 'Nexs AI Assistant',
-          text: `Bhai YouTube OTP verification number hasil karne ke liye please **Channel Name** aur **YouTube Channel URL** provide karein.\n\nExample:\n\`name: Vikzai Shorts link: https://youtube.com/@vikzai\``,
+          text: `YouTube OTP number hasil karne ke liye neechay diye gaye **2 Boxes** mein **Channel Link** aur **Channel Gmail** enter karein:`,
+          showOtpForm: true,
+          otpFormDefaults: {
+            channelUrl: extractedUrl || '',
+            channelGmail: extractedGmail || '',
+          },
           timestamp: timeStr,
           createdAt: now.toISOString(),
         };
@@ -2768,36 +2769,9 @@ Instructions:
         return;
       }
 
-      if (!extractedChannel) {
-        const askNameMsg: AIChatMessage = {
-          id: `msg-askname-${Date.now()}`,
-          sender: 'assistant',
-          senderName: 'Nexs AI Assistant',
-          text: `Link \`${extractedUrl}\` ke liye please **Channel Name** specify karein taake verification number order ho sake.`,
-          timestamp: timeStr,
-          createdAt: now.toISOString(),
-        };
-        setChatMessages((prev) => [...prev, askNameMsg]);
-        logToServer([userMsg, askNameMsg]);
-        return;
-      }
-
-      if (!extractedUrl) {
-        const askLinkMsg: AIChatMessage = {
-          id: `msg-asklink-${Date.now()}`,
-          sender: 'assistant',
-          senderName: 'Nexs AI Assistant',
-          text: `Channel **"${extractedChannel}"** ke liye please **YouTube Channel Link (URL)** provide karein taake duplicate check kar ke number book kiya ja sake.`,
-          timestamp: timeStr,
-          createdAt: now.toISOString(),
-        };
-        setChatMessages((prev) => [...prev, askLinkMsg]);
-        logToServer([userMsg, askLinkMsg]);
-        return;
-      }
-
-      // Both extractedChannel and extractedUrl are ready!
-      const otpResult = await requestPhoneOTP(extractedChannel, extractedUrl);
+      // Both Channel Link and Channel Gmail are ready!
+      const derivedChannel = deriveChannelNameFromInputs(extractedUrl, extractedGmail);
+      const otpResult = await requestPhoneOTP(derivedChannel, extractedUrl, 'Indonesia (+62)', 'Hero-SMS', extractedGmail);
 
       if (!otpResult.success) {
         const errorMsg: AIChatMessage = {
@@ -2817,7 +2791,7 @@ Instructions:
         id: `msg-wait-${Date.now()}`,
         sender: 'assistant',
         senderName: 'Nexs AI Assistant',
-        text: `⏳ **Hero-SMS Real Number Purchased!**\n- **Channel:** **${extractedChannel}**\n- **Link:** ${extractedUrl}\n- **Phone (Indonesia):** \`${otpResult.order?.phoneNumber}\`\n- **Purchased By:** ${currentUser?.name || 'Creator'}\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!`,
+        text: `⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** ${extractedUrl}\n- **Channel Gmail:** ${extractedGmail}\n- **Phone (Indonesia):** \`${otpResult.order?.phoneNumber}\`\n- **Purchased By:** ${currentUser?.name || 'Creator'}\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!`,
         timestamp: timeStr,
         createdAt: now.toISOString(),
       };
@@ -3162,12 +3136,87 @@ Instructions:
       id: `msg-default-${Date.now()}`,
       sender: 'assistant',
       senderName: 'Nexs AI Assistant',
-      text: `Mein EmpireNexs AI Operations Assistant hoon. Mein aap ko Channels Vault, Video Niches & Scripts, YouTube OTP Verification, aur Monthly Sales ke baray mein complete assist kar sakta hoon.\n\n- **OTP Number ke liye:** *"Vikzai channel ke liye OTP number do"* (Channel link ke sath)\n- **Topic claim karne ke liye:** *"Mujhe Tech niche ka topic do"* (Daily limit: 2)\n- **Channel search karne ke liye:** Channel ka naam likhein.\n\nAap kis cheez par kaam karna chahein gay?`,
+      text: `Mein EmpireNexs AI Operations Assistant hoon. Mein aap ko Channels Vault, Video Niches & Scripts, YouTube OTP Verification, aur Monthly Sales ke baray mein complete assist kar sakta hoon.\n\n- **OTP Number ke liye:** *"YouTube OTP number do"* likhein (Channel Link aur Channel Gmail boxes show ho jayein gay)\n- **Topic claim karne ke liye:** *"Mujhe Tech niche ka topic do"* (Daily limit: 2)\n- **Channel search karne ke liye:** Channel ka naam likhein.\n\nAap kis cheez par kaam karna chahein gay?`,
       timestamp: timeStr,
       createdAt: now.toISOString(),
     };
     setChatMessages((prev) => [...prev, defaultMsg]);
     logToServer([userMsg, defaultMsg]);
+  };
+
+  const submitAiOtpRequest = async (
+    channelUrl: string,
+    channelGmail: string
+  ): Promise<{ success: boolean; message: string }> => {
+    const cleanUrl = (channelUrl || '').trim();
+    const cleanGmail = (channelGmail || '').trim();
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+    if (!cleanUrl) {
+      return { success: false, message: 'Please enter a valid YouTube Channel Link.' };
+    }
+    if (!cleanGmail || !cleanGmail.includes('@')) {
+      return { success: false, message: 'Please enter a valid Channel Gmail address.' };
+    }
+
+    const handleMatch = cleanUrl.match(/@([a-zA-Z0-9_.\-]+)/);
+    const pathMatch = cleanUrl.match(/youtube\.com\/(?:channel|c|user)\/([a-zA-Z0-9_.\-]+)/i);
+    const derivedName = handleMatch?.[1] || pathMatch?.[1] || cleanGmail.split('@')[0] || 'YouTube Channel';
+
+    const userSubmissionMsg: AIChatMessage = {
+      id: `msg-user-otp-${Date.now()}`,
+      sender: 'user',
+      senderName: currentUser?.name || 'User',
+      text: `Channel Link: ${cleanUrl}\nChannel Gmail: ${cleanGmail}`,
+      timestamp: timeStr,
+      createdAt: now.toISOString(),
+    };
+    setChatMessages((prev) => [...prev, userSubmissionMsg]);
+
+    const otpResult = await requestPhoneOTP(derivedName, cleanUrl, 'Indonesia (+62)', 'Hero-SMS', cleanGmail);
+
+    const replyMsg: AIChatMessage = otpResult.success
+      ? {
+          id: `msg-wait-${Date.now()}`,
+          sender: 'assistant',
+          senderName: 'Nexs AI Assistant',
+          text: `⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** ${cleanUrl}\n- **Channel Gmail:** ${cleanGmail}\n- **Phone (Indonesia):** \`${otpResult.order?.phoneNumber}\`\n- **Purchased By:** ${currentUser?.name || 'Creator'}\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!`,
+          timestamp: timeStr,
+          createdAt: new Date().toISOString(),
+        }
+      : {
+          id: `msg-err-${Date.now()}`,
+          sender: 'assistant',
+          senderName: 'Nexs AI Assistant',
+          text: otpResult.message,
+          timestamp: timeStr,
+          createdAt: new Date().toISOString(),
+        };
+
+    setChatMessages((prev) => [...prev, replyMsg]);
+
+    const logEntries: ChatLogEntry[] = [userSubmissionMsg, replyMsg].map((m) => ({
+      id: `log-${m.id}`,
+      userId: currentUser?.id || 'unknown-user',
+      userName: currentUser?.name || 'User',
+      userEmail: currentUser?.email || '',
+      userRole: currentUser?.role || 'TEAM_MEMBER',
+      branchId: currentUser?.branchId || 'musafirkhana',
+      sender: m.sender,
+      text: m.text,
+      timestamp: m.timestamp,
+      createdAt: m.createdAt || new Date().toISOString(),
+      month,
+    }));
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ logs: logEntries }),
+    }).catch((err) => console.warn('Chat log sync notice:', err));
+
+    return { success: otpResult.success, message: otpResult.message };
   };
 
   const clearChatHistory = () => {
@@ -3250,6 +3299,7 @@ Instructions:
         isChatOpen,
         setIsChatOpen,
         sendMessageToAI,
+        submitAiOtpRequest,
         clearChatHistory,
         teamChatLogs,
         fetchTeamChatLogs,

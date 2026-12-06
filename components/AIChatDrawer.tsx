@@ -20,8 +20,124 @@ import {
   User,
   Clock,
   Filter,
+  Link2,
+  Mail,
+  Smartphone,
 } from 'lucide-react';
 import { ChatLogEntry } from '@/types';
+
+const OtpTwoBoxForm: React.FC<{
+  defaultUrl?: string;
+  defaultGmail?: string;
+  onSubmit: (channelUrl: string, channelGmail: string) => Promise<{ success: boolean; message: string }>;
+}> = ({ defaultUrl = '', defaultGmail = '', onSubmit }) => {
+  const [channelUrl, setChannelUrl] = useState(defaultUrl);
+  const [channelGmail, setChannelGmail] = useState(defaultGmail);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError('');
+
+    const cleanUrl = channelUrl.trim();
+    const cleanGmail = channelGmail.trim();
+
+    if (!cleanUrl || (!cleanUrl.includes('youtube.com') && !cleanUrl.includes('youtu.be') && !cleanUrl.startsWith('http'))) {
+      setFormError('Please enter a valid YouTube Channel Link.');
+      return;
+    }
+    if (!cleanGmail || !cleanGmail.includes('@')) {
+      setFormError('Please enter a valid Channel Gmail address.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await onSubmit(cleanUrl, cleanGmail);
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setFormError(res.message);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="mt-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 space-y-1">
+        <div className="font-bold text-emerald-400">Request Submitted</div>
+        <div className="truncate text-slate-300">Link: {channelUrl}</div>
+        <div className="truncate text-slate-300">Gmail: {channelGmail}</div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-2.5 p-3 rounded-2xl bg-[#111317] border border-[#232732] space-y-2.5">
+      {/* Box 1: Channel Link */}
+      <div>
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+          1. Channel Link
+        </label>
+        <div className="relative">
+          <Link2 className="w-3.5 h-3.5 text-[#c4f042] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            required
+            value={channelUrl}
+            onChange={(e) => setChannelUrl(e.target.value)}
+            placeholder="https://youtube.com/@yourchannel"
+            className="w-full bg-[#161820] border border-[#2a2f3d] rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#c4f042]"
+          />
+        </div>
+      </div>
+
+      {/* Box 2: Channel Gmail */}
+      <div>
+        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+          2. Channel Gmail
+        </label>
+        <div className="relative">
+          <Mail className="w-3.5 h-3.5 text-[#c4f042] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="email"
+            required
+            value={channelGmail}
+            onChange={(e) => setChannelGmail(e.target.value)}
+            placeholder="channelname@gmail.com"
+            className="w-full bg-[#161820] border border-[#2a2f3d] rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#c4f042]"
+          />
+        </div>
+      </div>
+
+      {formError && (
+        <p className="text-[11px] text-red-400">{formError}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className="w-full py-2 rounded-xl bg-[#c4f042] hover:bg-[#b4eb28] disabled:opacity-50 text-[#0d1505] font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-[#c4f042]/15"
+      >
+        {submitting ? (
+          <>
+            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            <span>Getting OTP Number...</span>
+          </>
+        ) : (
+          <>
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>Get OTP Number</span>
+          </>
+        )}
+      </button>
+    </form>
+  );
+};
 
 export const AIChatDrawer: React.FC = () => {
   const {
@@ -29,6 +145,7 @@ export const AIChatDrawer: React.FC = () => {
     setIsChatOpen,
     chatMessages,
     sendMessageToAI,
+    submitAiOtpRequest,
     clearChatHistory,
     currentUser,
     availableUsers,
@@ -240,6 +357,15 @@ export const AIChatDrawer: React.FC = () => {
                           <p key={idx}>{line}</p>
                         ))}
                       </div>
+
+                      {/* Interactive 2-Box Form for YouTube OTP (Channel Link & Channel Gmail) */}
+                      {msg.showOtpForm && (
+                        <OtpTwoBoxForm
+                          defaultUrl={msg.otpFormDefaults?.channelUrl}
+                          defaultGmail={msg.otpFormDefaults?.channelGmail}
+                          onSubmit={submitAiOtpRequest}
+                        />
+                      )}
 
                       {/* Rich Fetched Items Cards (Channel links or sheet rows) */}
                       {msg.fetchedItems && msg.fetchedItems.length > 0 && (
