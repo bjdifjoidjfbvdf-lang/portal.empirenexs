@@ -655,6 +655,25 @@
       "joinedAt": "2026-11-30",
       "emailVerified": true,
       "canBuyProxies": true
+    },
+    {
+      "id": "user-1796564604307",
+      "name": "Faizan Zubair",
+      "username": "zubair",
+      "email": "faizanzubair455@gmail.com",
+      "password": "@sunny1207",
+      "phone": "+92 3011814958",
+      "address": "",
+      "role": "TEAM_MEMBER",
+      "designation": "Channel Operations Manager",
+      "branchId": "bahawalpur",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+      "canAccessAllBranches": false,
+      "status": "PENDING",
+      "joiningType": "PERCENTAGE",
+      "personalGoogleSheetUrl": "",
+      "joinedAt": "2026-12-06",
+      "emailVerified": true
     }
   ],
   "channels": [
@@ -3639,5 +3658,5 @@
     "proxyBalance": 0.39,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T13:14:26.642Z"
+  "updatedAt": "2026-12-06T13:43:24.441Z"
 }
