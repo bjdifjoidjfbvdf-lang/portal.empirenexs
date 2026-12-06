@@ -6681,6 +6681,32 @@
       "timestamp": "07:23 PM",
       "createdAt": "2026-12-04T14:23:41.916Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1796550243295",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "user",
+      "text": "COSMIC CONSCIOUSNESS,https://www.youtube.com/channel/UCNWFpkBDo00ngiCSxSn-FyA",
+      "timestamp": "02:44 PM",
+      "createdAt": "2026-12-06T09:44:03.283Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796550244361",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel:** **COSMIC CONSCIOUSNESS**\n- **Link:** https://www.youtube.com/channel/UCNWFpkBDo00ngiCSxSn-FyA\n- **Phone (Indonesia):** `+6285753587983`\n- **Purchased By:** Hassan\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "02:44 PM",
+      "createdAt": "2026-12-06T09:44:03.283Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -8794,5 +8820,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T09:35:59.952Z"
+  "updatedAt": "2026-12-06T09:44:05.532Z"
 }
