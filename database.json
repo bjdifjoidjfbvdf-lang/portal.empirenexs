@@ -6815,6 +6815,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1232917847",
+      "userId": "user-1792143539742",
+      "userName": "Atif M Altaf",
+      "userEmail": "atifmaltaf2004@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Latidos Eternos",
+      "channelUrl": "https://www.youtube.com/channel/UCZCOwukDU-cfFuFkOwbsu9Q",
+      "phoneNumber": "+6285802774741",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-06 12:37:34",
+      "expiresAt": 1796560954260
+    },
+    {
       "id": "1232876516",
       "userId": "user-1793449879923",
       "userName": "Mohsin Chattha",
@@ -8969,5 +8986,5 @@
     "proxyBalance": 4.69,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T12:27:32.277Z"
+  "updatedAt": "2026-12-06T12:37:34.822Z"
 }
