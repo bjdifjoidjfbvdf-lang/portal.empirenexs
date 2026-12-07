@@ -8924,6 +8924,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1796653107743_iyi6",
+      "clientId": "client_1796572616330_emqad",
+      "clientName": "Tulaib Usman",
+      "clientEmail": "vwork9838@gmail.com",
+      "clientWhatsapp": "03255177121",
+      "amountUsd": 5,
+      "amountPkr": 1400,
+      "method": "JAZZCASH",
+      "transactionId": "369405200335",
+      "screenshotUrl": "",
+      "notes": "03056363560 Muhammad Ramzan",
+      "status": "PENDING",
+      "createdAt": "2026-12-07T14:18:27.743Z"
+    },
+    {
       "id": "dep_1796380323999_5oke",
       "clientId": "client_1796379912379_2dz24",
       "clientName": "Syed Usama",
@@ -9070,5 +9085,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-06T15:56:56.471Z"
+  "updatedAt": "2026-12-07T14:18:27.958Z"
 }
