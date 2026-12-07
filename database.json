@@ -6834,6 +6834,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1239657425",
+      "userId": "user-1792148780308",
+      "userName": "Abdul Ahad",
+      "userEmail": "aaahadd456@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "ТАЙНЫ ГЛУБИННОГО Я",
+      "channelUrl": "https://www.youtube.com/@%D0%A2%D0%90%D0%99%D0%9D%D0%AB%D0%93%D0%9B%D0%A3%D0%91%D0%98%D0%9D%D0%9D%D0%9E%D0%93%D0%9E%D0%AF",
+      "phoneNumber": "+6285602680597",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-07 17:23:51",
+      "expiresAt": 1796664531588
+    },
+    {
       "id": "1232917847",
       "userId": "user-1792143539742",
       "userName": "Atif M Altaf",
@@ -9087,5 +9104,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-07T14:40:34.615Z"
+  "updatedAt": "2026-12-07T17:23:53.592Z"
 }
