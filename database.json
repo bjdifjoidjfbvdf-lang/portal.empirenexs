@@ -6860,6 +6860,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1240301485",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "branchId": "rahim-yar-khan",
+      "channelName": "ConfesionesdelCoraz",
+      "channelUrl": "https://www.youtube.com/@ConfesionesdelCoraz%C3%B3n-u6i",
+      "channelGmail": "yameengujjar8810012@gmail.com",
+      "phoneNumber": "+6285645237531",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-07 19:46:58",
+      "expiresAt": 1796673118200
+    },
+    {
       "id": "1239657425",
       "userId": "user-1792148780308",
       "userName": "Abdul Ahad",
@@ -9130,5 +9148,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-07T19:42:12.408Z"
+  "updatedAt": "2026-12-07T19:46:58.736Z"
 }
