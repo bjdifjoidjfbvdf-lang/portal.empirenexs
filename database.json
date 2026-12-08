@@ -9390,7 +9390,7 @@
       "email": "jawadahmedabdulwahid@gmail.com",
       "password": "Jawad90",
       "whatsapp": "03257014357",
-      "walletBalance": 2,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T07:01:03.946Z"
     }
@@ -9501,6 +9501,42 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1796743735148_0_hn2b",
+      "clientId": "client_1796713263946_lyzv5",
+      "clientName": "jawad",
+      "clientEmail": "jawadahmedabdulwahid@gmail.com",
+      "proxy6Id": "43264224",
+      "ip": "209.46.3.10",
+      "port": 8000,
+      "user": "GCaQ65",
+      "pass": "qwTwTj",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-08T15:28:55.148Z",
+      "expiresAt": "2026-12-22 18:28:55"
+    },
+    {
+      "id": "cp_1796743735148_1_1jtn",
+      "clientId": "client_1796713263946_lyzv5",
+      "clientName": "jawad",
+      "clientEmail": "jawadahmedabdulwahid@gmail.com",
+      "proxy6Id": "43264225",
+      "ip": "173.209.233.7",
+      "port": 8000,
+      "user": "GCaQ65",
+      "pass": "qwTwTj",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-08T15:28:55.148Z",
+      "expiresAt": "2026-12-22 18:28:55"
+    },
+    {
       "id": "cp_1796566293721_0_l3rq",
       "clientId": "client_1796554633857_ssvgk",
       "clientName": "Areesha",
@@ -9577,5 +9613,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T15:26:04.308Z"
+  "updatedAt": "2026-12-08T15:28:55.368Z"
 }
