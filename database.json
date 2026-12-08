@@ -7250,6 +7250,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1245825945",
+      "userId": "user-1792140055584",
+      "userName": "Nisha",
+      "userEmail": "nishwork234@gmail.com",
+      "branchId": "rahim-yar-khan",
+      "channelName": "M",
+      "channelUrl": "https://www.youtube.com/@M%C3%A1sAll%C3%A1delAmor-e5w",
+      "channelGmail": "03367217911khankhan@gmail.com",
+      "phoneNumber": "+6289681881426",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "958294",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-08 18:34:54",
+      "expiresAt": 1796755194653
+    },
+    {
       "id": "1245548598",
       "userId": "user-waqas",
       "userName": "Waqas Gill",
@@ -9770,5 +9788,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T18:34:55.551Z"
+  "updatedAt": "2026-12-08T18:35:36.889Z"
 }
