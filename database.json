@@ -7064,6 +7064,32 @@
       "timestamp": "05:28 PM",
       "createdAt": "2026-12-08T12:28:40.496Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796732964081",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@ИсторииДвухСердец-ф7м\nChannel Gmail: a47398443@gmail.com",
+      "timestamp": "05:29 PM",
+      "createdAt": "2026-12-08T12:29:24.081Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796732964983",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** www.youtube.com/@ИсторииДвухСердец-ф7м\n- **Channel Gmail:** a47398443@gmail.com\n- **Phone (Indonesia):** `+6285168800890`\n- **Purchased By:** Mohsin Chattha\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "05:29 PM",
+      "createdAt": "2026-12-08T12:29:24.983Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -9412,5 +9438,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T12:28:41.617Z"
+  "updatedAt": "2026-12-08T12:29:26.051Z"
 }
