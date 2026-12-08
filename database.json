@@ -9001,6 +9001,22 @@
   ],
   "proxyTransactions": [
     {
+      "id": "tx-1796733222610-455",
+      "userId": "user-1792246485379",
+      "userName": "hafsa",
+      "userEmail": "hafsasiddique9191@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PAYMENT_RECEIVED",
+      "chargeAmount": 0,
+      "paidAmount": 4,
+      "netChange": -4,
+      "description": "Payment Received: $4.00 [JAZZCASH]",
+      "paymentMethod": "JAZZCASH",
+      "notes": "",
+      "recordedBy": "Waqas Gill (CEO)",
+      "createdAt": "2026-12-08T12:33:42.610Z"
+    },
+    {
       "id": "tx-1796566601115-436",
       "userId": "user-1792246485379",
       "userName": "hafsa",
@@ -9456,5 +9472,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T12:30:55.353Z"
+  "updatedAt": "2026-12-08T12:33:42.790Z"
 }
