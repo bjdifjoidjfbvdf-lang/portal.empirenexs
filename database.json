@@ -9390,7 +9390,7 @@
       "email": "jawadahmedabdulwahid@gmail.com",
       "password": "Jawad90",
       "whatsapp": "03257014357",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T07:01:03.946Z"
     }
@@ -9408,8 +9408,10 @@
       "transactionId": "475005246144",
       "screenshotUrl": "",
       "notes": "03085404239",
-      "status": "PENDING",
-      "createdAt": "2026-12-08T15:20:21.337Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-08T15:20:21.337Z",
+      "reviewedAt": "2026-12-08T15:26:04.125Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1796653107743_iyi6",
@@ -9575,5 +9577,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T15:20:21.518Z"
+  "updatedAt": "2026-12-08T15:26:04.308Z"
 }
