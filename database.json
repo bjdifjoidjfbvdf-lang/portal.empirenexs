@@ -8,8 +8,8 @@
       "password": "zainab123",
       "phone": "+92 302 2222222",
       "address": "Gulshan-e-Iqbal, Rahim Yar Khan",
-      "role": "BRANCH_HEAD",
-      "designation": "Branch Head / Rahim Yar Khan",
+      "role": "CO_FOUNDER",
+      "designation": "Co-Founder / Head of Rahim Yar Khan",
       "branchId": "rahim-yar-khan",
       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
       "canAccessAllBranches": false,
@@ -9472,5 +9472,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-08T12:33:42.790Z"
+  "updatedAt": "2026-12-08T12:34:27.723Z"
 }
