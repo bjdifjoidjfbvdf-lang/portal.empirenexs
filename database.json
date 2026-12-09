@@ -7302,6 +7302,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1250361733",
+      "userId": "user-1792665217736",
+      "userName": "Haider Ali",
+      "userEmail": "ha0876495@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "지식의세계-g1j",
+      "channelUrl": "https://www.youtube.com/@%EC%A7%80%EC%8B%9D%EC%9D%98%EC%84%B8%EA%B3%84-g1j",
+      "phoneNumber": "+6285187512251",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-09 14:32:22",
+      "expiresAt": 1796827042317
+    },
+    {
       "id": "1250266156",
       "userId": "user-waqas",
       "userName": "Waqas Gill",
@@ -9878,5 +9895,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-09T14:12:00.301Z"
+  "updatedAt": "2026-12-09T14:31:57.767Z"
 }
