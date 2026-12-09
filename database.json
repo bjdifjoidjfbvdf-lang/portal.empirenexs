@@ -7272,6 +7272,32 @@
       "timestamp": "19:09",
       "createdAt": "2026-12-09T14:09:35.103Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796825404999",
+      "userId": "user-waqas",
+      "userName": "Waqas Gill",
+      "userEmail": "muhammadwaqasmwg@gmail.com",
+      "userRole": "SUPER_ADMIN",
+      "branchId": "all",
+      "sender": "user",
+      "text": "Channel Link: https://YouTube.com/796529\nChannel Gmail: muhammadwaqasmwg@gmail.com",
+      "timestamp": "19:10",
+      "createdAt": "2026-12-09T14:10:04.999Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796825405993",
+      "userId": "user-waqas",
+      "userName": "Waqas Gill",
+      "userEmail": "muhammadwaqasmwg@gmail.com",
+      "userRole": "SUPER_ADMIN",
+      "branchId": "all",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** https://YouTube.com/796529\n- **Channel Gmail:** muhammadwaqasmwg@gmail.com\n- **Phone (Indonesia):** `+6285182174261`\n- **Purchased By:** Waqas Gill\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "19:10",
+      "createdAt": "2026-12-09T14:10:05.993Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -9834,5 +9860,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-09T14:09:36.052Z"
+  "updatedAt": "2026-12-09T14:10:06.611Z"
 }
