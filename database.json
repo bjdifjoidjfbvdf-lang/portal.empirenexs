@@ -7324,6 +7324,32 @@
       "timestamp": "02:51 PM",
       "createdAt": "2026-12-10T22:51:52.558Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796943469311",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@СекретыНевиллаГоддарда\nChannel Gmail: vfy06632@gmail.com",
+      "timestamp": "02:57 PM",
+      "createdAt": "2026-12-10T22:57:49.311Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796943470107",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** www.youtube.com/@СекретыНевиллаГоддарда\n- **Channel Gmail:** vfy06632@gmail.com\n- **Phone (Indonesia):** `+6285752664805`\n- **Purchased By:** Muhammad Toheed\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "02:57 PM",
+      "createdAt": "2026-12-10T22:57:50.107Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -9921,5 +9947,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-10T09:51:54.846Z"
+  "updatedAt": "2026-12-10T09:57:52.656Z"
 }
