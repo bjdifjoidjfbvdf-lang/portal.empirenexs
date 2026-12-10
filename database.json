@@ -9769,7 +9769,7 @@
       "email": "abidakmal891@gmail.com",
       "password": "Abid@#$khan123",
       "whatsapp": "03216747655",
-      "walletBalance": 2,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-10T18:52:57.893Z"
     }
@@ -9896,6 +9896,42 @@
     }
   ],
   "clientProxies": [
+    {
+      "id": "cp_1796929299506_0_wdrs",
+      "clientId": "client_1796928777893_o9vg4",
+      "clientName": "Abid K.",
+      "clientEmail": "abidakmal891@gmail.com",
+      "proxy6Id": "43304184",
+      "ip": "185.240.93.21",
+      "port": 8000,
+      "user": "YeewJ0",
+      "pass": "2yxGcB",
+      "type": "auto",
+      "country": "GB",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-10T19:01:39.505Z",
+      "expiresAt": "2026-12-24 22:01:39"
+    },
+    {
+      "id": "cp_1796929299506_1_zxpq",
+      "clientId": "client_1796928777893_o9vg4",
+      "clientName": "Abid K.",
+      "clientEmail": "abidakmal891@gmail.com",
+      "proxy6Id": "43304185",
+      "ip": "196.18.166.20",
+      "port": 8000,
+      "user": "YeewJ0",
+      "pass": "2yxGcB",
+      "type": "auto",
+      "country": "GB",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-10T19:01:39.505Z",
+      "expiresAt": "2026-12-24 22:01:39"
+    },
     {
       "id": "cp_1796744034330_0_g5bx",
       "clientId": "client_1796224887921_l0wrw",
@@ -10027,5 +10063,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-10T18:58:41.790Z"
+  "updatedAt": "2026-12-10T19:01:39.790Z"
 }
