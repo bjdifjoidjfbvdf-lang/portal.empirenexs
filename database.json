@@ -9689,7 +9689,7 @@
       "email": "naveedtiktok001@gmail.com",
       "password": "khan@3333",
       "whatsapp": "03323044281",
-      "walletBalance": 0,
+      "walletBalance": 1.7,
       "status": "ACTIVE",
       "createdAt": "2026-12-09T08:17:05.391Z"
     }
@@ -9947,5 +9947,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-10T09:57:52.656Z"
+  "updatedAt": "2026-12-10T10:01:16.355Z"
 }
