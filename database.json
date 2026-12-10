@@ -7406,6 +7406,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1255459686",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "vfy06632",
+      "channelUrl": "www.youtube.com/@СекретыНевиллаГоддарда",
+      "channelGmail": "vfy06632@gmail.com",
+      "phoneNumber": "+6285602774326",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "354354",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-10 23:03:43",
+      "expiresAt": 1796944123156
+    },
+    {
       "id": "1250361733",
       "userId": "user-1792665217736",
       "userName": "Haider Ali",
@@ -9999,5 +10017,5 @@
     "proxyBalance": 9.99,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-10T10:03:45.761Z"
+  "updatedAt": "2026-12-10T10:04:10.563Z"
 }
