@@ -9585,12 +9585,13 @@
       "version": "ipv4",
       "assignedChannelName": "El Sentir Oculto",
       "assignedChannelUrl": "https://youtube.com/ayeshaaaa",
-      "costUsd": 1,
+      "costUsd": 2,
       "periodDays": 14,
-      "renewCount": 0,
+      "renewCount": 1,
       "status": "ACTIVE",
       "createdAt": "2026-11-27T15:07:20.658Z",
-      "expiresAt": "2026-12-11 18:07:20"
+      "expiresAt": "2026-12-25T20:40:38.000Z",
+      "lastRenewedAt": "2026-12-11T17:40:41.479Z"
     },
     {
       "id": "px-1795325525762",
@@ -9956,6 +9957,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1797010841479-395",
+      "userId": "user-1792845249533",
+      "userName": "Ayesha Munir",
+      "userEmail": "ayeshamunir7645@gmail.com",
+      "branchId": "bahawalpur",
+      "type": "PROXY_RENEWAL",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Renewal (14 Days - $1.00) • El Sentir Oculto",
+      "channelName": "El Sentir Oculto",
+      "proxyId": "px-1795792040658",
+      "proxyIp": "23.229.74.161",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-11T17:40:41.479Z"
+    },
     {
       "id": "tx-1796991731763-894",
       "userId": "user-1792092595203",
@@ -10633,8 +10652,8 @@
     }
   ],
   "settings": {
-    "proxyBalance": 13.38,
+    "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T14:07:34.037Z"
+  "updatedAt": "2026-12-11T17:40:41.658Z"
 }
