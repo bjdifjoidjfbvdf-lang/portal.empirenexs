@@ -7558,6 +7558,32 @@
       "timestamp": "06:06 PM",
       "createdAt": "2026-12-11T13:06:14.290Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796994475302",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/@%D0%A1%D0%92%D0%95%D0%A2%D0%94%D0%A3%D0%A8%D0%98-%D1%8D6%D1%85\nChannel Gmail: khansasiddiqui245@gmail.com",
+      "timestamp": "06:07 PM",
+      "createdAt": "2026-12-11T13:07:55.301Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796994479451",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** https://www.youtube.com/@%D0%A1%D0%92%D0%95%D0%A2%D0%94%D0%A3%D0%A8%D0%98-%D1%8D6%D1%85\n- **Channel Gmail:** khansasiddiqui245@gmail.com\n- **Phone (Indonesia):** `+6289643128472`\n- **Purchased By:** Khansa Saddique\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "06:07 PM",
+      "createdAt": "2026-12-11T13:07:59.451Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -10278,5 +10304,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T13:06:16.818Z"
+  "updatedAt": "2026-12-11T13:08:01.882Z"
 }
