@@ -7818,6 +7818,32 @@
       "timestamp": "19:04",
       "createdAt": "2026-12-11T14:04:13.986Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796997860487",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/channel/UCyPT8sjGQNZeUjQyg1J75TQ\nChannel Gmail: hafsasiddique109@gmail.com",
+      "timestamp": "19:04",
+      "createdAt": "2026-12-11T14:04:20.486Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1796997861298",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** https://www.youtube.com/channel/UCyPT8sjGQNZeUjQyg1J75TQ\n- **Channel Gmail:** hafsasiddique109@gmail.com\n- **Phone (Indonesia):** `+6285133223912`\n- **Purchased By:** Abid K.\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "19:04",
+      "createdAt": "2026-12-11T14:04:21.298Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -10556,5 +10582,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T14:04:15.230Z"
+  "updatedAt": "2026-12-11T14:04:22.623Z"
 }
