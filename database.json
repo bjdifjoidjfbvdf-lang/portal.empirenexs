@@ -10238,7 +10238,7 @@
       "email": "vwork9838@gmail.com",
       "password": "112233445566",
       "whatsapp": "03255177121",
-      "walletBalance": 5,
+      "walletBalance": 4,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T15:56:56.330Z"
     },
@@ -10416,6 +10416,42 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1796997892998_0_cbub",
+      "clientId": "client_1796572616330_emqad",
+      "clientName": "Tulaib Usman",
+      "clientEmail": "vwork9838@gmail.com",
+      "proxy6Id": "43314732",
+      "ip": "161.0.6.198",
+      "port": 8000,
+      "user": "jd2ash",
+      "pass": "Fkz6n2",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 7,
+      "costUsd": 0.5,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-11T14:04:52.998Z",
+      "expiresAt": "2026-12-18 17:04:52"
+    },
+    {
+      "id": "cp_1796997892998_1_zd86",
+      "clientId": "client_1796572616330_emqad",
+      "clientName": "Tulaib Usman",
+      "clientEmail": "vwork9838@gmail.com",
+      "proxy6Id": "43314733",
+      "ip": "147.45.202.167",
+      "port": 8000,
+      "user": "jd2ash",
+      "pass": "Fkz6n2",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 7,
+      "costUsd": 0.5,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-11T14:04:52.998Z",
+      "expiresAt": "2026-12-18 17:04:52"
+    },
+    {
       "id": "cp_1796929299506_0_wdrs",
       "clientId": "client_1796928777893_o9vg4",
       "clientName": "Abid K.",
@@ -10582,5 +10618,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T14:04:22.623Z"
+  "updatedAt": "2026-12-11T14:04:53.258Z"
 }
