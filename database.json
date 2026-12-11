@@ -7766,6 +7766,32 @@
       "timestamp": "19:03",
       "createdAt": "2026-12-11T14:03:37.362Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1796997839486",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/channel/UCyPT8sjGQNZeUjQyg1J75TQ\nChannel Gmail: hafsasiddique109@gmail.com",
+      "timestamp": "19:03",
+      "createdAt": "2026-12-11T14:03:59.484Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1796997841014",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** No Indonesia numbers are currently available at the budget rate ($0.036) on Hero-SMS. Please try again shortly.",
+      "timestamp": "19:03",
+      "createdAt": "2026-12-11T14:04:01.014Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -10504,5 +10530,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T14:03:38.654Z"
+  "updatedAt": "2026-12-11T14:04:02.226Z"
 }
