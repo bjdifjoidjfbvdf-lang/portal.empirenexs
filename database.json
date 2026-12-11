@@ -9077,6 +9077,29 @@
   ],
   "proxies": [
     {
+      "id": "px-1796991731763",
+      "proxy6Id": "43313253",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "ip": "186.179.48.224",
+      "port": "8000",
+      "user": "p1Wezd",
+      "pass": "02f2Ag",
+      "type": "auto",
+      "country": "US",
+      "version": "ipv4",
+      "assignedChannelName": "Prayer",
+      "assignedChannelUrl": "",
+      "costUsd": 1,
+      "periodDays": 14,
+      "renewCount": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-11T12:22:11.763Z",
+      "expiresAt": "2026-12-25 15:22:11"
+    },
+    {
       "id": "px-1795792040658",
       "proxy6Id": "43054596",
       "userId": "user-1792845249533",
@@ -9463,6 +9486,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1796991731763-894",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PROXY_PURCHASE",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Purchase (14 Days - $1.00) • Prayer",
+      "channelName": "Prayer",
+      "proxyId": "px-1796991731763",
+      "proxyIp": "186.179.48.224",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-11T12:22:11.763Z"
+    },
     {
       "id": "tx-1796733222610-455",
       "userId": "user-1792246485379",
@@ -10086,8 +10127,8 @@
     }
   ],
   "settings": {
-    "proxyBalance": 9.99,
+    "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T10:54:15.595Z"
+  "updatedAt": "2026-12-11T12:22:11.935Z"
 }
