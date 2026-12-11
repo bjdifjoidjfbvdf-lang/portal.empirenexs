@@ -7510,6 +7510,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1262302380",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "NevilleGoddard-o2b",
+      "channelUrl": "www.youtube.com/@NevilleGoddard-o2b",
+      "channelGmail": "shehzadshehzii215@gmail.com",
+      "phoneNumber": "+6285815174670",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "245397",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-11 13:00:05",
+      "expiresAt": 1796994305806
+    },
+    {
       "id": "1255459686",
       "userId": "user-1795595800000",
       "userName": "Muhammad Toheed",
@@ -10208,5 +10226,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T13:00:12.607Z"
+  "updatedAt": "2026-12-11T13:01:09.779Z"
 }
