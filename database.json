@@ -7740,6 +7740,32 @@
       "timestamp": "19:03",
       "createdAt": "2026-12-11T14:03:32.948Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1796997817363",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Request YouTube verification OTP number",
+      "timestamp": "19:03",
+      "createdAt": "2026-12-11T14:03:37.362Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-ask-1796997817364",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "YouTube OTP number hasil karne ke liye neechay diye gaye **2 Boxes** mein **Channel Link** aur **Channel Gmail** enter karein:",
+      "timestamp": "19:03",
+      "createdAt": "2026-12-11T14:03:37.362Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -10478,5 +10504,5 @@
     "proxyBalance": 13.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-11T14:03:34.456Z"
+  "updatedAt": "2026-12-11T14:03:38.654Z"
 }
