@@ -7896,6 +7896,32 @@
       "timestamp": "07:15",
       "createdAt": "2026-12-12T02:15:49.213Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1797060318350",
+      "userId": "user-waqas",
+      "userName": "Waqas Gill",
+      "userEmail": "muhammadwaqasmwg@gmail.com",
+      "userRole": "SUPER_ADMIN",
+      "branchId": "all",
+      "sender": "user",
+      "text": "Request YouTube verification OTP number",
+      "timestamp": "11:25 PM",
+      "createdAt": "2026-12-12T07:25:18.342Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797060318380",
+      "userId": "user-waqas",
+      "userName": "Waqas Gill",
+      "userEmail": "muhammadwaqasmwg@gmail.com",
+      "userRole": "SUPER_ADMIN",
+      "branchId": "all",
+      "sender": "assistant",
+      "text": "⚠️ **Duplicate Channel Blocked:** Channel \"assa\" (https://youtube.com/jkjsdkds • assa@gmail.com) has already received a verified phone number (+6283179299005 - Status: 470206). Multiple numbers for the same channel are strictly prohibited.",
+      "timestamp": "11:25 PM",
+      "createdAt": "2026-12-12T07:25:18.342Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -10725,5 +10751,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-12T02:17:10.858Z"
+  "updatedAt": "2026-12-12T07:25:19.365Z"
 }
