@@ -8030,6 +8030,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1269925476",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "UCNcrxE5khcuZQKGJ-AlvVUQ",
+      "channelUrl": "https://www.youtube.com/channel/UCNcrxE5khcuZQKGJ-AlvVUQ",
+      "channelGmail": "e87368532@gmail.com",
+      "phoneNumber": "+6283191808961",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "206448",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-12 18:18:30",
+      "expiresAt": 1797099810123
+    },
+    {
       "id": "1268648948",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -10889,5 +10907,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-12T18:20:05.785Z"
+  "updatedAt": "2026-12-12T18:21:22.161Z"
 }
