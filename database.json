@@ -7900,6 +7900,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1265827815",
+      "userId": "user-1792246485379",
+      "userName": "hafsa",
+      "userEmail": "hafsasiddique9191@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "hafsasiddique109",
+      "channelUrl": "https://www.youtube.com/@%D0%A7%D0%98%D0%A1%D0%A2%D0%90%D0%AF%D0%94%D0%A3%D0%A8%D0%90-%D0%B82%D0%B2",
+      "channelGmail": "hafsasiddique109@gmail.com",
+      "phoneNumber": "+6285137595596",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "468067",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-12 02:15:49",
+      "expiresAt": 1797042049212
+    },
+    {
       "id": "1262649260",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -10707,5 +10725,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-12T02:15:53.720Z"
+  "updatedAt": "2026-12-12T02:17:10.858Z"
 }
