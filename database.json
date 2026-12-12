@@ -7952,6 +7952,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1268648948",
+      "userId": "user-1792584612677",
+      "userName": "Madih Ahmad",
+      "userEmail": "madihahmad27@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "El Poder de Dios",
+      "channelUrl": "https://www.youtube.com/channel/UCMlCiXLYqthy4MRltnA2-pA",
+      "phoneNumber": "+6283829508606",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-12 13:52:09",
+      "expiresAt": 1797083829037
+    },
+    {
       "id": "1268603457",
       "userId": "user-1792242533886",
       "userName": "Faizan Zubair",
@@ -10794,5 +10811,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-12T13:43:19.357Z"
+  "updatedAt": "2026-12-12T13:52:08.480Z"
 }
