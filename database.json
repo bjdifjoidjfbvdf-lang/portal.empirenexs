@@ -10798,6 +10798,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-13T20:31:17.886Z"
+    },
+    {
+      "id": "client_1797194891961_j059n",
+      "name": "DANI K",
+      "email": "adnandanikhan655@gmail.com",
+      "password": "adnan@655",
+      "whatsapp": "03410175246",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-13T20:48:11.961Z"
     }
   ],
   "depositRequests": [
@@ -11125,5 +11135,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-13T20:31:18.067Z"
+  "updatedAt": "2026-12-13T20:48:12.109Z"
 }
