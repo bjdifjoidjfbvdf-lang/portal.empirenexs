@@ -8208,6 +8208,32 @@
       "timestamp": "09:03 PM",
       "createdAt": "2026-12-13T16:03:40.190Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1797177865382",
+      "userId": "user-1792689941143",
+      "userName": "Tulaib Usman",
+      "userEmail": "tulaibusman2924@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "147.45.202.167:8000:jd2ash:Fkz6n2 meri ye proxy haidosri proxy py sahi chalrahahaichaneelis py speed ni arahi",
+      "timestamp": "09:04 PM",
+      "createdAt": "2026-12-13T16:04:25.381Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-default-1797177865382",
+      "userId": "user-1792689941143",
+      "userName": "Tulaib Usman",
+      "userEmail": "tulaibusman2924@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "Mein EmpireNexs AI Operations Assistant hoon. Mein aap ko Channels Vault, Video Niches & Scripts, YouTube OTP Verification, aur Monthly Sales ke baray mein complete assist kar sakta hoon.\n\n- **OTP Number ke liye:** *\"YouTube OTP number do\"* likhein (Channel Link aur Channel Gmail boxes show ho jayein gay)\n- **Topic claim karne ke liye:** *\"Mujhe Tech niche ka topic do\"* (Daily limit: 2)\n- **Channel search karne ke liye:** Channel ka naam likhein.\n\nAap kis cheez par kaam karna chahein gay?",
+      "timestamp": "09:04 PM",
+      "createdAt": "2026-12-13T16:04:25.381Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -11089,5 +11115,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-13T16:03:40.399Z"
+  "updatedAt": "2026-12-13T16:04:25.551Z"
 }
