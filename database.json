@@ -8130,6 +8130,32 @@
       "timestamp": "07:47 PM",
       "createdAt": "2026-12-13T14:47:53.626Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797173382636",
+      "userId": "user-1796035751061",
+      "userName": "Syed Osama",
+      "userEmail": "jexanews@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/@PsychologyofHiddenLove\nChannel Gmail: vogueslay.official@gmail.com",
+      "timestamp": "07:49 PM",
+      "createdAt": "2026-12-13T14:49:42.635Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797173387052",
+      "userId": "user-1796035751061",
+      "userName": "Syed Osama",
+      "userEmail": "jexanews@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** No Indonesia numbers are currently available at the budget rate ($0.036) on Hero-SMS. Please try again shortly.",
+      "timestamp": "07:49 PM",
+      "createdAt": "2026-12-13T14:49:47.052Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -11011,5 +11037,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-13T14:47:53.324Z"
+  "updatedAt": "2026-12-13T14:49:46.706Z"
 }
