@@ -8238,6 +8238,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1279276000",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "Jung'un Bilinçaltı",
+      "channelUrl": "https://www.youtube.com/channel/UCtw7s_MmLHN-Td6ADTUdJ2A",
+      "phoneNumber": "+6287748891053",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-14 09:16:37",
+      "expiresAt": 1797240097020
+    },
+    {
       "id": "1269925476",
       "userId": "user-1792158192310",
       "userName": "Hassan",
@@ -11135,5 +11152,5 @@
     "proxyBalance": 10.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-13T20:48:12.109Z"
+  "updatedAt": "2026-12-14T09:16:39.030Z"
 }
