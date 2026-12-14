@@ -10877,6 +10877,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-13T20:48:11.961Z"
+    },
+    {
+      "id": "client_1797270757041_uz0gu",
+      "name": "Zaphar Abbace",
+      "email": "zapharabbace@gmail.com",
+      "password": "ZAfa92@#",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-14T17:52:37.041Z"
     }
   ],
   "depositRequests": [
@@ -11221,5 +11231,5 @@
     "proxyBalance": 8.48,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-14T16:58:22.325Z"
+  "updatedAt": "2026-12-14T17:52:37.243Z"
 }
