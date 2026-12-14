@@ -8238,6 +8238,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1281461057",
+      "userId": "user-1792148780308",
+      "userName": "Abdul Ahad",
+      "userEmail": "aaahadd456@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Путь Избранных",
+      "channelUrl": "https://www.youtube.com/channel/UC0GYULGZPPMQvuEt2UGGuBw",
+      "phoneNumber": "+6285137967557",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-14 16:52:49",
+      "expiresAt": 1797267469561
+    },
+    {
       "id": "1281112618",
       "userId": "user-1792143539742",
       "userName": "Atif M Altaf",
@@ -11204,5 +11221,5 @@
     "proxyBalance": 8.48,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-14T15:41:03.623Z"
+  "updatedAt": "2026-12-14T16:52:50.147Z"
 }
