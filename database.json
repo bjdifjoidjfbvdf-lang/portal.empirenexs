@@ -11382,6 +11382,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1797353826619_z58w",
+      "clientId": "client_1797353643089_8vppq",
+      "clientName": "Usman Ali",
+      "clientEmail": "usmanali140793@gmail.com",
+      "clientWhatsapp": "",
+      "amountUsd": 5,
+      "amountPkr": 1400,
+      "method": "EASYPAISA",
+      "transactionId": "278136886887",
+      "screenshotUrl": "",
+      "notes": "Allied Bank",
+      "status": "PENDING",
+      "createdAt": "2026-12-15T16:57:06.619Z"
+    },
+    {
       "id": "dep_1797259816353_7623",
       "clientId": "client_1796548249200_uqn8i",
       "clientName": "Abdullah Farooq",
@@ -11722,5 +11737,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T16:54:03.288Z"
+  "updatedAt": "2026-12-15T16:57:06.805Z"
 }
