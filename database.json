@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1286416583",
+      "userId": "user-1792665217736",
+      "userName": "Haider Ali",
+      "userEmail": "ha0876495@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "@숨겨진진실-b2d",
+      "channelUrl": "https://www.youtube.com/@%EC%88%A8%EA%B2%A8%EC%A7%84%EC%A7%84%EC%8B%A4-b2d",
+      "phoneNumber": "+6283896266868",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-15 04:09:47",
+      "expiresAt": 1797308087388
+    },
+    {
       "id": "1286376784",
       "userId": "user-1792665217736",
       "userName": "Haider Ali",
@@ -11483,5 +11500,5 @@
     "proxyBalance": 6.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T13:30:29.827Z"
+  "updatedAt": "2026-12-15T13:32:56.809Z"
 }
