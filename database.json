@@ -11173,6 +11173,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-14T17:52:37.041Z"
+    },
+    {
+      "id": "client_1797347128976_sy0cs",
+      "name": "Zahid Khan",
+      "email": "malikzahid88yu@gmail.com",
+      "password": "MALIK44",
+      "whatsapp": "03410175246",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-15T15:05:28.976Z"
     }
   ],
   "depositRequests": [
@@ -11517,5 +11527,5 @@
     "proxyBalance": 6.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T14:22:52.957Z"
+  "updatedAt": "2026-12-15T15:05:29.258Z"
 }
