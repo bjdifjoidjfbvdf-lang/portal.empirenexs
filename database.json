@@ -11368,6 +11368,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T15:05:28.976Z"
+    },
+    {
+      "id": "client_1797353643089_8vppq",
+      "name": "Usman Ali",
+      "email": "usmanali140793@gmail.com",
+      "password": "1234abcd@/A",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-15T16:54:03.089Z"
     }
   ],
   "depositRequests": [
@@ -11712,5 +11722,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T15:13:34.598Z"
+  "updatedAt": "2026-12-15T16:54:03.288Z"
 }
