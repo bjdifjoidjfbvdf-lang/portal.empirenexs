@@ -8420,6 +8420,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1285607720",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "abidakmal1341",
+      "channelUrl": "www.youtube.com/@АрхивМыслителя",
+      "channelGmail": "abidakmal1341@gmail.com",
+      "phoneNumber": "+6283896267185",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "745845",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-15 10:39:31",
+      "expiresAt": 1797331471909
+    },
+    {
       "id": "1284979396",
       "userId": "user-saim",
       "userName": "Saim Chaudhry",
@@ -11430,5 +11448,5 @@
     "proxyBalance": 8.48,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T10:39:33.612Z"
+  "updatedAt": "2026-12-15T10:40:23.148Z"
 }
