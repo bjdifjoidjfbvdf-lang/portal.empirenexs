@@ -8238,6 +8238,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1284979396",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "Cosmic Enigma",
+      "channelUrl": "https://www.youtube.com/channel/UCJ3CAPTsM0enqPNFE7FJLFw",
+      "phoneNumber": "+6283143601745",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-15 08:12:47",
+      "expiresAt": 1797322667313
+    },
+    {
       "id": "1281461057",
       "userId": "user-1792148780308",
       "userName": "Abdul Ahad",
@@ -11231,5 +11248,5 @@
     "proxyBalance": 8.48,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-14T17:52:37.243Z"
+  "updatedAt": "2026-12-15T08:12:47.925Z"
 }
