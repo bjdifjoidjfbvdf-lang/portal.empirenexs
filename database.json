@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1286614347",
+      "userId": "user-1792329257506",
+      "userName": "Muhammad Ahmad",
+      "userEmail": "ahmaddnb00@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Сила Божьей Молитвы",
+      "channelUrl": "https://youtube.com/channel/UCqN1o568z1qVIlZLdaW73Lw?si=k2ZB95e6EKts67NW",
+      "phoneNumber": "+62895321917623",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-15 14:22:06",
+      "expiresAt": 1797344826827
+    },
+    {
       "id": "1286416583",
       "userId": "user-1792665217736",
       "userName": "Haider Ali",
@@ -11500,5 +11517,5 @@
     "proxyBalance": 6.38,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T13:34:09.903Z"
+  "updatedAt": "2026-12-15T14:22:07.697Z"
 }
