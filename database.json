@@ -11378,6 +11378,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T16:54:03.089Z"
+    },
+    {
+      "id": "client_1797358055697_rzmxe",
+      "name": "Azmat Ullah",
+      "email": "azmatshakir0@gmail.com",
+      "password": "azmatt786hh",
+      "whatsapp": "03416632084",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-15T18:07:35.697Z"
     }
   ],
   "depositRequests": [
@@ -11737,5 +11747,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T16:57:06.805Z"
+  "updatedAt": "2026-12-15T18:07:35.920Z"
 }
