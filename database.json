@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1291600863",
+      "userId": "user-1792584612677",
+      "userName": "Madih Ahmad",
+      "userEmail": "madihahmad27@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Dios Tiene un Milagro",
+      "channelUrl": "https://www.youtube.com/@DiosTieneunMilagro",
+      "phoneNumber": "+6287767668609",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-16 13:27:06",
+      "expiresAt": 1797427926961
+    },
+    {
       "id": "1286614347",
       "userId": "user-1792329257506",
       "userName": "Muhammad Ahmad",
@@ -11813,5 +11830,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T11:22:18.518Z"
+  "updatedAt": "2026-12-16T13:27:07.856Z"
 }
