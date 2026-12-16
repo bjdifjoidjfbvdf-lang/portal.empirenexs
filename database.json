@@ -11385,7 +11385,7 @@
       "email": "azmatshakir0@gmail.com",
       "password": "azmatt786hh",
       "whatsapp": "03416632084",
-      "walletBalance": 0,
+      "walletBalance": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T18:07:35.697Z"
     }
@@ -11803,5 +11803,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T08:35:15.532Z"
+  "updatedAt": "2026-12-16T11:09:38.645Z"
 }
