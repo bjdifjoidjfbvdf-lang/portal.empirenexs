@@ -11375,7 +11375,7 @@
       "email": "usmanali140793@gmail.com",
       "password": "1234abcd@/A",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 5,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T16:54:03.089Z"
     },
@@ -11403,8 +11403,10 @@
       "transactionId": "278136886887",
       "screenshotUrl": "",
       "notes": "Allied Bank",
-      "status": "PENDING",
-      "createdAt": "2026-12-15T16:57:06.619Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-15T16:57:06.619Z",
+      "reviewedAt": "2026-12-16T02:02:48.497Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1797259816353_7623",
@@ -11747,5 +11749,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-15T18:07:35.920Z"
+  "updatedAt": "2026-12-16T02:02:48.737Z"
 }
