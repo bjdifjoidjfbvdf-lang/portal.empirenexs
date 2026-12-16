@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1291691458",
+      "userId": "user-1792148780308",
+      "userName": "Abdul Ahad",
+      "userEmail": "aaahadd456@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "СВЕТЛАЯ МОЛИТВА",
+      "channelUrl": "https://www.youtube.com/@%D0%A1%D0%92%D0%95%D0%A2%D0%9B%D0%90%D0%AF%D0%9C%D0%9E%D0%9B%D0%98%D0%A2%D0%92%D0%90-%D0%B86%D0%BD",
+      "phoneNumber": "+6287796111935",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-16 13:50:21",
+      "expiresAt": 1797429321740
+    },
+    {
       "id": "1291659885",
       "userId": "user-1792329257506",
       "userName": "Muhammad Ahmad",
@@ -11847,5 +11864,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T13:43:45.984Z"
+  "updatedAt": "2026-12-16T13:50:21.624Z"
 }
