@@ -11303,7 +11303,7 @@
       "email": "abidkhan8i6u@gmail.com",
       "password": "Nouman@123",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T15:21:27.921Z"
     },
@@ -11899,5 +11899,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T14:33:36.075Z"
+  "updatedAt": "2026-12-16T16:04:56.283Z"
 }
