@@ -11388,6 +11388,16 @@
       "walletBalance": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T18:07:35.697Z"
+    },
+    {
+      "id": "client_1797420138339_dv5im",
+      "name": "Muhammad Junaid",
+      "email": "junaidrasheed522@gmail.com",
+      "password": "Junaid522@@##",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-16T11:22:18.339Z"
     }
   ],
   "depositRequests": [
@@ -11803,5 +11813,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T11:09:38.645Z"
+  "updatedAt": "2026-12-16T11:22:18.518Z"
 }
