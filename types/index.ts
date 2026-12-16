@@ -353,7 +353,7 @@ export const DEFAULT_PAYMENT_ACCOUNTS: PaymentAccountsConfig = {
   bankIban: 'PK60MEZN0000000000000000',
   usdtAddress: 'TXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
   usdtNetwork: 'TRC-20 (Tron)',
-  usdToPkrRate: 280,
+  usdToPkrRate: 295,
 };
 
 export interface NicheSheetItem {

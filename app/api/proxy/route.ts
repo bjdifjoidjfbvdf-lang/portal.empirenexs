@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
     const userId = searchParams.get('userId');
     const isWaqas = searchParams.get('isWaqas') === 'true';
 
-    const db = await getCloudDatabase();
+    const db = await getCloudDatabase(true);
     let allProxies = db.proxies || [];
     let allTransactions = db.proxyTransactions || [];
 
@@ -60,11 +60,14 @@ export async function GET(req: NextRequest) {
           });
           if (imported.length > 0) {
             allProxies = imported;
-            db.proxies = imported;
-            if (!db.settings) db.settings = {};
-            db.settings.proxy6ApiKey = apiKey;
-            db.settings.proxyBalance = parseFloat(data.balance || '4.10');
-            await saveCloudDatabase(db);
+            await saveCloudDatabase({
+              proxies: imported,
+              settings: {
+                ...(db.settings || {}),
+                proxy6ApiKey: apiKey,
+                proxyBalance: parseFloat(data.balance || '4.10'),
+              },
+            });
           }
         }
       } catch (e) {

@@ -135,14 +135,14 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { action } = body;
-    const db = await getCloudDatabase();
+    const db = await getCloudDatabase(true);
     const clients = db.proxyClients || [];
     const proxies = db.clientProxies || [];
     const apiKey = (db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY || DEFAULT_PROXY6_API_KEY).trim();
 
     // 1. BUY DEDICATED IPV4 PROXY (SINGLE OR BULK QUANTITY)
     if (action === 'buy') {
-      const { clientId, country = 'gb', periodDays = 7, type = 'http', count = 1 } = body;
+      const { clientId, clientEmail, country = 'gb', periodDays = 7, type = 'http', count = 1 } = body;
 
       const numPeriod = Number(periodDays);
       const unitCost = PROXY_PRICING[numPeriod];
@@ -156,7 +156,10 @@ export async function POST(req: NextRequest) {
       const qty = Math.max(1, Math.min(50, Math.floor(Number(count) || 1)));
       const totalCost = Number((unitCost * qty).toFixed(2));
 
-      const clientIndex = clients.findIndex((c) => c.id === clientId);
+      const cleanEmailLookup = (clientEmail || '').trim().toLowerCase();
+      const clientIndex = clients.findIndex(
+        (c) => c.id === clientId || (cleanEmailLookup && c.email.toLowerCase() === cleanEmailLookup)
+      );
       if (clientIndex === -1) {
         return NextResponse.json({ success: false, error: 'Client account not found.' }, { status: 404 });
       }
@@ -271,7 +274,7 @@ export async function POST(req: NextRequest) {
 
     // 2. RENEW / PROLONG PROXY
     if (action === 'renew') {
-      const { clientId, proxyId, periodDays = 7 } = body;
+      const { clientId, clientEmail, proxyId, periodDays = 7 } = body;
 
       const numPeriod = Number(periodDays);
       const cost = PROXY_PRICING[numPeriod];
@@ -279,7 +282,10 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: false, error: 'Invalid renewal period.' }, { status: 400 });
       }
 
-      const clientIndex = clients.findIndex((c) => c.id === clientId);
+      const cleanEmailLookup = (clientEmail || '').trim().toLowerCase();
+      const clientIndex = clients.findIndex(
+        (c) => c.id === clientId || (cleanEmailLookup && c.email.toLowerCase() === cleanEmailLookup)
+      );
       if (clientIndex === -1) {
         return NextResponse.json({ success: false, error: 'Client not found.' }, { status: 404 });
       }

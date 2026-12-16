@@ -1175,7 +1175,7 @@ export const ProxiesManager: React.FC = () => {
       {activeSubTab === 'clients' && isPrivilegedOwner && (
         <div className="space-y-6">
           {/* Top KPI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-400">Total External Clients</span>
@@ -1201,14 +1201,33 @@ export const ProxiesManager: React.FC = () => {
                 <span className={`text-2xl font-black ${pendingDepositsCount > 0 ? 'text-amber-400' : 'text-white'}`}>
                   {pendingDepositsCount}
                 </span>
-                <span className="text-xs text-slate-400">Awaiting Verification</span>
+                <span className="text-xs text-slate-400">Awaiting Review</span>
               </div>
               <p className="text-[11px] text-slate-400 mt-1">Requires 1-Click Approval</p>
             </div>
 
             <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-400">Approved Wallet Total</span>
+                <span className="text-xs font-semibold text-slate-400">Total Deposits (All Time)</span>
+                <div className="p-2 rounded-lg bg-[#c4f042]/10 text-[#c4f042]">
+                  <DollarSign className="w-4 h-4" />
+                </div>
+              </div>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-2xl font-black text-[#c4f042]">
+                  ${externalDeposits
+                    .filter((d) => d.status === 'APPROVED')
+                    .reduce((acc, d) => acc + (Number(d.amountUsd) || 0), 0)
+                    .toFixed(2)}
+                </span>
+                <span className="text-xs text-slate-400">USD</span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Total Approved Deposits</p>
+            </div>
+
+            <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-400">Clients Advance Balance</span>
                 <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
                   <Wallet className="w-4 h-4" />
                 </div>
@@ -1219,7 +1238,7 @@ export const ProxiesManager: React.FC = () => {
                 </span>
                 <span className="text-xs text-slate-400">USD</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">Active Client Wallets</p>
+              <p className="text-[11px] text-slate-400 mt-1">Remaining Unused Credit</p>
             </div>
 
             <div className="glass-panel p-4 rounded-xl border border-[#232732] bg-[#161820]">
@@ -1231,7 +1250,7 @@ export const ProxiesManager: React.FC = () => {
               </div>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="text-2xl font-black text-white">
-                  Rs {paymentAccountsConfig.usdToPkrRate || 280}
+                  Rs {paymentAccountsConfig.usdToPkrRate || 295}
                 </span>
                 <span className="text-xs text-slate-400">per USD</span>
               </div>
@@ -1364,6 +1383,7 @@ export const ProxiesManager: React.FC = () => {
                     <tr className="border-b border-[#232732] text-slate-400 font-semibold">
                       <th className="pb-3 px-3">Client</th>
                       <th className="pb-3 px-3">Email &amp; WhatsApp</th>
+                      <th className="pb-3 px-3">Password</th>
                       <th className="pb-3 px-3">Wallet Balance</th>
                       <th className="pb-3 px-3">Status</th>
                       <th className="pb-3 px-3">Registered</th>
@@ -1377,6 +1397,35 @@ export const ProxiesManager: React.FC = () => {
                         <td className="py-3 px-3 text-slate-300">
                           <div>{c.email}</div>
                           {c.whatsapp && <div className="text-[10px] text-slate-500">{c.whatsapp}</div>}
+                        </td>
+                        <td className="py-3 px-3 font-mono text-slate-200">
+                          <div className="inline-flex items-center gap-1.5">
+                            <span>{revealedPasswords[c.id] ? (c.password || '—') : '••••••••'}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRevealedPasswords((prev) => ({ ...prev, [c.id]: !prev[c.id] }))
+                              }
+                              className="p-1 text-slate-500 hover:text-white"
+                              title="Show/Hide Password"
+                            >
+                              {revealedPasswords[c.id] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                            </button>
+                            {c.password && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  navigator.clipboard.writeText(c.password);
+                                  setCopiedKey(`pwd_${c.id}`);
+                                  setTimeout(() => setCopiedKey(null), 1800);
+                                }}
+                                className="p-1 text-slate-500 hover:text-[#c4f042]"
+                                title="Copy Password"
+                              >
+                                {copiedKey === `pwd_${c.id}` ? <Check className="w-3.5 h-3.5 text-[#c4f042]" /> : <Copy className="w-3.5 h-3.5" />}
+                              </button>
+                            )}
+                          </div>
                         </td>
                         <td className="py-3 px-3 font-mono font-bold text-emerald-400 text-sm">
                           ${Number(c.walletBalance || 0).toFixed(2)} USD

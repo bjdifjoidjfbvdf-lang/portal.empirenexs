@@ -68,10 +68,14 @@ const COUNTRIES = [
 export default function ProxyStorePage() {
   // Auth state
   const [client, setClient] = useState<ClientUser | null>(null);
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authMode, setAuthMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '', whatsapp: '' });
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [authSuccessMsg, setAuthSuccessMsg] = useState('');
+  const [forgotStep, setForgotStep] = useState<'email' | 'otp'>('email');
+  const [forgotOtp, setForgotOtp] = useState('');
+  const [forgotNewPassword, setForgotNewPassword] = useState('');
   const authCardRef = useRef<HTMLDivElement | null>(null);
 
   // Store state
@@ -124,7 +128,7 @@ export default function ProxyStorePage() {
       try {
         const parsed = JSON.parse(saved);
         setClient(parsed);
-        refreshClient(parsed.id);
+        refreshClient(parsed.id, parsed.email);
       } catch (e) {
         console.error(e);
       }
@@ -171,12 +175,12 @@ export default function ProxyStorePage() {
     }
   };
 
-  const refreshClient = async (clientId: string) => {
+  const refreshClient = async (clientId: string, clientEmail?: string) => {
     try {
       const res = await fetch('/api/client-auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'me', clientId }),
+        body: JSON.stringify({ action: 'me', clientId, clientEmail }),
       });
       const data = await res.json();
       if (data.success && data.client) {
@@ -296,6 +300,7 @@ export default function ProxyStorePage() {
         body: JSON.stringify({
           action: 'buy',
           clientId: client.id,
+          clientEmail: client.email,
           country: selectedCountry,
           periodDays: selectedPeriod,
           type: selectedProtocol,
@@ -347,6 +352,7 @@ export default function ProxyStorePage() {
         body: JSON.stringify({
           action: 'renew',
           clientId: client.id,
+          clientEmail: client.email,
           proxyId: renewTarget.id,
           periodDays: renewPeriod,
         }),
@@ -456,7 +462,7 @@ export default function ProxyStorePage() {
     URL.revokeObjectURL(url);
   };
 
-  const currentRatePkr = paymentAccounts.usdToPkrRate || 280;
+  const currentRatePkr = paymentAccounts.usdToPkrRate || 295;
   const calculatedPkr = Math.round((Number(depositAmountUsd) || 0) * currentRatePkr);
   const activeProxiesCount = proxies.filter(
     (p) => p.status !== 'EXPIRED' && new Date(p.expiresAt).getTime() >= Date.now()
@@ -649,16 +655,20 @@ export default function ProxyStorePage() {
                 <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-5">
                   <div>
                     <h2 className="text-lg font-extrabold text-white">
-                      {authMode === 'login' ? 'Client Sign In' : 'Create Account'}
+                      {authMode === 'login' ? 'Client Sign In' : authMode === 'register' ? 'Create Account' : 'Reset Password'}
                     </h2>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      {authMode === 'login' ? 'Access your prepaid wallet & proxies' : 'Start with Easypaisa, JazzCash or USDT'}
+                      {authMode === 'login'
+                        ? 'Access your prepaid wallet & proxies'
+                        : authMode === 'register'
+                        ? 'Start with Easypaisa, JazzCash or USDT'
+                        : 'Verify your Gmail via OTP to set a new password'}
                     </p>
                   </div>
                   <div className="flex bg-slate-950 border border-slate-800 p-1 rounded-xl">
                     <button
                       type="button"
-                      onClick={() => { setAuthMode('login'); setAuthError(''); }}
+                      onClick={() => { setAuthMode('login'); setAuthError(''); setAuthSuccessMsg(''); }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                         authMode === 'login' ? 'bg-[#c4f042] text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
                       }`}
@@ -667,7 +677,7 @@ export default function ProxyStorePage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => { setAuthMode('register'); setAuthError(''); }}
+                      onClick={() => { setAuthMode('register'); setAuthError(''); setAuthSuccessMsg(''); }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                         authMode === 'register' ? 'bg-[#c4f042] text-slate-950 shadow-sm' : 'text-slate-400 hover:text-white'
                       }`}
@@ -677,6 +687,13 @@ export default function ProxyStorePage() {
                   </div>
                 </div>
 
+                {authSuccessMsg && (
+                  <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>{authSuccessMsg}</span>
+                  </div>
+                )}
+
                 {authError && (
                   <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -684,6 +701,130 @@ export default function ProxyStorePage() {
                   </div>
                 )}
 
+                {authMode === 'forgot' ? (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setAuthLoading(true);
+                      setAuthError('');
+                      setAuthSuccessMsg('');
+                      try {
+                        if (forgotStep === 'email') {
+                          const res = await fetch('/api/client-auth', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ action: 'sendForgotOtp', email: authForm.email }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data.success) {
+                            setAuthError(data.error || 'Could not send OTP.');
+                            return;
+                          }
+                          setAuthSuccessMsg(
+                            data.otp
+                              ? `${data.message} (Code: ${data.otp})`
+                              : data.message || '6-digit OTP sent to your Gmail!'
+                          );
+                          setForgotStep('otp');
+                        } else {
+                          const res = await fetch('/api/client-auth', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              action: 'resetPassword',
+                              email: authForm.email,
+                              otp: forgotOtp,
+                              newPassword: forgotNewPassword,
+                            }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data.success) {
+                            setAuthError(data.error || 'Failed to reset password.');
+                            return;
+                          }
+                          setAuthSuccessMsg(data.message || 'Password updated! Please sign in.');
+                          setAuthMode('login');
+                          setForgotStep('email');
+                          setForgotOtp('');
+                          setForgotNewPassword('');
+                        }
+                      } catch (err: any) {
+                        setAuthError(err.message || 'Connection error');
+                      } finally {
+                        setAuthLoading(false);
+                      }
+                    }}
+                    className="space-y-3.5"
+                  >
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1">Registered Email Address</label>
+                      <div className="relative">
+                        <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                        <input
+                          type="email"
+                          required
+                          disabled={forgotStep === 'otp'}
+                          value={authForm.email}
+                          onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                          placeholder="you@example.com"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition disabled:opacity-60"
+                        />
+                      </div>
+                    </div>
+
+                    {forgotStep === 'otp' && (
+                      <>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">6-Digit OTP Code</label>
+                          <input
+                            type="text"
+                            required
+                            value={forgotOtp}
+                            onChange={(e) => setForgotOtp(e.target.value)}
+                            placeholder="Enter 6-digit OTP"
+                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-[#c4f042] transition"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">New Password</label>
+                          <div className="relative">
+                            <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                            <input
+                              type="password"
+                              required
+                              value={forgotNewPassword}
+                              onChange={(e) => setForgotNewPassword(e.target.value)}
+                              placeholder="Enter new password"
+                              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#c4f042] transition"
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full py-3 bg-[#c4f042] hover:bg-[#d2f763] disabled:opacity-50 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-lg shadow-[#c4f042]/15 flex items-center justify-center gap-2"
+                    >
+                      {authLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
+                      <span>{forgotStep === 'email' ? 'Send OTP to Gmail' : 'Verify & Update Password'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthMode('login');
+                        setForgotStep('email');
+                        setAuthError('');
+                        setAuthSuccessMsg('');
+                      }}
+                      className="w-full text-center text-xs text-slate-400 hover:text-white pt-1"
+                    >
+                      ← Back to Login
+                    </button>
+                  </form>
+                ) : (
                 <form onSubmit={handleAuth} className="space-y-3.5">
                   {authMode === 'register' && (
                     <div>
@@ -756,7 +897,25 @@ export default function ProxyStorePage() {
                     {authLoading && <RefreshCw className="w-4 h-4 animate-spin" />}
                     <span>{authMode === 'login' ? 'Sign In to Dashboard' : 'Create Account & Top Up'}</span>
                   </button>
+
+                  {authMode === 'login' && (
+                    <div className="text-right pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAuthMode('forgot');
+                          setForgotStep('email');
+                          setAuthError('');
+                          setAuthSuccessMsg('');
+                        }}
+                        className="text-xs font-semibold text-[#c4f042] hover:underline"
+                      >
+                        Forgot Password?
+                      </button>
+                    </div>
+                  )}
                 </form>
+                )}
 
                 <div className="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
                   <span className="flex items-center gap-1.5">

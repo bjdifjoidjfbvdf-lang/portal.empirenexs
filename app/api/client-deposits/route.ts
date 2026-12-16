@@ -10,11 +10,11 @@ export async function GET(req: NextRequest) {
     const clientId = searchParams.get('clientId');
     const all = searchParams.get('all') === 'true';
 
-    const db = await getCloudDatabase();
+    const db = await getCloudDatabase(true);
     const deposits = db.depositRequests || [];
     
     // Ensure clean payment accounts with user's updated phone and title
-    const rawAccounts = db.settings?.paymentAccounts || {};
+    const rawAccounts: Partial<PaymentAccountsConfig> = db.settings?.paymentAccounts || {};
     // Delete any old SadaPay entries
     delete (rawAccounts as any).sadapayTitle;
     delete (rawAccounts as any).sadapayNumber;
@@ -27,6 +27,7 @@ export async function GET(req: NextRequest) {
       easypaisaNumber: '03095055785',
       jazzcashTitle: 'Muhammad Waqas',
       jazzcashNumber: '03095055785',
+      usdToPkrRate: rawAccounts.usdToPkrRate && rawAccounts.usdToPkrRate !== 280 ? rawAccounts.usdToPkrRate : 295,
     };
 
     if (all) {
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
         success: true,
         deposits: deposits.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
         paymentAccounts,
-        clients: (db.proxyClients || []).map(({ password, ...rest }) => rest),
+        clients: db.proxyClients || [],
       });
     }
 
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { action } = body;
-    const db = await getCloudDatabase();
+    const db = await getCloudDatabase(true);
     const deposits = db.depositRequests || [];
     const clients = db.proxyClients || [];
 
