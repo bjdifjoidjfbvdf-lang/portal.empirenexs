@@ -11255,7 +11255,7 @@
       "email": "wordswappro12@gmail.com",
       "password": "august*1987",
       "whatsapp": "03299229168",
-      "walletBalance": 5,
+      "walletBalance": 4,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T09:10:49.200Z"
     },
@@ -11547,6 +11547,24 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1797410115353_0_p8zv",
+      "clientId": "client_1796548249200_uqn8i",
+      "clientName": "Abdullah Farooq",
+      "clientEmail": "wordswappro12@gmail.com",
+      "proxy6Id": "43395383",
+      "ip": "192.241.84.189",
+      "port": 8000,
+      "user": "eUh4FR",
+      "pass": "RXw4Cc",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-16T08:35:15.353Z",
+      "expiresAt": "2026-12-30 11:35:15"
+    },
+    {
       "id": "cp_1797394394455_0_fvtf",
       "clientId": "client_1797353643089_8vppq",
       "clientName": "Usman Ali",
@@ -11785,5 +11803,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T04:13:14.625Z"
+  "updatedAt": "2026-12-16T08:35:15.532Z"
 }
