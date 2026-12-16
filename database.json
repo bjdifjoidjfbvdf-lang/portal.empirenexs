@@ -11453,7 +11453,7 @@
       "email": "azmatshakir0@gmail.com",
       "password": "azmatt786hh",
       "whatsapp": "03416632084",
-      "walletBalance": 0.5,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T18:07:35.697Z"
     },
@@ -11624,6 +11624,24 @@
     }
   ],
   "clientProxies": [
+    {
+      "id": "cp_1797431615892_0_eyrf",
+      "clientId": "client_1797358055697_rzmxe",
+      "clientName": "Azmat Ullah",
+      "clientEmail": "azmatshakir0@gmail.com",
+      "proxy6Id": "43400386",
+      "ip": "45.147.102.96",
+      "port": 8000,
+      "user": "MtvgJo",
+      "pass": "gfZ5tr",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 7,
+      "costUsd": 0.5,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-16T14:33:35.892Z",
+      "expiresAt": "2026-12-23 17:33:35"
+    },
     {
       "id": "cp_1797410115353_0_p8zv",
       "clientId": "client_1796548249200_uqn8i",
@@ -11881,5 +11899,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T14:08:53.360Z"
+  "updatedAt": "2026-12-16T14:33:36.075Z"
 }
