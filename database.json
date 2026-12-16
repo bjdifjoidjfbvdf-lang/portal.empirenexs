@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1291659885",
+      "userId": "user-1792329257506",
+      "userName": "Muhammad Ahmad",
+      "userEmail": "ahmaddnb00@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Mensajes del Cielo",
+      "channelUrl": "https://youtube.com/@mensajesdelcielo-w5j?si=oddqFs3Dgn0__SJ1",
+      "phoneNumber": "+6285973806533",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-16 13:42:59",
+      "expiresAt": 1797428879596
+    },
+    {
       "id": "1291600863",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -11830,5 +11847,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T13:27:57.287Z"
+  "updatedAt": "2026-12-16T13:43:00.520Z"
 }
