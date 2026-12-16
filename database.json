@@ -8420,6 +8420,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1291766148",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "Алхимия Сознания",
+      "channelUrl": "https://www.youtube.com/channel/UC9kqgptcel7I2a1Ph1_jFUg",
+      "phoneNumber": "+6285137425895",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-16 14:08:02",
+      "expiresAt": 1797430382987
+    },
+    {
       "id": "1291691458",
       "userId": "user-1792148780308",
       "userName": "Abdul Ahad",
@@ -11864,5 +11881,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-16T13:50:50.757Z"
+  "updatedAt": "2026-12-16T14:08:04.181Z"
 }
