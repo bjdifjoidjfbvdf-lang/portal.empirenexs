@@ -8598,6 +8598,32 @@
       "timestamp": "05:36 PM",
       "createdAt": "2026-12-17T12:36:02.108Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797511015031",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/@M%C3%A1sAll%C3%A1delAmor-\nChannel Gmail: uk40008811@gmail.com",
+      "timestamp": "05:36 PM",
+      "createdAt": "2026-12-17T12:36:55.030Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797511015038",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⚠️ **Duplicate Channel Blocked:** Channel \"M\" (https://www.youtube.com/@M%C3%A1sAll%C3%A1delAmor- • uk40008811@gmail.com) has already received a verified phone number (+6289681881426 - Status: 958294). Multiple numbers for the same channel are strictly prohibited.",
+      "timestamp": "05:36 PM",
+      "createdAt": "2026-12-17T12:36:55.038Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -12099,5 +12125,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-17T12:36:04.560Z"
+  "updatedAt": "2026-12-17T12:36:57.433Z"
 }
