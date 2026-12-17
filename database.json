@@ -8468,6 +8468,32 @@
       "timestamp": "05:26 PM",
       "createdAt": "2026-12-17T12:26:17.848Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797510460136",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: https://youtube.com/@masalladelamor-e7z?si=tT4HJ4Kwz2MMidCm\nChannel Gmail: uk4000881@gmail.com",
+      "timestamp": "05:27 PM",
+      "createdAt": "2026-12-17T12:27:40.135Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797510460866",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** Hero-SMS API Key is invalid. Please copy the correct API Key from hero-sms.com and update Settings.",
+      "timestamp": "05:27 PM",
+      "createdAt": "2026-12-17T12:27:40.866Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -11969,5 +11995,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-17T12:26:59.116Z"
+  "updatedAt": "2026-12-17T12:27:43.405Z"
 }
