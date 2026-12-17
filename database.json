@@ -8650,6 +8650,32 @@
       "timestamp": "05:37 PM",
       "createdAt": "2026-12-17T12:37:01.591Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797511048950",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@MásAlládelAmor-e7z\nChannel Gmail: uk4000881211@gmail.com",
+      "timestamp": "05:37 PM",
+      "createdAt": "2026-12-17T12:37:28.949Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797511048958",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⚠️ **Duplicate Channel Blocked:** Channel \"M\" (www.youtube.com/@MásAlládelAmor-e7z • uk4000881211@gmail.com) has already received a verified phone number (+6289681881426 - Status: 958294). Multiple numbers for the same channel are strictly prohibited.",
+      "timestamp": "05:37 PM",
+      "createdAt": "2026-12-17T12:37:28.958Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -12151,5 +12177,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-17T12:37:03.893Z"
+  "updatedAt": "2026-12-17T12:37:31.555Z"
 }
