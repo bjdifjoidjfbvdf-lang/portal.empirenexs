@@ -11694,7 +11694,7 @@
       "email": "syedusamacontact@gmail.com",
       "password": "Usama@1234",
       "whatsapp": "03112550523",
-      "walletBalance": 4,
+      "walletBalance": 3.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:25:12.379Z"
     },
@@ -12291,7 +12291,8 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:36:40.709Z",
-      "expiresAt": "2026-12-18 13:36:40"
+      "expiresAt": "2026-12-25T13:36:40.000Z",
+      "lastRenewedAt": "2026-12-18T07:19:08.320Z"
     },
     {
       "id": "cp_1796225255069_0_w6ol",
@@ -12317,5 +12318,5 @@
     "proxyBalance": 5.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-18T04:26:36.333Z"
+  "updatedAt": "2026-12-18T07:19:08.456Z"
 }
