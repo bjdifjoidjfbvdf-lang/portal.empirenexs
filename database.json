@@ -8806,6 +8806,32 @@
       "timestamp": "08:43 PM",
       "createdAt": "2026-12-19T15:43:44.141Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797695049475",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/@LatidosdeAmor-e9z\nChannel Gmail: g4253034@gmail.com",
+      "timestamp": "08:44 PM",
+      "createdAt": "2026-12-19T15:44:09.475Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797695050516",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** Hero-SMS API Key is invalid. Please copy the correct API Key from hero-sms.com and update Settings.",
+      "timestamp": "08:44 PM",
+      "createdAt": "2026-12-19T15:44:10.516Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -12476,5 +12502,5 @@
     "proxyBalance": 0.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-19T15:43:45.092Z"
+  "updatedAt": "2026-12-19T15:44:11.660Z"
 }
