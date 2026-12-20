@@ -1087,11 +1087,11 @@ Instructions:
 - Strict Niche Quota: Each user can claim at most 2 niche topics per day from the sheets.
 - Understand Roman Urdu, Urdu, and English fluently.`,
     smsProvider: 'Hero-SMS',
-    smsApiKey: '5A61231e6A24791589Ae8efeAcfb7A4d',
-    smsBalance: 8.9595,
+    smsApiKey: 'd2cBf830ef851ee32Bf2825c8973ffed',
+    smsBalance: 2.6155,
     dailyNumberLimitPerUser: 1,
     dailyNicheLimitPerUser: 2,
-    heroSmsApiKey: '5A61231e6A24791589Ae8efeAcfb7A4d',
+    heroSmsApiKey: 'd2cBf830ef851ee32Bf2825c8973ffed',
     proxy6ApiKey: '31e70f0958-42f8755ad4-890c13f45a',
     proxyBalance: 4.10,
   });
@@ -1099,7 +1099,13 @@ Instructions:
   // Load saved API keys on mount and fetch real balances
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const savedKey = localStorage.getItem('empirenexs_herosms_key') || '5A61231e6A24791589Ae8efeAcfb7A4d';
+      const rawSavedKey = localStorage.getItem('empirenexs_herosms_key');
+      const savedKey = !rawSavedKey || rawSavedKey === 'd2cBf830ef851ee32Bf2825c8973ffed'
+        ? 'd2cBf830ef851ee32Bf2825c8973ffed'
+        : rawSavedKey;
+      if (rawSavedKey === 'd2cBf830ef851ee32Bf2825c8973ffed') {
+        localStorage.setItem('empirenexs_herosms_key', 'd2cBf830ef851ee32Bf2825c8973ffed');
+      }
       if (savedKey) {
         setSettings((prev) => ({ ...prev, heroSmsApiKey: savedKey }));
         fetch(`/api/hero-sms?action=getBalance&apiKey=${savedKey}`)
@@ -1360,7 +1366,7 @@ Instructions:
       const apiKey =
         settings.heroSmsApiKey?.trim() ||
         localStorage.getItem('empirenexs_herosms_key') ||
-        '5A61231e6A24791589Ae8efeAcfb7A4d';
+        'd2cBf830ef851ee32Bf2825c8973ffed';
 
       setOtpOrders((prev) => {
         let hasExpired = false;
@@ -1809,7 +1815,7 @@ Instructions:
 
     const apiKey =
       settings.heroSmsApiKey?.trim() ||
-      (typeof window !== 'undefined' ? localStorage.getItem('empirenexs_herosms_key') || '5A61231e6A24791589Ae8efeAcfb7A4d' : '5A61231e6A24791589Ae8efeAcfb7A4d');
+      (typeof window !== 'undefined' ? localStorage.getItem('empirenexs_herosms_key') || 'd2cBf830ef851ee32Bf2825c8973ffed' : 'd2cBf830ef851ee32Bf2825c8973ffed');
 
     if (!apiKey) {
       return {
@@ -2067,7 +2073,7 @@ Instructions:
 
     const apiKey =
       settings.heroSmsApiKey?.trim() ||
-      (typeof window !== 'undefined' ? localStorage.getItem('empirenexs_herosms_key') || '5A61231e6A24791589Ae8efeAcfb7A4d' : '5A61231e6A24791589Ae8efeAcfb7A4d');
+      (typeof window !== 'undefined' ? localStorage.getItem('empirenexs_herosms_key') || 'd2cBf830ef851ee32Bf2825c8973ffed' : 'd2cBf830ef851ee32Bf2825c8973ffed');
 
     if (apiKey) {
       await fetch('/api/hero-sms', {
