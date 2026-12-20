@@ -8970,7 +8970,7 @@
       "provider": "Hero-SMS",
       "country": "Indonesia (+62)",
       "otpCode": null,
-      "status": "PENDING_OTP",
+      "status": "CANCELLED",
       "cost": "$0.026",
       "createdAt": "2026-12-20 07:58:16",
       "expiresAt": 1797753796919
@@ -12657,5 +12657,5 @@
     "proxyBalance": 0.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T07:59:51.575Z"
+  "updatedAt": "2026-12-20T08:04:14.209Z"
 }
