@@ -8962,6 +8962,32 @@
       "timestamp": "07:35 PM",
       "createdAt": "2026-12-20T14:35:20.092Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1797777352386",
+      "userId": "user-1792419178041",
+      "userName": "Maha Ch",
+      "userEmail": "mahachudary31@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/@LatidosdeAmor-e9z\nChannel Gmail: g4253034@gmail.com",
+      "timestamp": "07:35 PM",
+      "createdAt": "2026-12-20T14:35:52.385Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1797777353171",
+      "userId": "user-1792419178041",
+      "userName": "Maha Ch",
+      "userEmail": "mahachudary31@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** https://www.youtube.com/@LatidosdeAmor-e9z\n- **Channel Gmail:** g4253034@gmail.com\n- **Phone (Indonesia):** `+6285770319372`\n- **Purchased By:** Maha Ch\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "07:35 PM",
+      "createdAt": "2026-12-20T14:35:53.171Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -12431,5 +12457,5 @@
     "proxyBalance": 7.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T14:35:51.643Z"
+  "updatedAt": "2026-12-20T14:35:53.381Z"
 }
