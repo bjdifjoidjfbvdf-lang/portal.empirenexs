@@ -11178,12 +11178,13 @@
       "version": "ipv4",
       "assignedChannelName": "El Latido Secreto",
       "assignedChannelUrl": "",
-      "costUsd": 2,
-      "periodDays": 28,
-      "renewCount": 0,
-      "status": "EXPIRED",
+      "costUsd": 3,
+      "periodDays": 14,
+      "renewCount": 1,
+      "status": "ACTIVE",
       "createdAt": "2026-11-22T05:32:05.762Z",
-      "expiresAt": "2026-12-20T05:32:05.000Z"
+      "expiresAt": "2027-01-03T15:18:36.000Z",
+      "lastRenewedAt": "2026-12-20T12:18:37.965Z"
     },
     {
       "id": "px-1795266167290",
@@ -11349,6 +11350,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1797769117965-899",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PROXY_RENEWAL",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Renewal (14 Days - $1.00) • El Latido Secreto",
+      "channelName": "El Latido Secreto",
+      "proxyId": "px-1795325525762",
+      "proxyIp": "168.181.52.245",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-20T12:18:37.965Z"
+    },
     {
       "id": "tx-1797332846680-282",
       "userId": "user-1792246485379",
@@ -12368,5 +12387,5 @@
     "proxyBalance": 7.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T12:09:33.545Z"
+  "updatedAt": "2026-12-20T12:18:38.125Z"
 }
