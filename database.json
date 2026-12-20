@@ -12088,7 +12088,7 @@
       "email": "naveedtiktok001@gmail.com",
       "password": "khan@3333",
       "whatsapp": "03323044281",
-      "walletBalance": 1.7,
+      "walletBalance": 0.7,
       "status": "ACTIVE",
       "createdAt": "2026-12-09T08:17:05.391Z"
     },
@@ -12344,6 +12344,24 @@
     }
   ],
   "clientProxies": [
+    {
+      "id": "cp_1797765088174_0_zn5o",
+      "clientId": "client_1796804225391_elary",
+      "clientName": "Naveed khan",
+      "clientEmail": "naveedtiktok001@gmail.com",
+      "proxy6Id": "43464658",
+      "ip": "177.234.136.75",
+      "port": 8000,
+      "user": "FsS0VN",
+      "pass": "vcFFSB",
+      "type": "auto",
+      "country": "GB",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-20T11:11:28.174Z",
+      "expiresAt": "2027-01-03 14:11:28"
+    },
     {
       "id": "cp_1797761170977_0_hhei",
       "clientId": "client_1796548249200_uqn8i",
@@ -12695,5 +12713,5 @@
     "proxyBalance": 0.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T10:15:24.509Z"
+  "updatedAt": "2026-12-20T11:11:28.370Z"
 }
