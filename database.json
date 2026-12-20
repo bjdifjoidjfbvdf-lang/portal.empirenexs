@@ -9092,6 +9092,32 @@
       "timestamp": "07:40 PM",
       "createdAt": "2026-12-20T14:40:52.014Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1797777738665",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "user",
+      "text": "Give me a Tech niche topic",
+      "timestamp": "07:42 PM",
+      "createdAt": "2026-12-20T14:42:18.665Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1797777738682",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "rahim-yar-khan",
+      "sender": "assistant",
+      "text": "⚠️ **Duplicate Channel Blocked:** Channel \"SuspirosdelAlma-r7x\" (https://www.youtube.com/@SuspirosdelAlma-r7x • boltonembers916@gmail.com) has already received a verified phone number (+6289654773393 - Status: 969892). Multiple numbers for the same channel are strictly prohibited.",
+      "timestamp": "07:42 PM",
+      "createdAt": "2026-12-20T14:42:18.665Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -12579,5 +12605,5 @@
     "proxyBalance": 7.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T14:42:03.513Z"
+  "updatedAt": "2026-12-20T14:42:17.280Z"
 }
