@@ -12028,7 +12028,7 @@
       "email": "wordswappro12@gmail.com",
       "password": "august*1987",
       "whatsapp": "03299229168",
-      "walletBalance": 0.5,
+      "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T09:10:49.200Z"
     },
@@ -12415,7 +12415,8 @@
       "costUsd": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-18T04:26:36.196Z",
-      "expiresAt": "2026-12-25 07:26:36"
+      "expiresAt": "2027-01-01T07:26:36.000Z",
+      "lastRenewedAt": "2026-12-20T10:08:09.357Z"
     },
     {
       "id": "cp_1797431615892_0_eyrf",
@@ -12694,5 +12695,5 @@
     "proxyBalance": 0.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T10:06:11.130Z"
+  "updatedAt": "2026-12-20T10:08:09.497Z"
 }
