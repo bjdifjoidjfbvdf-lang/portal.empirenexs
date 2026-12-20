@@ -8966,6 +8966,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1311150120",
+      "userId": "user-1792419178041",
+      "userName": "Maha Ch",
+      "userEmail": "mahachudary31@gmail.com",
+      "branchId": "rahim-yar-khan",
+      "channelName": "LatidosdeAmor-e9z",
+      "channelUrl": "https://www.youtube.com/@LatidosdeAmor-e9z",
+      "channelGmail": "g4253034@gmail.com",
+      "phoneNumber": "+6285770319372",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-20 14:35:53",
+      "expiresAt": 1797777653171
+    },
+    {
       "id": "1310537199",
       "userId": "user-1792143539742",
       "userName": "Atif M Altaf",
@@ -12413,5 +12431,5 @@
     "proxyBalance": 7.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T14:35:18.765Z"
+  "updatedAt": "2026-12-20T14:35:51.643Z"
 }
