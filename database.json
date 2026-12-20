@@ -9096,6 +9096,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1311172185",
+      "userId": "user-1794329648927",
+      "userName": "Hareem",
+      "userEmail": "hareemathar04@gmail.com",
+      "branchId": "rahim-yar-khan",
+      "channelName": "SuspirosdelAlma-r7x",
+      "channelUrl": "https://www.youtube.com/@SuspirosdelAlma-r7x",
+      "channelGmail": "boltonembers916@gmail.com",
+      "phoneNumber": "+6289654773393",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-20 14:40:52",
+      "expiresAt": 1797777952013
+    },
+    {
       "id": "1311150120",
       "userId": "user-1792419178041",
       "userName": "Maha Ch",
@@ -12561,5 +12579,5 @@
     "proxyBalance": 7.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-20T14:40:50.520Z"
+  "updatedAt": "2026-12-20T14:40:52.459Z"
 }
