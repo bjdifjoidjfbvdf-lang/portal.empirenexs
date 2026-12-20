@@ -12061,6 +12061,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1797752976092_xl8y",
+      "clientId": "client_1796548249200_uqn8i",
+      "clientName": "Abdullah Farooq",
+      "clientEmail": "wordswappro12@gmail.com",
+      "clientWhatsapp": "03299229168",
+      "amountUsd": 2,
+      "amountPkr": 590,
+      "method": "EASYPAISA",
+      "transactionId": "abdullah farooq",
+      "screenshotUrl": "",
+      "notes": "dsasd",
+      "status": "PENDING",
+      "createdAt": "2026-12-20T07:49:36.092Z"
+    },
+    {
       "id": "dep_1797353826619_z58w",
       "clientId": "client_1797353643089_8vppq",
       "clientName": "Usman Ali",
@@ -12528,5 +12543,5 @@
     "proxyBalance": 0.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-19T15:44:51.216Z"
+  "updatedAt": "2026-12-20T07:49:36.278Z"
 }
