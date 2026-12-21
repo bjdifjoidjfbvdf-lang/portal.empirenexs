@@ -12072,7 +12072,7 @@
       "email": "hasumalik114@gmail.com",
       "password": "Hassan@123",
       "whatsapp": "03000068365",
-      "walletBalance": 0,
+      "walletBalance": 5,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T10:28:45.274Z"
     },
@@ -12769,5 +12769,5 @@
     "proxyBalance": 3.78,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-21T22:25:24.993Z"
+  "updatedAt": "2026-12-21T22:26:30.570Z"
 }
