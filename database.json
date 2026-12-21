@@ -12434,7 +12434,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-20T11:11:28.174Z",
-      "expiresAt": "2027-01-03 14:11:28"
+      "expiresAt": "2027-01-03T11:11:28.000Z"
     },
     {
       "id": "cp_1797761170977_0_hhei",
@@ -12452,7 +12452,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-20T10:06:10.977Z",
-      "expiresAt": "2027-01-03 13:06:10"
+      "expiresAt": "2027-01-03T10:06:10.000Z"
     },
     {
       "id": "cp_1797761170977_1_8772",
@@ -12470,7 +12470,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-20T10:06:10.977Z",
-      "expiresAt": "2027-01-03 13:06:10"
+      "expiresAt": "2027-01-03T10:06:10.000Z"
     },
     {
       "id": "cp_1797567996196_0_oib4",
@@ -12488,7 +12488,7 @@
       "costUsd": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-18T04:26:36.196Z",
-      "expiresAt": "2027-01-01T07:26:36.000Z",
+      "expiresAt": "2027-01-01T04:26:36.000Z",
       "lastRenewedAt": "2026-12-20T10:05:42.780Z"
     },
     {
@@ -12507,7 +12507,7 @@
       "costUsd": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-18T04:26:36.196Z",
-      "expiresAt": "2027-01-01T07:26:36.000Z",
+      "expiresAt": "2027-01-01T04:26:36.000Z",
       "lastRenewedAt": "2026-12-20T10:08:09.357Z"
     },
     {
@@ -12526,7 +12526,7 @@
       "costUsd": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-16T14:33:35.892Z",
-      "expiresAt": "2026-12-23 17:33:35"
+      "expiresAt": "2026-12-23T14:33:35.000Z"
     },
     {
       "id": "cp_1797410115353_0_p8zv",
@@ -12544,7 +12544,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-16T08:35:15.353Z",
-      "expiresAt": "2026-12-30 11:35:15"
+      "expiresAt": "2026-12-30T08:35:15.000Z"
     },
     {
       "id": "cp_1797394394455_0_fvtf",
@@ -12562,7 +12562,7 @@
       "costUsd": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-16T04:13:14.454Z",
-      "expiresAt": "2027-01-13 07:13:14"
+      "expiresAt": "2027-01-13T04:13:14.000Z"
     },
     {
       "id": "cp_1797394394455_1_nwdm",
@@ -12580,43 +12580,7 @@
       "costUsd": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-16T04:13:14.454Z",
-      "expiresAt": "2027-01-13 07:13:14"
-    },
-    {
-      "id": "cp_1796997892998_0_cbub",
-      "clientId": "client_1796572616330_emqad",
-      "clientName": "Tulaib Usman",
-      "clientEmail": "vwork9838@gmail.com",
-      "proxy6Id": "43314732",
-      "ip": "161.0.6.198",
-      "port": 8000,
-      "user": "jd2ash",
-      "pass": "Fkz6n2",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 7,
-      "costUsd": 0.5,
-      "status": "ACTIVE",
-      "createdAt": "2026-12-11T14:04:52.998Z",
-      "expiresAt": "2026-12-18 17:04:52"
-    },
-    {
-      "id": "cp_1796997892998_1_zd86",
-      "clientId": "client_1796572616330_emqad",
-      "clientName": "Tulaib Usman",
-      "clientEmail": "vwork9838@gmail.com",
-      "proxy6Id": "43314733",
-      "ip": "147.45.202.167",
-      "port": 8000,
-      "user": "jd2ash",
-      "pass": "Fkz6n2",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 7,
-      "costUsd": 0.5,
-      "status": "ACTIVE",
-      "createdAt": "2026-12-11T14:04:52.998Z",
-      "expiresAt": "2026-12-18 17:04:52"
+      "expiresAt": "2027-01-13T04:13:14.000Z"
     },
     {
       "id": "cp_1796929299506_0_wdrs",
@@ -12634,7 +12598,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-10T19:01:39.505Z",
-      "expiresAt": "2026-12-24 22:01:39"
+      "expiresAt": "2026-12-24T19:01:39.000Z"
     },
     {
       "id": "cp_1796929299506_1_zxpq",
@@ -12652,7 +12616,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-10T19:01:39.505Z",
-      "expiresAt": "2026-12-24 22:01:39"
+      "expiresAt": "2026-12-24T19:01:39.000Z"
     },
     {
       "id": "cp_1796744034330_0_g5bx",
@@ -12670,7 +12634,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T15:33:54.330Z",
-      "expiresAt": "2026-12-22 18:33:54"
+      "expiresAt": "2026-12-22T15:33:54.000Z"
     },
     {
       "id": "cp_1796743735148_0_hn2b",
@@ -12688,7 +12652,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T15:28:55.148Z",
-      "expiresAt": "2026-12-22 18:28:55"
+      "expiresAt": "2026-12-22T15:28:55.000Z"
     },
     {
       "id": "cp_1796743735148_1_1jtn",
@@ -12706,7 +12670,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T15:28:55.148Z",
-      "expiresAt": "2026-12-22 18:28:55"
+      "expiresAt": "2026-12-22T15:28:55.000Z"
     },
     {
       "id": "cp_1796566293721_0_l3rq",
@@ -12722,9 +12686,9 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-06T14:11:33.721Z",
-      "expiresAt": "2026-12-20 17:11:33"
+      "expiresAt": "2026-12-20T14:11:33.000Z"
     },
     {
       "id": "cp_1796565603889_0_5t8u",
@@ -12740,9 +12704,9 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-06T14:00:03.889Z",
-      "expiresAt": "2026-12-20 17:00:03"
+      "expiresAt": "2026-12-20T14:00:03.000Z"
     },
     {
       "id": "cp_1796380600709_0_4m6i",
@@ -12760,7 +12724,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-04T10:36:40.709Z",
-      "expiresAt": "2026-12-25T13:36:40.000Z",
+      "expiresAt": "2026-12-25T10:36:40.000Z",
       "lastRenewedAt": "2026-12-18T07:19:08.320Z"
     },
     {
@@ -12779,7 +12743,7 @@
       "costUsd": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-02T15:27:35.069Z",
-      "expiresAt": "2026-12-30T18:27:35.000Z",
+      "expiresAt": "2026-12-30T16:05:18.000Z",
       "lastRenewedAt": "2026-12-16T16:05:18.153Z"
     }
   ],
@@ -12787,5 +12751,5 @@
     "proxyBalance": 4.48,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-21T13:48:25.235Z"
+  "updatedAt": "2026-12-21T13:56:02.041Z"
 }
