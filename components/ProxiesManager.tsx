@@ -163,8 +163,12 @@ export const ProxiesManager: React.FC = () => {
     if (filterCountry !== 'all' && proxy.country.toUpperCase() !== filterCountry.toUpperCase()) {
       return false;
     }
-    if (filterStatus !== 'all' && proxy.status !== filterStatus) {
-      return false;
+    if (filterStatus !== 'all') {
+      const effectiveStatus =
+        proxy.status === 'EXPIRED' || new Date(proxy.expiresAt).getTime() <= Date.now()
+          ? 'EXPIRED'
+          : 'ACTIVE';
+      if (effectiveStatus !== filterStatus) return false;
     }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
@@ -309,6 +313,12 @@ export const ProxiesManager: React.FC = () => {
   };
 
   useEffect(() => {
+    if (currentUser?.id) {
+      refreshProxies();
+    }
+  }, [currentUser?.id]);
+
+  useEffect(() => {
     if (isPrivilegedOwner) {
       fetchExternalData();
     }
@@ -430,7 +440,7 @@ export const ProxiesManager: React.FC = () => {
                 type="button"
                 onClick={async () => {
                   setIsSyncing(true);
-                  await refreshProxies();
+                  await refreshProxies(true);
                   setIsSyncing(false);
                 }}
                 disabled={isSyncing}
@@ -806,8 +816,8 @@ export const ProxiesManager: React.FC = () => {
                   ) : (
                     filteredProxies.map((proxy) => {
                       const daysLeft = getDaysRemaining(proxy.expiresAt);
-                      const isExpiring = daysLeft <= 3 && daysLeft > 0;
-                      const isExpired = daysLeft <= 0;
+                      const isExpired = proxy.status === 'EXPIRED' || daysLeft <= 0;
+                      const isExpiring = !isExpired && daysLeft <= 3;
                       const isPassRevealed = !!revealedPasswords[proxy.id];
                       const fullFormat = `${proxy.ip}:${proxy.port}:${proxy.user}:${proxy.pass}`;
 

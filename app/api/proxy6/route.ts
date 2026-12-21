@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { parseProxy6Expiry } from '@/lib/proxy6Sync';
 
 export const dynamic = 'force-dynamic';
 
@@ -136,7 +137,7 @@ export async function POST(req: NextRequest) {
             country: item.country || cleanCountry.toUpperCase(),
             version: 'ipv4',
             costUsd: parseFloat(data.price || '1.40'),
-            expiresAt: item.date_end || new Date(Date.now() + safePeriod * 86400000).toISOString(),
+            expiresAt: parseProxy6Expiry(item, safePeriod),
           },
         });
       }
@@ -177,8 +178,8 @@ export async function POST(req: NextRequest) {
         let newExpiry = new Date(Date.now() + period * 86400000).toISOString();
         if (data.list && typeof data.list === 'object') {
           const firstId = Object.keys(data.list)[0];
-          if (firstId && data.list[firstId]?.date_end) {
-            newExpiry = new Date(data.list[firstId].date_end).toISOString();
+          if (firstId && data.list[firstId]) {
+            newExpiry = parseProxy6Expiry(data.list[firstId], period);
           }
         }
         return NextResponse.json({

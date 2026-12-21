@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ProxyRecord, ProxyLedgerTransaction, UserProxyKhata, PROXY_PERIOD_OPTIONS } from '@/types';
 import { getCloudDatabase, saveCloudDatabase } from '@/lib/cloudDb';
+import {
+  DEFAULT_PROXY6_API_KEY,
+  fetchLiveProxy6State,
+  invalidateProxy6SyncCache,
+  parseProxy6Expiry,
+  reconcileTeamProxies,
+} from '@/lib/proxy6Sync';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,60 +25,40 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const userId = searchParams.get('userId');
     const isWaqas = searchParams.get('isWaqas') === 'true';
+    const forceSync = searchParams.get('forceSync') === 'true';
 
     const db = await getCloudDatabase(true);
     let allProxies = db.proxies || [];
     let allTransactions = db.proxyTransactions || [];
+    let currentSettings = db.settings || {};
 
-    // Auto-sync active proxies from provider if empty or requested
-    const apiKey = (process.env.PROXY6_API_KEY || db.settings?.proxy6ApiKey || '31e70f0958-42f8755ad4-890c13f45a').trim();
-    if (allProxies.length === 0 && apiKey) {
+    // Always reconcile against Proxy6 (keeps expired 24-48h grace-period proxies under the same owner,
+    // and removes only when Proxy6 itself removes them).
+    const apiKey = (process.env.PROXY6_API_KEY || db.settings?.proxy6ApiKey || DEFAULT_PROXY6_API_KEY).trim();
+    if (apiKey) {
       try {
-        const res = await fetch(`https://px6.link/api/${apiKey}/getproxy/`, { cache: 'no-store' });
-        const data = await res.json();
-        if (data.status === 'yes' && data.list) {
-          const imported: ProxyRecord[] = [];
-          Object.keys(data.list).forEach((k) => {
-            const item = data.list[k];
-            if (item.active === '1') {
-              imported.push({
-                id: `px-${item.id}`,
-                proxy6Id: String(item.id),
-                userId: 'user-waqas',
-                userName: 'Waqas Gill',
-                userEmail: 'muhammadwaqasmwg@gmail.com',
-                branchId: 'musafirkhana',
-                ip: item.ip,
-                port: parseInt(item.port, 10),
-                user: item.user,
-                pass: item.pass,
-                type: (item.type || 'http').toLowerCase(),
-                country: (item.country || 'US').toUpperCase(),
-                version: 'ipv4',
-                assignedChannelName: 'HQ Reserved',
-                assignedChannelUrl: '',
-                costUsd: 2.00,
-                periodDays: 28,
-                status: 'ACTIVE',
-                createdAt: item.date ? new Date(item.date).toISOString() : new Date().toISOString(),
-                expiresAt: item.date_end ? new Date(item.date_end).toISOString() : new Date(Date.now() + 28 * 86400000).toISOString(),
-              });
-            }
-          });
-          if (imported.length > 0) {
-            allProxies = imported;
+        const live = await fetchLiveProxy6State(apiKey, forceSync);
+        if (live) {
+          const reconciled = reconcileTeamProxies(db, live);
+          const balanceChanged =
+            reconciled.balance !== undefined &&
+            Number(currentSettings.proxyBalance) !== reconciled.balance;
+
+          if (reconciled.changed || balanceChanged) {
+            allProxies = reconciled.proxies;
+            currentSettings = {
+              ...currentSettings,
+              proxy6ApiKey: apiKey,
+              proxyBalance: reconciled.balance,
+            };
             await saveCloudDatabase({
-              proxies: imported,
-              settings: {
-                ...(db.settings || {}),
-                proxy6ApiKey: apiKey,
-                proxyBalance: parseFloat(data.balance || '4.10'),
-              },
+              proxies: allProxies,
+              settings: currentSettings,
             });
           }
         }
       } catch (e) {
-        console.warn('Initial proxy sync notice:', e);
+        console.warn('Proxy6 reconciliation notice:', e);
       }
     }
 
@@ -125,7 +112,7 @@ export async function GET(req: NextRequest) {
       khatas: visibleKhatas,
       totalCount: allProxies.length,
       userCount: visibleProxies.length,
-      settings: db.settings || {},
+      settings: currentSettings,
     });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -270,6 +257,7 @@ export async function POST(req: NextRequest) {
           proxyBalance: proxy6Data.balance !== undefined ? proxy6Data.balance : db.settings?.proxyBalance,
         },
       });
+      invalidateProxy6SyncCache(apiKey || db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY);
 
       return NextResponse.json({
         success: true,
@@ -386,6 +374,7 @@ export async function POST(req: NextRequest) {
           proxyBalance: prolongData.balance !== undefined ? prolongData.balance : db.settings?.proxyBalance,
         },
       });
+      invalidateProxy6SyncCache(apiKey || db.settings?.proxy6ApiKey || process.env.PROXY6_API_KEY);
 
       return NextResponse.json({
         success: true,

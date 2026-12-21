@@ -141,7 +141,7 @@ interface AppContextType {
   proxies: ProxyRecord[];
   proxyTransactions: ProxyLedgerTransaction[];
   userKhatas: UserProxyKhata[];
-  refreshProxies: () => Promise<void>;
+  refreshProxies: (forceSync?: boolean) => Promise<void>;
   requestProxy: (
     channelName: string,
     channelUrl?: string,
@@ -1269,7 +1269,14 @@ Instructions:
           .catch(() => null);
 
         // Fetch proxies from server API to stay in sync
-        fetch(`/api/proxy?userId=${savedSessionId || ''}&isWaqas=${savedSessionId === 'user-waqas' ? 'true' : 'false'}`)
+        const savedUser = savedSessionId
+          ? currentUsersList.find((u: UserProfile) => u.id === savedSessionId)
+          : undefined;
+        const isPrivilegedSession =
+          savedSessionId === 'user-waqas' ||
+          savedUser?.role === 'SUPER_ADMIN' ||
+          savedUser?.role === 'CO_FOUNDER';
+        fetch(`/api/proxy?userId=${savedSessionId || ''}&isWaqas=${isPrivilegedSession ? 'true' : 'false'}`)
           .then((res) => res.json())
           .then((data) => {
             if (data.success) {
@@ -2188,10 +2195,15 @@ Instructions:
     }
   };
 
-  const refreshProxies = async (): Promise<void> => {
+  const refreshProxies = async (forceSync: boolean = false): Promise<void> => {
     try {
-      const isWaqas = currentUser?.role === 'SUPER_ADMIN' || currentUser?.id === 'user-waqas';
-      const res = await fetch(`/api/proxy?userId=${currentUser?.id || ''}&isWaqas=${isWaqas ? 'true' : 'false'}`);
+      const isWaqas =
+        currentUser?.role === 'SUPER_ADMIN' ||
+        currentUser?.role === 'CO_FOUNDER' ||
+        currentUser?.id === 'user-waqas';
+      const res = await fetch(
+        `/api/proxy?userId=${currentUser?.id || ''}&isWaqas=${isWaqas ? 'true' : 'false'}&forceSync=${forceSync ? 'true' : 'false'}`
+      );
       const data = await res.json();
       if (data.success) {
         if (Array.isArray(data.proxies)) {

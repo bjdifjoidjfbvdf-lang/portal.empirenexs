@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCloudDatabase, saveCloudDatabase } from '@/lib/cloudDb';
 import { ClientProxyRecord } from '@/types';
+import {
+  DEFAULT_PROXY6_API_KEY,
+  fetchLiveProxy6State,
+  invalidateProxy6SyncCache,
+  parseProxy6Expiry,
+  reconcileClientProxies,
+} from '@/lib/proxy6Sync';
 
 export const dynamic = 'force-dynamic';
-
-const DEFAULT_PROXY6_API_KEY = '31e70f0958-42f8755ad4-890c13f45a';
 
 // Agreed user pricing for prepaid wallet customers
 const PROXY_PRICING: Record<number, number> = {
@@ -100,14 +105,25 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // 2. GET CLIENT PROXIES
+    // 2. GET CLIENT PROXIES (reconciled with Proxy6: keep expired proxies during 24-48h grace window;
+    // remove only after Proxy6 itself removes them)
     if (clientId) {
-      const allProxies = db.clientProxies || [];
+      let allProxies = db.clientProxies || [];
+      if (apiKey) {
+        const live = await fetchLiveProxy6State(apiKey);
+        if (live) {
+          const reconciled = reconcileClientProxies(db, live);
+          if (reconciled.changed) {
+            allProxies = reconciled.clientProxies;
+            await saveCloudDatabase({ clientProxies: allProxies });
+          }
+        }
+      }
+
       const clientProxies = allProxies
         .filter((p) => p.clientId === clientId)
         .map((p) => {
-          // Check if expired
-          const isExpired = new Date(p.expiresAt).getTime() < Date.now();
+          const isExpired = p.status === 'EXPIRED' || new Date(p.expiresAt).getTime() <= Date.now();
           return {
             ...p,
             status: isExpired ? ('EXPIRED' as const) : ('ACTIVE' as const),
@@ -243,7 +259,7 @@ export async function POST(req: NextRequest) {
         costUsd: unitCost,
         status: 'ACTIVE',
         createdAt: nowIso,
-        expiresAt: item.date_end || new Date(Date.now() + numPeriod * 86400000).toISOString(),
+        expiresAt: parseProxy6Expiry(item, numPeriod),
       }));
 
       const actualCost = Number((unitCost * newRecords.length).toFixed(2));
@@ -258,6 +274,7 @@ export async function POST(req: NextRequest) {
         proxyClients: clients,
         clientProxies: updatedProxies,
       });
+      invalidateProxy6SyncCache(apiKey);
 
       // Clear stock cache so updated counts reflect on next load
       stockCache = null;
@@ -326,10 +343,15 @@ export async function POST(req: NextRequest) {
         walletBalance: newBalance,
       };
 
-      // Extend expiration
+      // Extend expiration using provider response when available
+      const prolongedItem = data.list && typeof data.list === 'object'
+        ? data.list[proxyRecord.proxy6Id] || Object.values(data.list)[0]
+        : null;
       const currentExpiry = new Date(proxyRecord.expiresAt).getTime();
       const baseTime = currentExpiry > Date.now() ? currentExpiry : Date.now();
-      const newExpiry = new Date(baseTime + numPeriod * 86400000).toISOString();
+      const newExpiry = prolongedItem
+        ? parseProxy6Expiry(prolongedItem, numPeriod)
+        : new Date(baseTime + numPeriod * 86400000).toISOString();
 
       proxies[proxyIndex] = {
         ...proxyRecord,
@@ -342,6 +364,7 @@ export async function POST(req: NextRequest) {
         proxyClients: clients,
         clientProxies: proxies,
       });
+      invalidateProxy6SyncCache(apiKey);
 
       return NextResponse.json({
         success: true,
