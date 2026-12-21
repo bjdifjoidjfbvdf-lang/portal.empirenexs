@@ -9148,6 +9148,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1314732478",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "Каждый День с Богом",
+      "channelUrl": "https://www.youtube.com/channel/UCxz3b2jwRG8DnbalY0isW7Q",
+      "phoneNumber": "+6285857726315",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-21 10:17:25",
+      "expiresAt": 1797848545762
+    },
+    {
       "id": "1314443036",
       "userId": "user-saim",
       "userName": "Saim Chaudhry",
@@ -12683,5 +12700,5 @@
     "proxyBalance": 5.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-21T10:09:15.512Z"
+  "updatedAt": "2026-12-21T10:17:26.523Z"
 }
