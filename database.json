@@ -11414,7 +11414,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-11-23T07:32:16.000Z",
       "expiresAt": "2026-12-21T08:22:06.000Z"
     },
@@ -11436,7 +11436,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-11-23T07:32:16.000Z",
       "expiresAt": "2026-12-21T08:22:09.000Z"
     },
@@ -12683,5 +12683,5 @@
     "proxyBalance": 5.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-21T08:54:06.261Z"
+  "updatedAt": "2026-12-21T10:09:15.512Z"
 }
