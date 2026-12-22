@@ -12712,7 +12712,7 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-08T15:33:54.330Z",
       "expiresAt": "2026-12-22T15:33:54.000Z"
     },
@@ -12730,7 +12730,7 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-08T15:28:55.148Z",
       "expiresAt": "2026-12-22T15:28:55.000Z"
     },
@@ -12748,45 +12748,9 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-08T15:28:55.148Z",
       "expiresAt": "2026-12-22T15:28:55.000Z"
-    },
-    {
-      "id": "cp_1796566293721_0_l3rq",
-      "clientId": "client_1796554633857_ssvgk",
-      "clientName": "Areesha",
-      "clientEmail": "areshafb1@gmail.com",
-      "proxy6Id": "43226393",
-      "ip": "196.16.111.118",
-      "port": 8000,
-      "user": "zAzd23",
-      "pass": "yVV8FX",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-06T14:11:33.721Z",
-      "expiresAt": "2026-12-20T14:11:33.000Z"
-    },
-    {
-      "id": "cp_1796565603889_0_5t8u",
-      "clientId": "client_1796554633857_ssvgk",
-      "clientName": "Areesha",
-      "clientEmail": "areshafb1@gmail.com",
-      "proxy6Id": "43226237",
-      "ip": "45.137.87.43",
-      "port": 8000,
-      "user": "3yhMP9",
-      "pass": "fbNgUS",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-06T14:00:03.889Z",
-      "expiresAt": "2026-12-20T14:00:03.000Z"
     },
     {
       "id": "cp_1796380600709_0_4m6i",
@@ -12831,5 +12795,5 @@
     "proxyBalance": 3.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-22T12:31:38.315Z"
+  "updatedAt": "2026-12-22T15:47:44.486Z"
 }
