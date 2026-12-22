@@ -12286,7 +12286,7 @@
       "email": "a44570967@gmail.com",
       "password": "25802580",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-22T09:24:04.530Z"
     }
@@ -12831,5 +12831,5 @@
     "proxyBalance": 3.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-22T11:27:32.483Z"
+  "updatedAt": "2026-12-22T12:31:38.315Z"
 }
