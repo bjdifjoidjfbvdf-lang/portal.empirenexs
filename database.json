@@ -12245,6 +12245,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-16T11:22:18.339Z"
+    },
+    {
+      "id": "client_1797931444530_3eyci",
+      "name": "Ahmed",
+      "email": "a44570967@gmail.com",
+      "password": "25802580",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-22T09:24:04.530Z"
     }
   ],
   "depositRequests": [
@@ -12787,5 +12797,5 @@
     "proxyBalance": 3.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-22T06:22:13.974Z"
+  "updatedAt": "2026-12-22T09:24:04.706Z"
 }
