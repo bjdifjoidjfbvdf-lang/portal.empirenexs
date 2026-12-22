@@ -9200,6 +9200,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1320396486",
+      "userId": "user-1792242533886",
+      "userName": "Faizan Zubair",
+      "userEmail": "faizanzubair7860@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "КОД РЕАЛЬНОСТИ",
+      "channelUrl": "https://www.youtube.com/channel/UCQrjMvYIuN6YeogeLYw6qMw",
+      "phoneNumber": "+6285137412964",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-22 11:19:41",
+      "expiresAt": 1797938681149
+    },
+    {
       "id": "1315558645",
       "userId": "user-1792158192310",
       "userName": "Hassan",
@@ -12797,5 +12814,5 @@
     "proxyBalance": 3.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-22T09:24:04.706Z"
+  "updatedAt": "2026-12-22T11:19:41.932Z"
 }
