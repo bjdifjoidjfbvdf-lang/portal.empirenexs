@@ -9200,6 +9200,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1320421817",
+      "userId": "user-1792148780308",
+      "userName": "Abdul Ahad",
+      "userEmail": "aaahadd456@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Молитва Каждый День",
+      "channelUrl": "https://www.youtube.com/channel/UCQrjMvYIuN6YeogeLYw6qMw",
+      "phoneNumber": "+6285198589677",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-22 11:26:34",
+      "expiresAt": 1797939094469
+    },
+    {
       "id": "1320396486",
       "userId": "user-1792242533886",
       "userName": "Faizan Zubair",
@@ -12814,5 +12831,5 @@
     "proxyBalance": 3.08,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-22T11:19:41.932Z"
+  "updatedAt": "2026-12-22T11:26:34.902Z"
 }
