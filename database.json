@@ -12303,6 +12303,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1798018484688_vi3e",
+      "clientId": "client_1798018055585_42bjk",
+      "clientName": "SAQIB Gul",
+      "clientEmail": "abdul363sk@gmail.com",
+      "clientWhatsapp": "",
+      "amountUsd": 5,
+      "amountPkr": 1475,
+      "method": "EASYPAISA",
+      "transactionId": "623038",
+      "screenshotUrl": "",
+      "notes": "Kindly check it and confirm me sender name SAQIB GUL Bank Mezan",
+      "status": "PENDING",
+      "createdAt": "2026-12-23T09:34:44.688Z"
+    },
+    {
       "id": "dep_1797752976092_xl8y",
       "clientId": "client_1796548249200_uqn8i",
       "clientName": "Abdullah Farooq",
@@ -12841,5 +12856,5 @@
     "proxyBalance": 1.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-23T09:27:35.733Z"
+  "updatedAt": "2026-12-23T09:34:45.091Z"
 }
