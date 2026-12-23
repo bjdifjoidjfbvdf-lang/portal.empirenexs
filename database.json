@@ -12289,6 +12289,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2026-12-22T09:24:04.530Z"
+    },
+    {
+      "id": "client_1798018055585_42bjk",
+      "name": "SAQIB Gul",
+      "email": "abdul363sk@gmail.com",
+      "password": "3660Shaja000",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-23T09:27:35.585Z"
     }
   ],
   "depositRequests": [
@@ -12831,5 +12841,5 @@
     "proxyBalance": 1.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-23T08:31:28.849Z"
+  "updatedAt": "2026-12-23T09:27:35.733Z"
 }
