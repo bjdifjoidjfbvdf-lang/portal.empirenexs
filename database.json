@@ -12296,7 +12296,7 @@
       "email": "abdul363sk@gmail.com",
       "password": "3660Shaja000",
       "whatsapp": "",
-      "walletBalance": 0,
+      "walletBalance": 5,
       "status": "ACTIVE",
       "createdAt": "2026-12-23T09:27:35.585Z"
     }
@@ -12314,8 +12314,10 @@
       "transactionId": "623038",
       "screenshotUrl": "",
       "notes": "Kindly check it and confirm me sender name SAQIB GUL Bank Mezan",
-      "status": "PENDING",
-      "createdAt": "2026-12-23T09:34:44.688Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-23T09:34:44.688Z",
+      "reviewedAt": "2026-12-23T09:36:19.376Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1797752976092_xl8y",
@@ -12856,5 +12858,5 @@
     "proxyBalance": 1.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-23T09:34:45.091Z"
+  "updatedAt": "2026-12-23T09:36:19.563Z"
 }
