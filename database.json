@@ -12360,6 +12360,16 @@
       "walletBalance": 5,
       "status": "ACTIVE",
       "createdAt": "2026-12-23T09:27:35.585Z"
+    },
+    {
+      "id": "client_1798087452436_f1wse",
+      "name": "Salman Ali",
+      "email": "umarmahar539@gmail.com",
+      "password": "angrybird1122",
+      "whatsapp": "03223295824",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-24T04:44:12.436Z"
     }
   ],
   "depositRequests": [
@@ -12919,5 +12929,5 @@
     "proxyBalance": 0.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-23T17:15:30.826Z"
+  "updatedAt": "2026-12-24T04:44:12.616Z"
 }
