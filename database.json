@@ -12237,7 +12237,7 @@
       "email": "jawadahmedabdulwahid@gmail.com",
       "password": "Jawad90",
       "whatsapp": "03257014357",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T07:01:03.946Z"
     },
@@ -12944,5 +12944,5 @@
     "proxyBalance": 0.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T11:18:42.538Z"
+  "updatedAt": "2026-12-24T11:19:27.957Z"
 }
