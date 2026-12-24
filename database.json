@@ -12936,24 +12936,6 @@
       "expiresAt": "2026-12-24T19:01:39.000Z"
     },
     {
-      "id": "cp_1796744034330_0_g5bx",
-      "clientId": "client_1796224887921_l0wrw",
-      "clientName": "Nouman",
-      "clientEmail": "abidkhan8i6u@gmail.com",
-      "proxy6Id": "43264336",
-      "ip": "186.179.48.86",
-      "port": 8000,
-      "user": "dLHKzg",
-      "pass": "Yv9Xcj",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-08T15:33:54.330Z",
-      "expiresAt": "2026-12-22T15:33:54.000Z"
-    },
-    {
       "id": "cp_1796743735148_0_hn2b",
       "clientId": "client_1796713263946_lyzv5",
       "clientName": "jawad",
@@ -13034,5 +13016,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T17:08:07.874Z"
+  "updatedAt": "2026-12-24T17:22:18.293Z"
 }
