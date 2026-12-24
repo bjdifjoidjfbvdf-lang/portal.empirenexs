@@ -12237,7 +12237,7 @@
       "email": "jawadahmedabdulwahid@gmail.com",
       "password": "Jawad90",
       "whatsapp": "03257014357",
-      "walletBalance": 2,
+      "walletBalance": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-08T07:01:03.946Z"
     },
@@ -12879,9 +12879,10 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "EXPIRED",
+      "status": "ACTIVE",
       "createdAt": "2026-12-08T15:28:55.148Z",
-      "expiresAt": "2026-12-22T15:28:55.000Z"
+      "expiresAt": "2027-01-07T11:23:51.000Z",
+      "lastRenewedAt": "2026-12-24T11:23:53.840Z"
     },
     {
       "id": "cp_1796743735148_1_1jtn",
@@ -12944,5 +12945,5 @@
     "proxyBalance": 0.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T11:19:27.957Z"
+  "updatedAt": "2026-12-24T11:23:53.999Z"
 }
