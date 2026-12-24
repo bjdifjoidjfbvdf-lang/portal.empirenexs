@@ -12374,6 +12374,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1798111122372_allm",
+      "clientId": "client_1796713263946_lyzv5",
+      "clientName": "jawad",
+      "clientEmail": "jawadahmedabdulwahid@gmail.com",
+      "clientWhatsapp": "03257014357",
+      "amountUsd": 2,
+      "amountPkr": 590,
+      "method": "EASYPAISA",
+      "transactionId": "60608215073",
+      "screenshotUrl": "",
+      "notes": "030385404239",
+      "status": "PENDING",
+      "createdAt": "2026-12-24T11:18:42.372Z"
+    },
+    {
       "id": "dep_1798018484688_vi3e",
       "clientId": "client_1798018055585_42bjk",
       "clientName": "SAQIB Gul",
@@ -12929,5 +12944,5 @@
     "proxyBalance": 0.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T04:44:12.616Z"
+  "updatedAt": "2026-12-24T11:18:42.538Z"
 }
