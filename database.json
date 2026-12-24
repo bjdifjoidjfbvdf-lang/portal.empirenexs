@@ -9278,6 +9278,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1330916279",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "UC3P7lpnxhKV3J3ycXepIbGw",
+      "channelUrl": "https://www.youtube.com/channel/UC3P7lpnxhKV3J3ycXepIbGw",
+      "channelGmail": "tubaawan1903@gmail.com",
+      "phoneNumber": "+6285133892368",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": "011855",
+      "status": "COMPLETED",
+      "cost": "$0.026",
+      "createdAt": "2026-12-24 17:05:30",
+      "expiresAt": 1798132230516
+    },
+    {
       "id": "1326401826",
       "userId": "user-saim",
       "userName": "Saim Chaudhry",
@@ -13016,5 +13034,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T17:05:30.615Z"
+  "updatedAt": "2026-12-24T17:08:07.874Z"
 }
