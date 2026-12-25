@@ -9482,6 +9482,32 @@
       "timestamp": "10:11 PM",
       "createdAt": "2026-12-25T17:11:53.520Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-1798218834008",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "yaar tumne  ye  6285846195986 number mujhe diya ha aur iska otp nhi diya wo doo",
+      "timestamp": "10:13 PM",
+      "createdAt": "2026-12-25T17:13:54.008Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-ask-1798218834008",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "YouTube OTP number hasil karne ke liye neechay diye gaye **2 Boxes** mein **Channel Link** aur **Channel Gmail** enter karein:",
+      "timestamp": "10:13 PM",
+      "createdAt": "2026-12-25T17:13:54.008Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13294,5 +13320,5 @@
     "proxyBalance": 3.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T17:11:54.341Z"
+  "updatedAt": "2026-12-25T17:14:05.139Z"
 }
