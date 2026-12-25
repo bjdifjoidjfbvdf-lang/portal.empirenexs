@@ -9430,6 +9430,32 @@
       "timestamp": "10:05 PM",
       "createdAt": "2026-12-25T17:05:30.940Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798218688409",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@TheHiddenAwakening-i8h\nChannel Gmail: shehziibhattii@gmail.com",
+      "timestamp": "10:11 PM",
+      "createdAt": "2026-12-25T17:11:28.407Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1798218689098",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** No Indonesia numbers are currently available at the budget rate ($0.036) on Hero-SMS. Please try again shortly.",
+      "timestamp": "10:11 PM",
+      "createdAt": "2026-12-25T17:11:29.098Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13242,5 +13268,5 @@
     "proxyBalance": 3.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T17:05:33.163Z"
+  "updatedAt": "2026-12-25T17:11:29.745Z"
 }
