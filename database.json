@@ -12985,24 +12985,6 @@
       "lastRenewedAt": "2026-12-20T10:08:09.357Z"
     },
     {
-      "id": "cp_1797431615892_0_eyrf",
-      "clientId": "client_1797358055697_rzmxe",
-      "clientName": "Azmat Ullah",
-      "clientEmail": "azmatshakir0@gmail.com",
-      "proxy6Id": "43400386",
-      "ip": "45.147.102.96",
-      "port": 8000,
-      "user": "MtvgJo",
-      "pass": "gfZ5tr",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 7,
-      "costUsd": 0.5,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-16T14:33:35.892Z",
-      "expiresAt": "2026-12-23T14:33:35.000Z"
-    },
-    {
       "id": "cp_1797410115353_0_p8zv",
       "clientId": "client_1796548249200_uqn8i",
       "clientName": "Abdullah Farooq",
@@ -13173,5 +13155,5 @@
     "proxyBalance": 3.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T13:06:20.009Z"
+  "updatedAt": "2026-12-25T14:54:28.554Z"
 }
