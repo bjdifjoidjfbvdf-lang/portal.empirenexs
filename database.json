@@ -9408,6 +9408,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1335183739",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "TheHiddenAwakening-i8h",
+      "channelUrl": "www.youtube.com/@TheHiddenAwakening-i8h",
+      "channelGmail": "shehziibhattii@gmail.com",
+      "phoneNumber": "+6285846195986",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-25 17:05:30",
+      "expiresAt": 1798218630939
+    },
+    {
       "id": "1335149432",
       "userId": "user-1792143539742",
       "userName": "Atif M Altaf",
@@ -13198,5 +13216,5 @@
     "proxyBalance": 3.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T17:04:51.740Z"
+  "updatedAt": "2026-12-25T17:05:31.503Z"
 }
