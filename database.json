@@ -12426,6 +12426,21 @@
   ],
   "depositRequests": [
     {
+      "id": "dep_1798175152437_sl1c",
+      "clientId": "client_1798087452436_f1wse",
+      "clientName": "Salman Ali",
+      "clientEmail": "umarmahar539@gmail.com",
+      "clientWhatsapp": "03223295824",
+      "amountUsd": 2,
+      "amountPkr": 590,
+      "method": "JAZZCASH",
+      "transactionId": "408006133731",
+      "screenshotUrl": "",
+      "notes": "sent from 03223295824",
+      "status": "PENDING",
+      "createdAt": "2026-12-25T05:05:52.437Z"
+    },
+    {
       "id": "dep_1798111122372_allm",
       "clientId": "client_1796713263946_lyzv5",
       "clientName": "jawad",
@@ -13016,5 +13031,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T02:20:51.519Z"
+  "updatedAt": "2026-12-25T05:05:52.620Z"
 }
