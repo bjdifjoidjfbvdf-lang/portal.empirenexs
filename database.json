@@ -9393,8 +9393,8 @@
       "phoneNumber": "+6285137425802",
       "provider": "Hero-SMS",
       "country": "Indonesia (+62)",
-      "otpCode": null,
-      "status": "PENDING_OTP",
+      "otpCode": "574788",
+      "status": "COMPLETED",
       "cost": "$0.026",
       "createdAt": "2026-12-25 10:27:49",
       "expiresAt": 1798194769142
@@ -13173,5 +13173,5 @@
     "proxyBalance": 3.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T10:27:51.694Z"
+  "updatedAt": "2026-12-25T10:29:31.126Z"
 }
