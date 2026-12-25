@@ -12797,8 +12797,10 @@
       "transactionId": "abdullah farooq",
       "screenshotUrl": "",
       "notes": "dsasd",
-      "status": "PENDING",
-      "createdAt": "2026-12-20T07:49:36.092Z"
+      "status": "REJECTED",
+      "createdAt": "2026-12-20T07:49:36.092Z",
+      "reviewedAt": "2026-12-25T18:01:42.807Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1797353826619_z58w",
@@ -13344,5 +13346,5 @@
     "proxyBalance": 1.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T18:01:09.654Z"
+  "updatedAt": "2026-12-25T18:01:45.568Z"
 }
