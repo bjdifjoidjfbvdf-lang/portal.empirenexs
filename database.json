@@ -12419,7 +12419,7 @@
       "email": "umarmahar539@gmail.com",
       "password": "angrybird1122",
       "whatsapp": "03223295824",
-      "walletBalance": 2,
+      "walletBalance": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-24T04:44:12.436Z"
     }
@@ -12644,6 +12644,24 @@
     }
   ],
   "clientProxies": [
+    {
+      "id": "cp_1798175435240_0_s7xj",
+      "clientId": "client_1798087452436_f1wse",
+      "clientName": "Salman Ali",
+      "clientEmail": "umarmahar539@gmail.com",
+      "proxy6Id": "43543265",
+      "ip": "172.245.201.137",
+      "port": 8000,
+      "user": "U1kY69",
+      "pass": "xPam8r",
+      "type": "auto",
+      "country": "US",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-25T05:10:35.240Z",
+      "expiresAt": "2027-01-08T05:10:35.000Z"
+    },
     {
       "id": "cp_assign_42957153",
       "clientId": "client_1796548249200_uqn8i",
@@ -13033,5 +13051,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T05:10:02.463Z"
+  "updatedAt": "2026-12-25T05:10:35.391Z"
 }
