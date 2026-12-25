@@ -13144,7 +13144,7 @@
       "country": "US",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-04T10:36:40.709Z",
       "expiresAt": "2026-12-25T10:36:40.000Z",
       "lastRenewedAt": "2026-12-18T07:19:08.320Z"
@@ -13173,5 +13173,5 @@
     "proxyBalance": 3.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T10:29:31.126Z"
+  "updatedAt": "2026-12-25T11:06:22.983Z"
 }
