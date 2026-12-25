@@ -9404,6 +9404,32 @@
       "timestamp": "10:04 PM",
       "createdAt": "2026-12-25T17:04:51.104Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798218329936",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@TheHiddenAwakening-i8h\nChannel Gmail: shehziibhattii@gmail.com",
+      "timestamp": "10:05 PM",
+      "createdAt": "2026-12-25T17:05:29.935Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1798218330940",
+      "userId": "user-1793449879923",
+      "userName": "Mohsin Chattha",
+      "userEmail": "chatthamohsin603@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** www.youtube.com/@TheHiddenAwakening-i8h\n- **Channel Gmail:** shehziibhattii@gmail.com\n- **Phone (Indonesia):** `+6285846195986`\n- **Purchased By:** Mohsin Chattha\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "10:05 PM",
+      "createdAt": "2026-12-25T17:05:30.940Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13216,5 +13242,5 @@
     "proxyBalance": 3.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T17:05:31.503Z"
+  "updatedAt": "2026-12-25T17:05:33.163Z"
 }
