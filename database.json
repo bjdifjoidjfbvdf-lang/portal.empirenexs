@@ -9300,6 +9300,32 @@
       "timestamp": "02:08 AM",
       "createdAt": "2026-12-25T10:08:33.225Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798193718608",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/channel/UC09qQkKjTqKjNgZWO8o-a8Q\nChannel Gmail: hajisbyt@gmail.com",
+      "timestamp": "02:15 AM",
+      "createdAt": "2026-12-25T10:15:18.533Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1798193718785",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "assistant",
+      "text": "⚠️ **Daily Limit Exceeded:** You have already used your allowance of 1 verified number in the last 24 hours. Daily quota only locks when an OTP code is received.",
+      "timestamp": "02:15 AM",
+      "createdAt": "2026-12-25T10:15:18.785Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13077,5 +13103,5 @@
     "proxyBalance": 3.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T10:08:42.454Z"
+  "updatedAt": "2026-12-25T10:15:21.478Z"
 }
