@@ -11741,7 +11741,7 @@
       "costUsd": 1,
       "periodDays": 14,
       "renewCount": 0,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-11T12:22:11.763Z",
       "expiresAt": "2026-12-25T12:22:11.000Z"
     },
@@ -11973,7 +11973,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-11-12T05:05:20.000Z",
       "expiresAt": "2026-12-25T12:58:48.000Z"
     },
@@ -11995,7 +11995,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-11-12T05:05:20.000Z",
       "expiresAt": "2026-12-25T12:58:48.000Z"
     }
@@ -13173,5 +13173,5 @@
     "proxyBalance": 3.88,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T11:11:53.983Z"
+  "updatedAt": "2026-12-25T13:06:20.009Z"
 }
