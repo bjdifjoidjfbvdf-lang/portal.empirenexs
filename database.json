@@ -12763,8 +12763,10 @@
       "transactionId": "60608215073",
       "screenshotUrl": "",
       "notes": "030385404239",
-      "status": "PENDING",
-      "createdAt": "2026-12-24T11:18:42.372Z"
+      "status": "REJECTED",
+      "createdAt": "2026-12-24T11:18:42.372Z",
+      "reviewedAt": "2026-12-25T18:01:06.802Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1798018484688_vi3e",
@@ -13342,5 +13344,5 @@
     "proxyBalance": 1.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T17:55:24.581Z"
+  "updatedAt": "2026-12-25T18:01:09.654Z"
 }
