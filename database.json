@@ -12189,6 +12189,22 @@
   ],
   "proxyTransactions": [
     {
+      "id": "tx-1798223669472-499",
+      "userId": "user-1792685496532",
+      "userName": "Alishba qadri",
+      "userEmail": "alishbaqadri34@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PAYMENT_RECEIVED",
+      "chargeAmount": 0,
+      "paidAmount": 1,
+      "netChange": -1,
+      "description": "Payment Received: $1.00 [CASH]",
+      "paymentMethod": "CASH",
+      "notes": "",
+      "recordedBy": "Waqas Gill (CEO)",
+      "createdAt": "2026-12-25T18:34:29.472Z"
+    },
+    {
       "id": "tx-1797834610281-877",
       "userId": "user-1792246485379",
       "userName": "hafsa",
@@ -13346,5 +13362,5 @@
     "proxyBalance": 9.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T18:31:37.039Z"
+  "updatedAt": "2026-12-25T18:34:29.671Z"
 }
