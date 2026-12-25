@@ -12419,7 +12419,7 @@
       "email": "umarmahar539@gmail.com",
       "password": "angrybird1122",
       "whatsapp": "03223295824",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-24T04:44:12.436Z"
     }
@@ -12437,8 +12437,10 @@
       "transactionId": "408006133731",
       "screenshotUrl": "",
       "notes": "sent from 03223295824",
-      "status": "PENDING",
-      "createdAt": "2026-12-25T05:05:52.437Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-25T05:05:52.437Z",
+      "reviewedAt": "2026-12-25T05:10:02.316Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1798111122372_allm",
@@ -13031,5 +13033,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-25T05:05:52.620Z"
+  "updatedAt": "2026-12-25T05:10:02.463Z"
 }
