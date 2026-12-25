@@ -12913,7 +12913,7 @@
       "country": "GB",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-10T19:01:39.505Z",
       "expiresAt": "2026-12-24T19:01:39.000Z"
     },
@@ -12931,7 +12931,7 @@
       "country": "GB",
       "periodDays": 14,
       "costUsd": 1,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-10T19:01:39.505Z",
       "expiresAt": "2026-12-24T19:01:39.000Z"
     },
@@ -13016,5 +13016,5 @@
     "proxyBalance": 4.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-24T17:22:18.293Z"
+  "updatedAt": "2026-12-25T02:20:51.519Z"
 }
