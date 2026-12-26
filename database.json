@@ -11870,6 +11870,29 @@
   ],
   "proxies": [
     {
+      "id": "px-1798279082504",
+      "proxy6Id": "43558952",
+      "userId": "user-1792845249533",
+      "userName": "Ayesha Munir",
+      "userEmail": "ayeshamunir7645@gmail.com",
+      "branchId": "bahawalpur",
+      "ip": "196.19.10.121",
+      "port": "8000",
+      "user": "bRe4q1",
+      "pass": "7YyEsY",
+      "type": "auto",
+      "country": "DE",
+      "version": "ipv4",
+      "assignedChannelName": "Story",
+      "assignedChannelUrl": "",
+      "costUsd": 1,
+      "periodDays": 14,
+      "renewCount": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T09:58:02.504Z",
+      "expiresAt": "2027-01-09T09:58:02.000Z"
+    },
+    {
       "id": "px-43552982",
       "proxy6Id": "43552982",
       "userId": "user-waqas",
@@ -12258,6 +12281,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1798279082504-384",
+      "userId": "user-1792845249533",
+      "userName": "Ayesha Munir",
+      "userEmail": "ayeshamunir7645@gmail.com",
+      "branchId": "bahawalpur",
+      "type": "PROXY_PURCHASE",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Purchase (14 Days - $1.00) • Story",
+      "channelName": "Story",
+      "proxyId": "px-1798279082504",
+      "proxyIp": "196.19.10.121",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-26T09:58:02.504Z"
+    },
     {
       "id": "tx-1798223669472-499",
       "userId": "user-1792685496532",
@@ -13432,5 +13473,5 @@
     "proxyBalance": 9.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T07:43:13.175Z"
+  "updatedAt": "2026-12-26T09:58:02.692Z"
 }
