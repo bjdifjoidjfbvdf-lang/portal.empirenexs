@@ -11877,7 +11877,7 @@
       "userEmail": "ayeshamunir7645@gmail.com",
       "branchId": "bahawalpur",
       "ip": "196.19.10.121",
-      "port": "8000",
+      "port": 8000,
       "user": "bRe4q1",
       "pass": "7YyEsY",
       "type": "auto",
@@ -13470,8 +13470,8 @@
     }
   ],
   "settings": {
-    "proxyBalance": 9.68,
+    "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T09:58:02.692Z"
+  "updatedAt": "2026-12-26T10:19:50.128Z"
 }
