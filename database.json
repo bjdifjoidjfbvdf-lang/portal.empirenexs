@@ -9616,6 +9616,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1338356856",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "VocesdelCoraz",
+      "channelUrl": "www.youtube.com/@VocesdelCorazóns-s9m",
+      "channelGmail": "chahmadali5055@gmail.com",
+      "phoneNumber": "+6283834897769",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-26 11:30:16",
+      "expiresAt": 1798284916043
+    },
+    {
       "id": "1338215427",
       "userId": "user-1792665217736",
       "userName": "Haider Ali",
@@ -13542,5 +13560,5 @@
     "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T11:30:14.306Z"
+  "updatedAt": "2026-12-26T11:30:15.825Z"
 }
