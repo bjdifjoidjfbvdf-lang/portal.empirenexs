@@ -9534,6 +9534,32 @@
       "timestamp": "11:40 PM",
       "createdAt": "2026-12-26T07:40:18.329Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798270934221",
+      "userId": "user-1792922769967",
+      "userName": "Shahzaman",
+      "userEmail": "shahzamaann21@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@TheHeartMystery-e5f\nChannel Gmail: shahzamanjaved01@gmail.com",
+      "timestamp": "11:42 PM",
+      "createdAt": "2026-12-26T07:42:14.219Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1798270935046",
+      "userId": "user-1792922769967",
+      "userName": "Shahzaman",
+      "userEmail": "shahzamaann21@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** www.youtube.com/@TheHeartMystery-e5f\n- **Channel Gmail:** shahzamanjaved01@gmail.com\n- **Phone (Indonesia):** `+6285755220968`\n- **Purchased By:** Shahzaman\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "11:42 PM",
+      "createdAt": "2026-12-26T07:42:15.046Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13388,5 +13414,5 @@
     "proxyBalance": 9.68,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T07:40:19.339Z"
+  "updatedAt": "2026-12-26T07:42:16.059Z"
 }
