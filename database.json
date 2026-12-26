@@ -9638,6 +9638,32 @@
       "timestamp": "03:35 AM",
       "createdAt": "2026-12-26T11:35:26.109Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798285043930",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@СудьбаиСердце-т2р\nChannel Gmail: chbilalali6543@gmail.com",
+      "timestamp": "03:37 AM",
+      "createdAt": "2026-12-26T11:37:23.930Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1798285043941",
+      "userId": "user-1795595800000",
+      "userName": "Muhammad Toheed",
+      "userEmail": "toheedshah998@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⚠️ **Daily Limit Exceeded:** You have already used your allowance of 1 verified number in the last 24 hours. Daily quota only locks when an OTP code is received.",
+      "timestamp": "03:37 AM",
+      "createdAt": "2026-12-26T11:37:23.941Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -13586,5 +13612,5 @@
     "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T11:35:28.395Z"
+  "updatedAt": "2026-12-26T11:37:26.184Z"
 }
