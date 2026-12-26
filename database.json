@@ -9564,6 +9564,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1338215427",
+      "userId": "user-1792665217736",
+      "userName": "Haider Ali",
+      "userEmail": "ha0876495@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "@ТАЙНЫЙАРХИВ-э2п",
+      "channelUrl": "https://www.youtube.com/channel/UCVgKvUl834e5Q52OuobR9-Q",
+      "phoneNumber": "+6282218273239",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-26 10:49:27",
+      "expiresAt": 1798282467945
+    },
+    {
       "id": "1337623197",
       "userId": "user-1792922769967",
       "userName": "Shahzaman",
@@ -13473,5 +13490,5 @@
     "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-26T10:19:50.128Z"
+  "updatedAt": "2026-12-26T10:49:26.125Z"
 }
