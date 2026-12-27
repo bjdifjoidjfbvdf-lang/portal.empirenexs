@@ -13032,7 +13032,7 @@
       "email": "vwork9838@gmail.com",
       "password": "112233445566",
       "whatsapp": "03255177121",
-      "walletBalance": 4,
+      "walletBalance": 3,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T15:56:56.330Z"
     },
@@ -13412,6 +13412,24 @@
   ],
   "clientProxies": [
     {
+      "id": "cp_1798387657089_0_dki7",
+      "clientId": "client_1796572616330_emqad",
+      "clientName": "Tulaib Usman",
+      "clientEmail": "vwork9838@gmail.com",
+      "proxy6Id": "43577836",
+      "ip": "196.18.11.25",
+      "port": 8000,
+      "user": "10brmD",
+      "pass": "b4AGQn",
+      "type": "auto",
+      "country": "GB",
+      "periodDays": 14,
+      "costUsd": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-27T16:07:37.089Z",
+      "expiresAt": "2027-01-10T16:07:37.000Z"
+    },
+    {
       "id": "cp_1798175435240_0_s7xj",
       "clientId": "client_1798087452436_f1wse",
       "clientName": "Salman Ali",
@@ -13764,5 +13782,5 @@
     "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T13:20:40.069Z"
+  "updatedAt": "2026-12-27T16:07:37.245Z"
 }
