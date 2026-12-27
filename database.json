@@ -9825,6 +9825,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1343698626",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "НЕКСУС - 6",
+      "channelUrl": "https://www.youtube.com/channel/UCUDtgMqekVVTE1n3r6WcMpQ",
+      "phoneNumber": "+6285762208606",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-27 16:25:40",
+      "expiresAt": 1798389040291
+    },
+    {
       "id": "1342730901",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -13782,5 +13799,5 @@
     "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T16:07:37.245Z"
+  "updatedAt": "2026-12-27T16:25:40.930Z"
 }
