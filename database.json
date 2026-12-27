@@ -229,7 +229,8 @@
       "personalGoogleSheetWebhookUrl": "",
       "lastSheetSync": "2026-10-17T08:04:27.029Z",
       "syncedChannelsCount": 14,
-      "personalGoogleSheetApiKey": ""
+      "personalGoogleSheetApiKey": "",
+      "unlimitedOtp": true
     },
     {
       "id": "user-1792214981688",
@@ -14068,5 +14069,5 @@
     "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T08:30:48.382Z"
+  "updatedAt": "2026-12-27T08:40:40.220Z"
 }
