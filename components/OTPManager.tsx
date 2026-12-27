@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/lib/storeContext';
+import { hasUnlimitedOtpAccess } from '@/types';
 import {
   Smartphone,
   Shield,
@@ -70,7 +71,8 @@ export const OTPManager: React.FC = () => {
     currentUser?.role === 'SUPER_ADMIN' ||
     currentUser?.role === 'CO_FOUNDER' ||
     currentUser?.role === 'BRANCH_HEAD';
-  const isLimitReached = !isPrivilegedOwner && todayCount >= settings.dailyNumberLimitPerUser;
+  const hasUnlimitedOtp = hasUnlimitedOtpAccess(currentUser);
+  const isLimitReached = !hasUnlimitedOtp && todayCount >= settings.dailyNumberLimitPerUser;
 
   const filteredOrders = otpOrders.filter((order) => {
     if (filterUser !== 'all' && order.userId !== filterUser && order.userEmail !== filterUser && order.userName !== filterUser) {
@@ -202,14 +204,14 @@ export const OTPManager: React.FC = () => {
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-black text-white">
-              {todayCount} / {isPrivilegedOwner ? '∞' : settings.dailyNumberLimitPerUser}
+              {todayCount} / {hasUnlimitedOtp ? '∞' : settings.dailyNumberLimitPerUser}
             </span>
             <span
               className={`text-xs font-bold ${
                 isLimitReached ? 'text-red-400' : 'text-emerald-400'
               }`}
             >
-              {isPrivilegedOwner ? 'Unlimited (Owner)' : isLimitReached ? 'Quota Used' : 'Quota Available'}
+              {hasUnlimitedOtp ? 'Unlimited Access' : isLimitReached ? 'Quota Used' : 'Quota Available'}
             </span>
           </div>
           <p className="text-[11px] text-slate-400 mt-1">
@@ -344,7 +346,7 @@ export const OTPManager: React.FC = () => {
                           memberToday > 0 ? 'text-amber-400' : 'text-emerald-400'
                         }`}
                       >
-                        {memberToday} / {member.role === 'SUPER_ADMIN' ? '∞' : settings.dailyNumberLimitPerUser}
+                        {memberToday} / {hasUnlimitedOtpAccess(member) ? '∞' : settings.dailyNumberLimitPerUser}
                       </span>
                     </div>
                     <div className="bg-slate-900/60 p-2 rounded-lg">
@@ -724,7 +726,7 @@ export const OTPManager: React.FC = () => {
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 text-[11px]">
                 <div className="flex justify-between text-slate-400">
                   <span>Daily Usage Limit:</span>
-                  <span className="text-white font-bold">{todayCount} / {isPrivilegedOwner ? '∞ (Owner Unlimited)' : `${settings.dailyNumberLimitPerUser} used today`}</span>
+                  <span className="text-white font-bold">{todayCount} / {hasUnlimitedOtp ? '∞ (Unlimited)' : `${settings.dailyNumberLimitPerUser} used today`}</span>
                 </div>
                 <div className="flex justify-between text-slate-400">
                   <span>Waiting Timeout:</span>

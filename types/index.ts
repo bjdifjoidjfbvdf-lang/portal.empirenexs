@@ -41,6 +41,18 @@ export interface UserProfile {
   lastSheetSync?: string;
   syncedChannelsCount?: number;
   canBuyProxies?: boolean;
+  unlimitedOtp?: boolean;
+}
+
+export function hasUnlimitedOtpAccess(
+  user?: Pick<UserProfile, 'role' | 'email' | 'unlimitedOtp'> | null
+): boolean {
+  if (!user) return false;
+  if (user.role === 'SUPER_ADMIN' || user.role === 'CO_FOUNDER' || user.role === 'BRANCH_HEAD') {
+    return true;
+  }
+  if (user.unlimitedOtp) return true;
+  return (user.email || '').trim().toLowerCase() === 'abidakmal891@gmail.com';
 }
 
 export interface ChannelRecord {

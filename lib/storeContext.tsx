@@ -16,6 +16,7 @@ import {
   UserProxyKhata,
   ChatLogEntry,
   NicheSheetItem,
+  hasUnlimitedOtpAccess,
 } from '@/types';
 import {
   BRANCHES,
@@ -1840,14 +1841,11 @@ Instructions:
       };
     }
 
-    // STRICT RULE 2: Daily limit of 1 per unique user in last 24 hours (Team Owners: Super Admin, Co-Founders & Branch Heads have Unlimited Access)
+    // STRICT RULE 2: Daily limit of 1 per unique user in last 24 hours (Team Owners & authorized users have Unlimited Access)
     // NOTE: Daily limit ONLY consumes if OTP code was actually received!
-    const isTeamOwner =
-      currentUser.role === 'SUPER_ADMIN' ||
-      currentUser.role === 'CO_FOUNDER' ||
-      currentUser.role === 'BRANCH_HEAD';
+    const hasUnlimitedOtp = hasUnlimitedOtpAccess(currentUser);
     const todayUsed = getUserTodayOTPCount(currentUser.id);
-    if (!isTeamOwner && todayUsed >= settings.dailyNumberLimitPerUser) {
+    if (!hasUnlimitedOtp && todayUsed >= settings.dailyNumberLimitPerUser) {
       return {
         success: false,
         message: `⚠️ **Daily Limit Exceeded:** You have already used your allowance of ${settings.dailyNumberLimitPerUser} verified number in the last 24 hours. Daily quota only locks when an OTP code is received.`,
@@ -1855,7 +1853,7 @@ Instructions:
     }
 
     // Prevent submitting another order while one is currently in 5-minute pending countdown
-    if (!isTeamOwner) {
+    if (!hasUnlimitedOtp) {
       const activePendingOrder = otpOrders.find(
         (o) => o.userId === currentUser.id && o.status === 'PENDING_OTP' && (o.expiresAt ? Date.now() < o.expiresAt : true)
       );
