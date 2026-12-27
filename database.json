@@ -9773,6 +9773,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1342625568",
+      "userId": "user-1792143539742",
+      "userName": "Atif M Altaf",
+      "userEmail": "atifmaltaf2004@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Код Карла Юнга",
+      "channelUrl": "https://www.youtube.com/channel/UC4HupkRnd0PgELy_CHfRg8g",
+      "phoneNumber": "+6285647182413",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-27 11:01:33",
+      "expiresAt": 1798369593565
+    },
+    {
       "id": "1342312605",
       "userId": "user-saim",
       "userName": "Saim Chaudhry",
@@ -13743,5 +13760,5 @@
     "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T09:17:09.066Z"
+  "updatedAt": "2026-12-27T11:01:34.048Z"
 }
