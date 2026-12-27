@@ -12062,6 +12062,29 @@
   ],
   "proxies": [
     {
+      "id": "px-1798361065480",
+      "proxy6Id": "43571303",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "ip": "193.3.177.210",
+      "port": "8000",
+      "user": "L5L3vM",
+      "pass": "FGDgd4",
+      "type": "auto",
+      "country": "GB",
+      "version": "ipv4",
+      "assignedChannelName": "Story",
+      "assignedChannelUrl": "",
+      "costUsd": 1,
+      "periodDays": 14,
+      "renewCount": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-27T08:44:25.480Z",
+      "expiresAt": "2027-01-10T08:44:25.000Z"
+    },
+    {
       "id": "px-43558952",
       "proxy6Id": "43558952",
       "userId": "user-waqas",
@@ -12459,6 +12482,24 @@
     }
   ],
   "proxyTransactions": [
+    {
+      "id": "tx-1798361065480-91",
+      "userId": "user-1792092595203",
+      "userName": "Khansa Saddique",
+      "userEmail": "khansasaddique061@gmail.com",
+      "branchId": "musafirkhana",
+      "type": "PROXY_PURCHASE",
+      "chargeAmount": 1,
+      "paidAmount": 0,
+      "netChange": 1,
+      "description": "Dedicated IP Purchase (14 Days - $1.00) • Story",
+      "channelName": "Story",
+      "proxyId": "px-1798361065480",
+      "proxyIp": "193.3.177.210",
+      "periodDays": 14,
+      "recordedBy": "System (Auto)",
+      "createdAt": "2026-12-27T08:44:25.480Z"
+    },
     {
       "id": "tx-1798279082504-384",
       "userId": "user-1792845249533",
@@ -13651,5 +13692,5 @@
     "proxyBalance": 8.98,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T08:41:31.811Z"
+  "updatedAt": "2026-12-27T08:44:25.644Z"
 }
