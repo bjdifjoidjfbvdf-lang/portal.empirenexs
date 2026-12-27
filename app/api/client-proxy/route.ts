@@ -374,6 +374,62 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // 3. LIVE CHECK PROXY STATUS ON PROXY6
+    if (action === 'check') {
+      const { clientId, clientEmail, proxyId } = body;
+
+      const cleanEmailLookup = (clientEmail || '').trim().toLowerCase();
+      const client = clients.find(
+        (c) => c.id === clientId || (cleanEmailLookup && c.email.toLowerCase() === cleanEmailLookup)
+      );
+      if (!client) {
+        return NextResponse.json({ success: false, error: 'Client not found.' }, { status: 404 });
+      }
+
+      const proxyRecord = proxies.find((p) => p.id === proxyId && p.clientId === client.id);
+      if (!proxyRecord) {
+        return NextResponse.json({ success: false, error: 'Proxy record not found.' }, { status: 404 });
+      }
+
+      if (String(proxyRecord.proxy6Id).startsWith('sim-')) {
+        return NextResponse.json({
+          success: true,
+          online: true,
+          pingMs: 42,
+          proxyId: proxyRecord.id,
+          proxy6Id: proxyRecord.proxy6Id,
+          checkedAt: new Date().toISOString(),
+        });
+      }
+
+      const checkUrl = `https://px6.link/api/${apiKey}/check/?ids=${encodeURIComponent(proxyRecord.proxy6Id)}`;
+      const res = await fetch(checkUrl, { cache: 'no-store' });
+      const data = await res.json();
+
+      if (data.status === 'yes') {
+        const online =
+          data.proxy_status === true || data.proxy_status === 'true' || data.proxy_status === 1;
+        const pingMs = typeof data.proxy_ping_ms === 'number' ? data.proxy_ping_ms : null;
+        return NextResponse.json({
+          success: true,
+          online,
+          pingMs,
+          proxyId: proxyRecord.id,
+          proxy6Id: proxyRecord.proxy6Id,
+          checkedAt: new Date().toISOString(),
+        });
+      }
+
+      return NextResponse.json(
+        {
+          success: false,
+          online: false,
+          error: data.error || 'Could not verify proxy status on provider.',
+        },
+        { status: 400 }
+      );
+    }
+
     return NextResponse.json({ success: false, error: 'Unknown action' }, { status: 400 });
   } catch (error: any) {
     console.error('[ClientProxy] Error:', error);

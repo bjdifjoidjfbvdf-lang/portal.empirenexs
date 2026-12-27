@@ -32,6 +32,8 @@ import {
   Minus,
   Plus,
   MessageCircle,
+  Activity,
+  AlertTriangle,
 } from 'lucide-react';
 import { ClientProxyRecord, ProxyDepositRequest, PaymentAccountsConfig, DEFAULT_PAYMENT_ACCOUNTS } from '@/types';
 
@@ -98,6 +100,15 @@ export default function ProxyStorePage() {
   const [renewPeriod, setRenewPeriod] = useState<number>(7);
   const [renewing, setRenewing] = useState(false);
   const [renewError, setRenewError] = useState('');
+
+  // Live Check & Issue Report State
+  const [checkingProxyId, setCheckingProxyId] = useState<string | null>(null);
+  const [checkResults, setCheckResults] = useState<
+    Record<string, { online: boolean; pingMs: number | null; error?: string; checkedAt: string }>
+  >({});
+  const [issueTarget, setIssueTarget] = useState<ClientProxyRecord | null>(null);
+  const [issueText, setIssueText] = useState('');
+  const [issueError, setIssueError] = useState('');
 
   // Deposit Modal State
   const [showDepositModal, setShowDepositModal] = useState(false);
@@ -374,6 +385,68 @@ export default function ProxyStorePage() {
     } finally {
       setRenewing(false);
     }
+  };
+
+  // Live Proxy Health Check Flow
+  const handleCheckProxy = async (proxy: ClientProxyRecord) => {
+    if (!client) return;
+    setCheckingProxyId(proxy.id);
+    try {
+      const res = await fetch('/api/client-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'check',
+          clientId: client.id,
+          clientEmail: client.email,
+          proxyId: proxy.id,
+        }),
+      });
+      const data = await res.json();
+      setCheckResults((prev) => ({
+        ...prev,
+        [proxy.id]: {
+          online: Boolean(data.success && data.online),
+          pingMs: typeof data.pingMs === 'number' ? data.pingMs : null,
+          error: data.success ? undefined : data.error || 'Check failed',
+          checkedAt: data.checkedAt || new Date().toISOString(),
+        },
+      }));
+    } catch (err: any) {
+      setCheckResults((prev) => ({
+        ...prev,
+        [proxy.id]: {
+          online: false,
+          pingMs: null,
+          error: err?.message || 'Network error',
+          checkedAt: new Date().toISOString(),
+        },
+      }));
+    } finally {
+      setCheckingProxyId(null);
+    }
+  };
+
+  const buildWhatsAppIssueUrl = (proxy: ClientProxyRecord, description: string) => {
+    const check = checkResults[proxy.id];
+    const checkSummary = check
+      ? check.online
+        ? `Online${check.pingMs !== null ? ` (${check.pingMs}ms)` : ''}`
+        : `Offline / Not Responding${check.error ? ` (${check.error})` : ''}`
+      : 'Not checked yet';
+
+    const lines = [
+      'Assalam-o-Alaikum, Proxy Issue Report (proxy.empirenexs.com)',
+      client ? `Client: ${client.name} (${client.email})` : null,
+      `Proxy6 ID: #${proxy.proxy6Id}`,
+      `Proxy: ${proxy.ip}:${proxy.port} (${proxy.country} • ${proxy.type.toUpperCase()})`,
+      `Expiry: ${new Date(proxy.expiresAt).toLocaleDateString()}`,
+      `Live Status Check: ${checkSummary}`,
+      '',
+      'Issue Details:',
+      description.trim(),
+    ].filter((l): l is string => l !== null);
+    return `https://wa.me/${SUPPORT_WHATSAPP_RAW}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   // Submit Deposit Flow
@@ -1526,21 +1599,43 @@ export default function ProxyStorePage() {
                                   </div>
                                 </td>
                                 <td className="py-3 px-4 whitespace-nowrap">
-                                  {isExpired ? (
-                                    <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-bold">
-                                      Expired
-                                    </span>
-                                  ) : (
-                                    <div className="flex flex-col">
-                                      <span className="text-emerald-400 font-bold text-[11px]">{daysLeft}d remaining</span>
-                                      <span className="text-[10px] text-slate-500 font-mono">
-                                        {new Date(p.expiresAt).toLocaleDateString()}
+                                  <div className="space-y-1">
+                                    {isExpired ? (
+                                      <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-[11px] font-bold inline-block">
+                                        Expired
                                       </span>
-                                    </div>
-                                  )}
+                                    ) : (
+                                      <div className="flex flex-col">
+                                        <span className="text-emerald-400 font-bold text-[11px]">{daysLeft}d remaining</span>
+                                        <span className="text-[10px] text-slate-500 font-mono">
+                                          {new Date(p.expiresAt).toLocaleDateString()}
+                                        </span>
+                                      </div>
+                                    )}
+                                    {checkResults[p.id] && (
+                                      <div
+                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                          checkResults[p.id].online
+                                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25'
+                                            : 'bg-red-500/10 text-red-400 border-red-500/25'
+                                        }`}
+                                      >
+                                        <span
+                                          className={`w-1.5 h-1.5 rounded-full ${
+                                            checkResults[p.id].online ? 'bg-emerald-400' : 'bg-red-400'
+                                          }`}
+                                        />
+                                        <span>
+                                          {checkResults[p.id].online
+                                            ? `Online${checkResults[p.id].pingMs !== null ? ` • ${checkResults[p.id].pingMs}ms` : ''}`
+                                            : 'Offline / Dead'}
+                                        </span>
+                                      </div>
+                                    )}
+                                  </div>
                                 </td>
                                 <td className="py-3 px-4 whitespace-nowrap text-right">
-                                  <div className="inline-flex items-center gap-1.5">
+                                  <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
                                     <button
                                       type="button"
                                       onClick={() => handleCopy(fullCredentials, p.id)}
@@ -1558,6 +1653,33 @@ export default function ProxyStorePage() {
                                     >
                                       {copiedKey === `${p.id}_uri` ? <Check className="w-3 h-3 text-[#c4f042]" /> : <Copy className="w-3 h-3" />}
                                       <span>{copiedKey === `${p.id}_uri` ? 'URL' : 'URL'}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={checkingProxyId === p.id}
+                                      onClick={() => handleCheckProxy(p)}
+                                      className="px-2.5 py-1.5 bg-sky-500/15 hover:bg-sky-500/25 disabled:opacity-50 text-sky-300 border border-sky-500/30 text-[11px] font-bold rounded-lg transition inline-flex items-center gap-1"
+                                      title="Check live proxy status on server"
+                                    >
+                                      {checkingProxyId === p.id ? (
+                                        <RefreshCw className="w-3 h-3 animate-spin" />
+                                      ) : (
+                                        <Activity className="w-3 h-3" />
+                                      )}
+                                      <span>{checkingProxyId === p.id ? 'Checking...' : 'Check Status'}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setIssueTarget(p);
+                                        setIssueText('');
+                                        setIssueError('');
+                                      }}
+                                      className="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[11px] font-bold rounded-lg transition inline-flex items-center gap-1"
+                                      title="Report a problem with this proxy to WhatsApp support"
+                                    >
+                                      <AlertTriangle className="w-3 h-3" />
+                                      <span>Report Issue</span>
                                     </button>
                                     <button
                                       type="button"
@@ -1789,6 +1911,131 @@ export default function ProxyStorePage() {
               >
                 {renewing && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                 <span>Renew Now (${(RATES[renewPeriod] || 0.50).toFixed(2)})</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* REPORT PROXY ISSUE MODAL (WHATSAPP SUPPORT) */}
+      {issueTarget && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-bold text-white">Report Proxy Issue</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIssueTarget(null)}
+                className="p-1 text-slate-400 hover:text-white rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 text-xs space-y-1.5">
+              <div className="text-slate-400">
+                Proxy ID: <strong className="text-white font-mono">#{issueTarget.proxy6Id}</strong>
+              </div>
+              <div className="text-slate-400">
+                IP &amp; Port: <strong className="text-[#c4f042] font-mono">{issueTarget.ip}:{issueTarget.port}</strong>
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-slate-400">
+                  Live Check:{' '}
+                  {checkResults[issueTarget.id] ? (
+                    <strong className={checkResults[issueTarget.id].online ? 'text-emerald-400' : 'text-red-400'}>
+                      {checkResults[issueTarget.id].online
+                        ? `Online${checkResults[issueTarget.id].pingMs !== null ? ` (${checkResults[issueTarget.id].pingMs}ms)` : ''}`
+                        : 'Offline / Dead'}
+                    </strong>
+                  ) : (
+                    <span className="text-slate-500">Not checked yet</span>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  disabled={checkingProxyId === issueTarget.id}
+                  onClick={() => handleCheckProxy(issueTarget)}
+                  className="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[10px] font-bold inline-flex items-center gap-1"
+                >
+                  {checkingProxyId === issueTarget.id ? (
+                    <RefreshCw className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Activity className="w-3 h-3" />
+                  )}
+                  <span>{checkingProxyId === issueTarget.id ? 'Checking...' : 'Check Now'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-slate-300">
+                Describe the issue you are facing (WhatsApp par send hoga)
+              </label>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  'Proxy is not connecting / dead',
+                  'Very slow speed / high ping',
+                  'Blocked on YouTube / Google',
+                  'Auth / password error',
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setIssueText((prev) => (prev.trim() ? `${prev.trim()} — ${preset}` : preset));
+                      setIssueError('');
+                    }}
+                    className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                  >
+                    + {preset}
+                  </button>
+                ))}
+              </div>
+              <textarea
+                rows={4}
+                value={issueText}
+                onChange={(e) => {
+                  setIssueText(e.target.value);
+                  setIssueError('');
+                }}
+                placeholder="Write the exact problem with this proxy (e.g. proxy offline since morning, not working on Chrome/Antidetect, etc.)..."
+                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-400/60"
+              />
+            </div>
+
+            {issueError && (
+              <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs">
+                {issueError}
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setIssueTarget(null)}
+                className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!issueText.trim()) {
+                    setIssueError('Please describe the issue before sending to WhatsApp support.');
+                    return;
+                  }
+                  const url = buildWhatsAppIssueUrl(issueTarget, issueText);
+                  window.open(url, '_blank', 'noopener,noreferrer');
+                  setIssueTarget(null);
+                }}
+                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Send to WhatsApp ({SUPPORT_WHATSAPP_DISPLAY})</span>
               </button>
             </div>
           </div>
