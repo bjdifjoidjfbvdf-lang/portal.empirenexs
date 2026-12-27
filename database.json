@@ -13646,42 +13646,6 @@
       "expiresAt": "2027-01-13T04:13:14.000Z"
     },
     {
-      "id": "cp_1796929299506_0_wdrs",
-      "clientId": "client_1796928777893_o9vg4",
-      "clientName": "Abid K.",
-      "clientEmail": "abidakmal891@gmail.com",
-      "proxy6Id": "43304184",
-      "ip": "185.240.93.21",
-      "port": 8000,
-      "user": "YeewJ0",
-      "pass": "2yxGcB",
-      "type": "auto",
-      "country": "GB",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-10T19:01:39.505Z",
-      "expiresAt": "2026-12-24T19:01:39.000Z"
-    },
-    {
-      "id": "cp_1796929299506_1_zxpq",
-      "clientId": "client_1796928777893_o9vg4",
-      "clientName": "Abid K.",
-      "clientEmail": "abidakmal891@gmail.com",
-      "proxy6Id": "43304185",
-      "ip": "196.18.166.20",
-      "port": 8000,
-      "user": "YeewJ0",
-      "pass": "2yxGcB",
-      "type": "auto",
-      "country": "GB",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-10T19:01:39.505Z",
-      "expiresAt": "2026-12-24T19:01:39.000Z"
-    },
-    {
       "id": "cp_1796743735148_0_hn2b",
       "clientId": "client_1796713263946_lyzv5",
       "clientName": "jawad",
@@ -13762,5 +13726,5 @@
     "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T08:50:41.406Z"
+  "updatedAt": "2026-12-27T08:51:25.764Z"
 }
