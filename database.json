@@ -12139,7 +12139,7 @@
       "userEmail": "khansasaddique061@gmail.com",
       "branchId": "musafirkhana",
       "ip": "193.3.177.210",
-      "port": "8000",
+      "port": 8000,
       "user": "L5L3vM",
       "pass": "FGDgd4",
       "type": "auto",
@@ -13759,8 +13759,8 @@
     }
   ],
   "settings": {
-    "proxyBalance": 8.98,
+    "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T08:50:19.305Z"
+  "updatedAt": "2026-12-27T08:50:39.601Z"
 }
