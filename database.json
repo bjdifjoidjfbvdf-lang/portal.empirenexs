@@ -9773,6 +9773,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1342312605",
+      "userId": "user-saim",
+      "userName": "Saim Chaudhry",
+      "userEmail": "saim@empirenexs.com",
+      "branchId": "bahawalpur",
+      "channelName": "Номос Мудрости",
+      "channelUrl": "https://www.youtube.com/channel/UCuZaiqxviJlw9qIhc9VONAQ",
+      "phoneNumber": "+6285746902764",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-27 09:15:52",
+      "expiresAt": 1798363252258
+    },
+    {
       "id": "1342229352",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -13726,5 +13743,5 @@
     "proxyBalance": 8.28,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-27T08:54:26.269Z"
+  "updatedAt": "2026-12-27T09:15:55.761Z"
 }
