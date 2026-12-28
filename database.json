@@ -13041,7 +13041,7 @@
       "email": "wordswappro12@gmail.com",
       "password": "august*1987",
       "whatsapp": "03299229168",
-      "walletBalance": 0,
+      "walletBalance": 2,
       "status": "ACTIVE",
       "createdAt": "2026-12-06T09:10:49.200Z"
     },
@@ -13229,8 +13229,10 @@
       "transactionId": "tfyt",
       "screenshotUrl": "",
       "notes": "gyugyug",
-      "status": "PENDING",
-      "createdAt": "2026-12-28T08:25:44.054Z"
+      "status": "APPROVED",
+      "createdAt": "2026-12-28T08:25:44.054Z",
+      "reviewedAt": "2026-12-28T08:41:57.846Z",
+      "reviewedBy": "Waqas Gill (CEO)"
     },
     {
       "id": "dep_1798175152437_sl1c",
@@ -13826,5 +13828,5 @@
     "proxyBalance": 7.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-28T08:25:44.233Z"
+  "updatedAt": "2026-12-28T08:41:58.012Z"
 }
