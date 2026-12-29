@@ -9851,6 +9851,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1350613363",
+      "userId": "user-1792845249533",
+      "userName": "Ayesha Munir",
+      "userEmail": "ayeshamunir7645@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "aatifasif125",
+      "channelUrl": "http://www.youtube.com/@%D0%97%D0%B0%D0%9A%D1%83%D0%BB%D0%B8%D1%81%D0%B0%D0%BC%D0%B8%D0%A1%D1%83%D0%B4%D1%8C%D0%B1%D1%8B-%D1%8B3%D1%8B",
+      "channelGmail": "aatifasif125@gmail.com",
+      "phoneNumber": "+6285871321680",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-29 06:43:20",
+      "expiresAt": 1798526900046
+    },
+    {
       "id": "1346873878",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -13887,5 +13905,5 @@
     "proxyBalance": 7.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-29T06:42:20.914Z"
+  "updatedAt": "2026-12-29T06:43:18.147Z"
 }
