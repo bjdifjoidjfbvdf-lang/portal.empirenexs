@@ -9877,6 +9877,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1351107346",
+      "userId": "user-1792329257506",
+      "userName": "Muhammad Ahmad",
+      "userEmail": "ahmaddnb00@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "НОМОС ПРАЙМ",
+      "channelUrl": "https://youtube.com/channel/UCjXcywIMK6qThfGSRXqr3Lw?si=kTKClqNZ5m34PonG",
+      "phoneNumber": "+6285823621867",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-29 09:29:20",
+      "expiresAt": 1798536860103
+    },
+    {
       "id": "1350613363",
       "userId": "user-1792845249533",
       "userName": "Ayesha Munir",
@@ -13931,5 +13948,5 @@
     "proxyBalance": 7.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-29T06:45:27.164Z"
+  "updatedAt": "2026-12-29T09:29:21.579Z"
 }
