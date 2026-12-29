@@ -13298,7 +13298,7 @@
       "email": "usmanali140793@gmail.com",
       "password": "1234abcd@/A",
       "whatsapp": "",
-      "walletBalance": 1,
+      "walletBalance": 0.5,
       "status": "ACTIVE",
       "createdAt": "2026-12-15T16:54:03.089Z"
     },
@@ -13594,6 +13594,24 @@
     }
   ],
   "clientProxies": [
+    {
+      "id": "cp_1798557293125_0_jhmd",
+      "clientId": "client_1797353643089_8vppq",
+      "clientName": "Usman Ali",
+      "clientEmail": "usmanali140793@gmail.com",
+      "proxy6Id": "43611513",
+      "ip": "193.3.177.51",
+      "port": 8000,
+      "user": "AdyyTJ",
+      "pass": "swXPxx",
+      "type": "auto",
+      "country": "GB",
+      "periodDays": 7,
+      "costUsd": 0.5,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-29T15:14:53.124Z",
+      "expiresAt": "2027-01-05T15:14:53.000Z"
+    },
     {
       "id": "cp_1798387657089_0_dki7",
       "clientId": "client_1796572616330_emqad",
@@ -13965,5 +13983,5 @@
     "proxyBalance": 7.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-29T12:26:29.314Z"
+  "updatedAt": "2026-12-29T15:14:53.323Z"
 }
