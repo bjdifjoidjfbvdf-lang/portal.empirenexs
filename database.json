@@ -12728,7 +12728,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-11-15T14:05:32.000Z",
       "expiresAt": "2026-12-29T11:07:24.000Z"
     },
@@ -13965,5 +13965,5 @@
     "proxyBalance": 7.58,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-29T11:13:02.395Z"
+  "updatedAt": "2026-12-29T12:26:29.314Z"
 }
