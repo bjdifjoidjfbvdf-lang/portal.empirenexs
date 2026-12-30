@@ -10007,6 +10007,23 @@
   ],
   "otpOrders": [
     {
+      "id": "1355982396",
+      "userId": "user-1792148780308",
+      "userName": "Abdul Ahad",
+      "userEmail": "aaahadd456@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "Голос Небес",
+      "channelUrl": "https://www.youtube.com/@%D0%93%D0%BE%D0%BB%D0%BE%D1%81%D0%9D%D0%B5%D0%B1%D0%B5%D1%81-%D1%858%D0%B7",
+      "phoneNumber": "+6289649380055",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-30 11:33:38",
+      "expiresAt": 1798630718702
+    },
+    {
       "id": "1355429417",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -14167,5 +14184,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-30T08:47:15.727Z"
+  "updatedAt": "2026-12-30T11:33:39.356Z"
 }
