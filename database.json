@@ -9903,6 +9903,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1355397568",
+      "userId": "user-1792922769967",
+      "userName": "Shahzaman",
+      "userEmail": "shahzamaann21@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "MINDVORA-v4k",
+      "channelUrl": "www.youtube.com/@MINDVORA-v4k",
+      "channelGmail": "shahzamanrandhawa2@gmail.com",
+      "phoneNumber": "+62895636190644",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-30 08:36:14",
+      "expiresAt": 1798620074344
+    },
+    {
       "id": "1351429304",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -14027,5 +14045,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-30T08:33:15.798Z"
+  "updatedAt": "2026-12-30T08:36:15.234Z"
 }
