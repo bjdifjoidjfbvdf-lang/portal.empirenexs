@@ -9899,6 +9899,32 @@
       "timestamp": "12:33 AM",
       "createdAt": "2026-12-30T08:33:14.954Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798619773622",
+      "userId": "user-1792922769967",
+      "userName": "Shahzaman",
+      "userEmail": "shahzamaann21@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@MINDVORA-v4k\nChannel Gmail: shahzamanrandhawa2@gmail.com",
+      "timestamp": "12:36 AM",
+      "createdAt": "2026-12-30T08:36:13.621Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-wait-1798619774344",
+      "userId": "user-1792922769967",
+      "userName": "Shahzaman",
+      "userEmail": "shahzamaann21@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "⏳ **Hero-SMS Real Number Purchased!**\n- **Channel Link:** www.youtube.com/@MINDVORA-v4k\n- **Channel Gmail:** shahzamanrandhawa2@gmail.com\n- **Phone (Indonesia):** `+62895636190644`\n- **Purchased By:** Shahzaman\n\n👉 **Next Step:** Copy this phone number into YouTube Studio phone verification. The system is listening live for your YouTube SMS code (5-minute window). As soon as YouTube sends the code, it will be posted here automatically!",
+      "timestamp": "12:36 AM",
+      "createdAt": "2026-12-30T08:36:14.344Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -14045,5 +14071,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-30T08:36:15.234Z"
+  "updatedAt": "2026-12-30T08:36:18.458Z"
 }
