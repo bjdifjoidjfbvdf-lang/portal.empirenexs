@@ -12691,7 +12691,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-23T10:02:31.000Z",
       "expiresAt": "2026-12-30T10:02:31.000Z"
     },
@@ -12713,7 +12713,7 @@
       "assignedChannelUrl": "",
       "costUsd": 2,
       "periodDays": 28,
-      "status": "ACTIVE",
+      "status": "EXPIRED",
       "createdAt": "2026-12-23T10:02:31.000Z",
       "expiresAt": "2026-12-30T10:02:31.000Z"
     },
@@ -12784,28 +12784,6 @@
       "expiresAt": "2027-01-03T14:04:47.000Z"
     },
     {
-      "id": "px-43085883",
-      "proxy6Id": "43085883",
-      "userId": "user-waqas",
-      "userName": "Waqas Gill",
-      "userEmail": "muhammadwaqasmwg@gmail.com",
-      "branchId": "musafirkhana",
-      "ip": "45.155.200.247",
-      "port": 8000,
-      "user": "gUk4qa",
-      "pass": "6wK7vt",
-      "type": "auto",
-      "country": "US",
-      "version": "ipv4",
-      "assignedChannelName": "HQ Reserved",
-      "assignedChannelUrl": "",
-      "costUsd": 2,
-      "periodDays": 28,
-      "status": "EXPIRED",
-      "createdAt": "2026-11-29T11:36:20.000Z",
-      "expiresAt": "2026-12-28T11:05:58.000Z"
-    },
-    {
       "id": "px-42940490",
       "proxy6Id": "42940490",
       "userId": "user-waqas",
@@ -12870,28 +12848,6 @@
       "status": "EXPIRED",
       "createdAt": "2026-11-16T06:16:07.000Z",
       "expiresAt": "2026-12-28T12:05:21.000Z"
-    },
-    {
-      "id": "px-42805919",
-      "proxy6Id": "42805919",
-      "userId": "user-waqas",
-      "userName": "Waqas Gill",
-      "userEmail": "muhammadwaqasmwg@gmail.com",
-      "branchId": "musafirkhana",
-      "ip": "138.0.243.234",
-      "port": 8000,
-      "user": "SQ37wQ",
-      "pass": "Y74YvX",
-      "type": "auto",
-      "country": "US",
-      "version": "ipv4",
-      "assignedChannelName": "HQ Reserved",
-      "assignedChannelUrl": "",
-      "costUsd": 2,
-      "periodDays": 28,
-      "status": "EXPIRED",
-      "createdAt": "2026-11-15T15:35:29.000Z",
-      "expiresAt": "2026-12-28T11:22:42.000Z"
     },
     {
       "id": "px-42804206",
@@ -14184,5 +14140,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-30T11:34:24.815Z"
+  "updatedAt": "2026-12-30T11:45:53.964Z"
 }
