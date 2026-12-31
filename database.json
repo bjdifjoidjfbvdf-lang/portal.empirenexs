@@ -12888,28 +12888,6 @@
       "expiresAt": "2027-01-04T06:30:07.000Z"
     },
     {
-      "id": "px-42804206",
-      "proxy6Id": "42804206",
-      "userId": "user-waqas",
-      "userName": "Waqas Gill",
-      "userEmail": "muhammadwaqasmwg@gmail.com",
-      "branchId": "musafirkhana",
-      "ip": "186.65.119.64",
-      "port": 8000,
-      "user": "ZQgZYU",
-      "pass": "vbvqnk",
-      "type": "auto",
-      "country": "US",
-      "version": "ipv4",
-      "assignedChannelName": "HQ Reserved",
-      "assignedChannelUrl": "",
-      "costUsd": 2,
-      "periodDays": 28,
-      "status": "EXPIRED",
-      "createdAt": "2026-11-15T14:05:32.000Z",
-      "expiresAt": "2026-12-29T11:07:24.000Z"
-    },
-    {
       "id": "px-42803691",
       "proxy6Id": "42803691",
       "userId": "user-waqas",
@@ -14178,5 +14156,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-31T11:08:02.828Z"
+  "updatedAt": "2026-12-31T11:24:47.038Z"
 }
