@@ -10081,6 +10081,32 @@
       "timestamp": "04:07 PM",
       "createdAt": "2026-12-31T11:07:43.600Z",
       "month": "2026-12"
+    },
+    {
+      "id": "log-msg-user-otp-1798715281937",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "user",
+      "text": "Channel Link: https://www.youtube.com/channel/UCmw-S15ZgJJSzIoH7PMGviQ\nChannel Gmail: e87368532@gmail.com",
+      "timestamp": "04:08 PM",
+      "createdAt": "2026-12-31T11:08:01.937Z",
+      "month": "2026-12"
+    },
+    {
+      "id": "log-msg-err-1798715281939",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "bahawalpur",
+      "sender": "assistant",
+      "text": "⚠️ **Duplicate Channel Blocked:** Channel \"UCmw-S15ZgJJSzIoH7PMGviQ\" (https://www.youtube.com/channel/UCmw-S15ZgJJSzIoH7PMGviQ • e87368532@gmail.com) has already received a verified phone number (+6283191808961 - Status: 206448). Multiple numbers for the same channel are strictly prohibited.",
+      "timestamp": "04:08 PM",
+      "createdAt": "2026-12-31T11:08:01.939Z",
+      "month": "2026-12"
     }
   ],
   "otpOrders": [
@@ -14152,5 +14178,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-31T11:07:44.499Z"
+  "updatedAt": "2026-12-31T11:08:02.828Z"
 }
