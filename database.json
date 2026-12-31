@@ -10189,6 +10189,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1361053018",
+      "userId": "user-1792158192310",
+      "userName": "Hassan",
+      "userEmail": "hasumalik114@gmail.com",
+      "branchId": "bahawalpur",
+      "channelName": "UCmw-S115ZgJJSzIoH7PMGviQ",
+      "channelUrl": "https://www.youtube.com/channel/UCmw-S115ZgJJSzIoH7PMGviQ",
+      "channelGmail": "e873685321@gmail.com",
+      "phoneNumber": "+62882017200244",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2026-12-31 14:04:49",
+      "expiresAt": 1798726189830
+    },
+    {
       "id": "1360562843",
       "userId": "user-1792158192310",
       "userName": "Hassan",
@@ -14270,5 +14288,5 @@
     "proxyBalance": 6.18,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2026-12-31T11:43:02.966Z"
+  "updatedAt": "2026-12-31T14:04:51.079Z"
 }
