@@ -14396,24 +14396,6 @@
       "lastRenewedAt": "2027-01-01T06:43:56.715Z"
     },
     {
-      "id": "cp_1797410115353_0_p8zv",
-      "clientId": "client_1796548249200_uqn8i",
-      "clientName": "Abdullah Farooq",
-      "clientEmail": "wordswappro12@gmail.com",
-      "proxy6Id": "43395383",
-      "ip": "192.241.84.189",
-      "port": 8000,
-      "user": "eUh4FR",
-      "pass": "RXw4Cc",
-      "type": "auto",
-      "country": "US",
-      "periodDays": 14,
-      "costUsd": 1,
-      "status": "EXPIRED",
-      "createdAt": "2026-12-16T08:35:15.353Z",
-      "expiresAt": "2026-12-30T08:35:15.000Z"
-    },
-    {
       "id": "cp_1797394394455_0_fvtf",
       "clientId": "client_1797353643089_8vppq",
       "clientName": "Usman Ali",
@@ -14530,5 +14512,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-01T12:31:10.610Z"
+  "updatedAt": "2027-01-01T12:44:52.847Z"
 }
