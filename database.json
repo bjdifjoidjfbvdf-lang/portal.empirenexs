@@ -10263,6 +10263,32 @@
       "timestamp": "03:09 PM",
       "createdAt": "2027-01-01T10:09:22.362Z",
       "month": "2027-01"
+    },
+    {
+      "id": "log-msg-user-otp-1798798167347",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "user",
+      "text": "Channel Link: www.youtube.com/@كنوزالقلوب-ذ3ل\nChannel Gmail: abidakmal516@gmail.com",
+      "timestamp": "03:09 PM",
+      "createdAt": "2027-01-01T10:09:27.346Z",
+      "month": "2027-01"
+    },
+    {
+      "id": "log-msg-err-1798798167782",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "userRole": "TEAM_MEMBER",
+      "branchId": "musafirkhana",
+      "sender": "assistant",
+      "text": "❌ **Hero-SMS Error:** fetch failed",
+      "timestamp": "03:09 PM",
+      "createdAt": "2027-01-01T10:09:27.782Z",
+      "month": "2027-01"
     }
   ],
   "otpOrders": [
@@ -14366,5 +14392,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-01T10:09:23.995Z"
+  "updatedAt": "2027-01-01T10:09:29.274Z"
 }
