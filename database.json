@@ -10527,6 +10527,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1366955879",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "abidakmal516",
+      "channelUrl": "www.youtube.com/@كنوزالقلوب-ذ3ل",
+      "channelGmail": "abidakmal516@gmail.com",
+      "phoneNumber": "+6285871260326",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2027-01-02 04:26:59",
+      "expiresAt": 1798864319113
+    },
+    {
       "id": "1366950595",
       "userId": "user-1792159465593",
       "userName": "Abid K.",
@@ -14599,5 +14617,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-02T04:27:00.902Z"
+  "updatedAt": "2027-01-02T04:27:02.679Z"
 }
