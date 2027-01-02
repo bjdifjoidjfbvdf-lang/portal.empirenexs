@@ -13985,6 +13985,16 @@
       "walletBalance": 1,
       "status": "ACTIVE",
       "createdAt": "2026-12-24T04:44:12.436Z"
+    },
+    {
+      "id": "client_1798876681143_0d598",
+      "name": "Khansa Saddique",
+      "email": "khansasaddique061@gmail.com",
+      "password": "Khansa@123",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2027-01-02T07:58:01.143Z"
     }
   ],
   "depositRequests": [
@@ -14617,5 +14627,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-02T04:27:46.018Z"
+  "updatedAt": "2027-01-02T07:58:01.298Z"
 }
