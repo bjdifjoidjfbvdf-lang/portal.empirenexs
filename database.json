@@ -13995,6 +13995,16 @@
       "walletBalance": 0,
       "status": "ACTIVE",
       "createdAt": "2027-01-02T07:58:01.143Z"
+    },
+    {
+      "id": "client_1798876869021_q8t9j",
+      "name": "Hafsa siddique",
+      "email": "hafsasiddique658@gmail.com",
+      "password": "hafsa@089",
+      "whatsapp": "",
+      "walletBalance": 0,
+      "status": "ACTIVE",
+      "createdAt": "2027-01-02T08:01:09.021Z"
     }
   ],
   "depositRequests": [
@@ -14627,5 +14637,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-02T07:58:01.298Z"
+  "updatedAt": "2027-01-02T08:01:09.287Z"
 }
