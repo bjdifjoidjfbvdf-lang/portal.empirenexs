@@ -10475,6 +10475,24 @@
   ],
   "otpOrders": [
     {
+      "id": "1366950595",
+      "userId": "user-1792159465593",
+      "userName": "Abid K.",
+      "userEmail": "abidakmal891@gmail.com",
+      "branchId": "musafirkhana",
+      "channelName": "abidakmal517",
+      "channelUrl": "www.youtube.com/@ТайныЖизни-к4ц",
+      "channelGmail": "abidakmal517@gmail.com",
+      "phoneNumber": "+6285871260310",
+      "provider": "Hero-SMS",
+      "country": "Indonesia (+62)",
+      "otpCode": null,
+      "status": "PENDING_OTP",
+      "cost": "$0.026",
+      "createdAt": "2027-01-02 04:25:32",
+      "expiresAt": 1798864232739
+    },
+    {
       "id": "1365044518",
       "userId": "user-1792584612677",
       "userName": "Madih Ahmad",
@@ -14529,5 +14547,5 @@
     "proxyBalance": 5.85,
     "proxy6ApiKey": "31e70f0958-42f8755ad4-890c13f45a"
   },
-  "updatedAt": "2027-01-01T16:36:45.447Z"
+  "updatedAt": "2027-01-02T04:25:32.001Z"
 }
